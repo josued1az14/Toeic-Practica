@@ -88,9 +88,9 @@ export function VoiceSettings() {
           <div>
             <p className="font-semibold">iPhone / iPad</p>
             <p className="text-muted-foreground">
-              Ajustes → Accesibilidad → Contenido leído → Voces → Inglés. Descarga una voz que diga <strong>Mejorada</strong>{" "}
-              o <strong>Premium</strong> (por ejemplo, Ava, Zoe, Evan o Nathan en EE. UU.; Serena o Daniel en Reino Unido). Después
-              cierra y vuelve a abrir el navegador.
+              Ajustes → Accesibilidad → <strong>Lectura y voz</strong> (en versiones anteriores se llama "Contenido leído") →
+              Voces → Inglés. Descarga una voz que diga <strong>Mejorada</strong> o <strong>Premium</strong> (por ejemplo, Ava, Zoe,
+              Evan o Nathan en EE. UU.; Serena o Daniel en Reino Unido). Después cierra Safari por completo y vuelve a abrir la web.
             </p>
           </div>
           <div>
