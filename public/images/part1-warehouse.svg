@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Boxes stacked on warehouse shelves">
+  <rect width="480" height="320" fill="#e6e3dc"/>
+  <rect y="270" width="480" height="50" fill="#b9b4aa"/>
+  <defs>
+    <g id="box">
+      <rect width="46" height="36" fill="#c99a63" stroke="#8c6a42" stroke-width="2"/>
+      <rect x="18" width="10" height="36" fill="#e2c49a"/>
+    </g>
+  </defs>
+  <!-- shelving units -->
+  <g fill="#5a6470">
+    <rect x="30" y="40" width="8" height="235"/><rect x="222" y="40" width="8" height="235"/>
+    <rect x="30" y="110" width="200" height="7"/><rect x="30" y="185" width="200" height="7"/><rect x="30" y="262" width="200" height="7"/>
+    <rect x="250" y="40" width="8" height="235"/><rect x="442" y="40" width="8" height="235"/>
+    <rect x="250" y="110" width="200" height="7"/><rect x="250" y="185" width="200" height="7"/><rect x="250" y="262" width="200" height="7"/>
+  </g>
+  <!-- boxes left -->
+  <use href="#box" x="45" y="74"/><use href="#box" x="95" y="74"/><use href="#box" x="145" y="74"/>
+  <use href="#box" x="70" y="38"/><use href="#box" x="120" y="38"/>
+  <use href="#box" x="45" y="149"/><use href="#box" x="95" y="149"/><use href="#box" x="145" y="149"/>
+  <use href="#box" x="45" y="226"/><use href="#box" x="95" y="226"/><use href="#box" x="170" y="226"/>
+  <!-- boxes right -->
+  <use href="#box" x="265" y="74"/><use href="#box" x="315" y="74"/><use href="#box" x="390" y="74"/>
+  <use href="#box" x="265" y="149"/><use href="#box" x="340" y="149"/><use href="#box" x="390" y="149"/>
+  <use href="#box" x="340" y="113"/>
+  <use href="#box" x="265" y="226"/><use href="#box" x="315" y="226"/><use href="#box" x="365" y="226"/>
+</svg>

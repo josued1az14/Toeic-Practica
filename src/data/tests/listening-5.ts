@@ -1,0 +1,143 @@
+import type { Test } from "@/lib/types";
+import { convo, INTRO, photo, q, questionResponse, talk, V } from "./helpers";
+
+export const listening5: Test = {
+  id: "listening-5",
+  title: "Simulacro 5 · Listening",
+  section: "listening",
+  description: "50 preguntas: falla de Internet, cobertura de vacaciones, lanzamiento de producto, restaurante y una despedida por jubilación.",
+  minutes: 23,
+  sets: [
+    photo("l5-p1-1", "/images/l5-presentation.svg", "Una mujer de pie junto a un pizarrón señalando un gráfico de barras.", V.M_GB,
+      q("l5-1", undefined, ["A woman is erasing a board.", "A woman is handing out some papers.", "A woman is pointing at a chart.", "Some people are applauding."], "C", "fotografía: acción",
+        "Ella señala el gráfico. No borra el pizarrón ni reparte papeles."), true),
+    photo("l5-p1-2", "/images/l5-desk.svg", "Un escritorio con una laptop cerrada, una pila de documentos, unos lentes y una lámpara. No hay personas.", V.W_US,
+      q("l5-2", undefined, ["Some documents have been left on a desk.", "A man is typing on a laptop.", "Some papers are being shredded.", "A lamp is being repaired."], "A", "fotografía: estado",
+        "No hay personas: solo puede ser un estado. 'Have been left' = los documentos están sobre el escritorio.")),
+    photo("l5-p1-3", "/images/l5-garden.svg", "Un hombre regando plantas en un jardín con una regadera.", V.W_CA,
+      q("l5-3", undefined, ["A man is mowing the lawn.", "A man is watering some plants.", "A man is planting a tree.", "A hose is being rolled up."], "B", "fotografía: acción",
+        "Usa una regadera sobre las plantas. 'Mowing' (podar el pasto) y 'planting' (sembrar) son acciones de jardín que no se ven en la foto.")),
+
+    questionResponse("l5-p2", [
+      q("l5-4", "Where's the closest place to get lunch around here?", ["There's a café on the corner.", "At noon, usually.", "I already had lunch."], "A", "WH: where", "Da un lugar. Las otras responden 'when' o no contestan."),
+      q("l5-5", "When are you going to submit your expense report?", ["It was very expensive.", "To the finance office.", "By the end of the day."], "C", "WH: when", "'When' pide tiempo. 'Expensive' es una trampa de sonido con 'expense'."),
+      q("l5-6", "Who left this umbrella in the lobby?", ["It might be Mr. Chen's.", "It's raining outside.", "On the left side."], "A", "WH: who", "Respuesta con duda pero válida: podría ser del Sr. Chen. 'Left' aparece con otro significado."),
+      q("l5-7", "Which train goes to the airport?", ["Every twenty minutes.", "The blue line does.", "I trained the new staff."], "B", "WH: which", "'Which' pide elegir: la línea azul."),
+      q("l5-8", "Why wasn't the report sent to the client?", ["The client is in Paris.", "It still needs Ms. Diaz's approval.", "Yes, I sent it."], "B", "WH: why", "Da la razón: falta la aprobación."),
+      q("l5-9", "Could you turn up the heat a little?", ["It's a hot topic.", "Turn left here.", "Sure, it is a bit chilly."], "C", "petición", "Acepta la petición. 'Turn' y 'hot' son trampas de palabras."),
+      q("l5-10", "How much does it cost to ship this package overnight?", ["About thirty dollars.", "By tomorrow morning.", "It's a big ship."], "A", "WH: how much", "'How much' pide un precio."),
+      q("l5-11", "Do you want to review the slides now or after lunch?", ["I had a sandwich.", "Let's do it now.", "Yes, they're great slides."], "B", "pregunta de opciones", "Elige una de las dos opciones."),
+      q("l5-12", "The elevator is out of order again.", ["I'll take the stairs, then.", "Please put them in order.", "On the fifth floor."], "A", "afirmación", "Reacción lógica ante el problema."),
+      q("l5-13", "Isn't the training session supposed to start at nine?", ["It's a nine-page report.", "The trainer is running late.", "Yes, by train."], "B", "pregunta negativa", "Explica por qué no ha empezado."),
+      q("l5-14", "Who's responsible for ordering office supplies?", ["Yes, I'm responsible.", "Several boxes.", "That would be Kevin in purchasing."], "C", "WH: who", "Da una persona y su departamento."),
+      q("l5-15", "What time should we leave for the airport?", ["Terminal 2.", "I left it there.", "No later than three."], "C", "WH: what time", "'No later than three' = a más tardar a las tres."),
+      q("l5-16", "Have you met the new marketing director?", ["Not yet, but I've heard good things.", "The market opens at nine.", "He directed the film."], "A", "sí/no", "Respuesta directa con información extra."),
+      q("l5-17", "Would you rather meet in my office or in the conference room?", ["We met yesterday.", "Your office is fine with me.", "The conference was great."], "B", "pregunta de opciones", "Elige una opción."),
+    ]),
+
+    convo("l5-p3-1", [V.W_US, V.M_AU], [
+      ["w", "Hi, this is Mia Torres from Lakeview Dental. Our Internet connection has been down since this morning, and we can't access our appointment system."],
+      ["m", "I'm sorry to hear that. There's a problem with a cable in your area, and our technicians are repairing it right now."],
+      ["w", "Do you know how long it will take? We have patients coming in all afternoon."],
+      ["m", "It should be fixed by one o'clock. In the meantime, I can credit your account for one day of service."],
+    ], [
+      q("l5-18", "Where does the woman work?", ["At an Internet company", "At a dental clinic", "At a hotel", "At a school"], "B", "lugar", "'This is Mia Torres from Lakeview Dental.'"),
+      q("l5-19", "What is causing the problem?", ["A power outage", "A software update", "An unpaid bill", "A problem with a cable"], "D", "causa", "'There's a problem with a cable in your area.'"),
+      q("l5-20", "What does the man offer?", ["A credit on her account", "A new router", "A technician visit", "A faster plan"], "A", "ofrecimiento", "'I can credit your account for one day of service.'"),
+    ], INTRO.p3),
+    convo("l5-p3-2", [V.M_GB, V.W_CA], [
+      ["m", "Hi Grace, I'm going to be on vacation from the twelfth to the twentieth. Would you be able to cover my client calls while I'm away?"],
+      ["w", "I'd be happy to, but I'll be at a conference in Toronto on the fifteenth and sixteenth."],
+      ["m", "That's OK. Paolo said he can handle those two days. I'll forward you a list of my clients and their account details before I leave."],
+      ["w", "Great. Could you also introduce me to your biggest clients by e-mail? That way they'll know who to contact."],
+    ], [
+      q("l5-21", "What does the man ask the woman to do?", ["Attend a conference", "Meet a client", "Take over some of his work", "Book a trip"], "C", "petición", "Cubrir sus llamadas con clientes = hacerse cargo de parte de su trabajo."),
+      q("l5-22", "Why is the woman unavailable on some days?", ["She will be on vacation.", "She will be at a conference.", "She has a training course.", "She is moving."], "B", "razón", "'I'll be at a conference in Toronto.'"),
+      q("l5-23", "What does the woman ask the man to do?", ["Call Paolo", "Extend his vacation", "Send her a schedule", "Introduce her to some clients"], "D", "petición", "'Introduce me to your biggest clients by e-mail.'"),
+    ]),
+    convo("l5-p3-3", [V.W_GB, V.M_US, V.W2_AU], [
+      ["w", "So, where should we hold the launch event for our new headphones?"],
+      ["m", "I visited the Riverside Art Gallery yesterday. It has a modern look and can hold about two hundred people."],
+      ["w2", "That sounds nice, but how much does it cost?"],
+      ["m", "Four thousand dollars for the evening, which includes tables, chairs, and a sound system."],
+      ["w", "That's within our budget. What about parking?"],
+      ["m", "There's a public garage next door."],
+      ["w2", "Then let's go with it. I'll call the gallery this afternoon to make a reservation."],
+    ], [
+      q("l5-24", "What product will be launched?", ["Speakers", "Phones", "Headphones", "Cameras"], "C", "tema", "'The launch event for our new headphones.'"),
+      q("l5-25", "What is included in the price?", ["Furniture and sound equipment", "Food and drinks", "Parking", "Decorations"], "A", "detalle", "'Tables, chairs, and a sound system.' El estacionamiento es un garaje público aparte."),
+      q("l5-26", "What will the second woman do this afternoon?", ["Visit the gallery", "Prepare a budget", "Send invitations", "Book the venue"], "D", "siguiente acción", "'I'll call the gallery… to make a reservation.'"),
+    ], "Conversation with three speakers."),
+    convo("l5-p3-4", [V.W_AU, V.M_CA], [
+      ["w", "Hi, I have a reservation for six people at seven o'clock under the name Hughes."],
+      ["m", "Let me check. Hmm, I don't see it here. Did you book it online?"],
+      ["w", "Yes, I received a confirmation e-mail yesterday."],
+      ["m", "I'm sorry. Our booking system had some problems last night. All of our tables are full right now, but there's a large group finishing dessert."],
+      ["w", "Well, we're not in a hurry."],
+      ["m", "Great. I'll seat you as soon as the table is cleared. Would you like to have a drink at the bar while you wait? It's on the house."],
+    ], [
+      q("l5-27", "What problem does the man report?", ["The restaurant is closing.", "The kitchen has run out of food.", "The bar is closed.", "A booking is missing."], "D", "problema", "No encuentra la reservación por una falla del sistema."),
+      q("l5-28", "Why does the woman say, \"we're not in a hurry\"?", ["To indicate that her group can wait", "To complain about the service", "To cancel the reservation", "To order quickly"], "A", "intención",
+        "Él dice que hay un grupo terminando el postre; ella indica que pueden esperar esa mesa."),
+      q("l5-29", "What does the man offer?", ["A discount on dinner", "A private room", "Complimentary drinks", "A free dessert"], "C", "paráfrasis", "'It's on the house' = cortesía de la casa, gratis."),
+    ]),
+    convo("l5-p3-5", [V.M_US, V.W_GB], [
+      ["m", "Hi Anna, congratulations on your promotion to sales director!"],
+      ["w", "Thanks, Mike! I'm excited, but there's a lot to do. For one thing, I need new business cards with my new title."],
+      ["m", "You can order them through the HR portal. They usually arrive within a week."],
+      ["w", "Hmm, I'm meeting several new clients at the trade fair next Wednesday."],
+      ["m", "In that case, call the print shop directly. They can do rush orders in two days."],
+    ], [
+      q("l5-30", "What is the woman celebrating?", ["A birthday", "A new position", "A sales award", "A retirement"], "B", "tema", "Promotion = nuevo puesto."),
+      q("l5-31", "Why does the woman mention the trade fair?", ["She wants the man to attend.", "She needs a booth.", "She will meet the HR director there.", "She needs the cards before then."], "D", "intención",
+        "Las tarjetas tardan una semana y la feria es el próximo miércoles: las necesita antes."),
+      q("l5-32", "What does the man suggest?", ["Contacting the print shop directly", "Using her old cards", "Skipping the trade fair", "Asking HR for help"], "A", "sugerencia", "'Call the print shop directly.'"),
+    ]),
+    convo("l5-p3-6", [V.W_CA, V.M_GB], [
+      ["w", "Have you heard about the city's new bike-sharing program? There's a station right outside our building."],
+      ["m", "Yes, I signed up last week. It costs ten dollars a month, and you can use the bikes for up to forty-five minutes at a time."],
+      ["w", "That's a great deal. I've been thinking of biking to work instead of driving. Parking downtown is so expensive."],
+      ["m", "You should try it. You just need to download the app and register with a credit card."],
+    ], [
+      q("l5-33", "What are the speakers discussing?", ["A new parking garage", "A car rental service", "A bus route", "A bike rental program"], "D", "tema", "Bike-sharing program = programa de bicicletas compartidas."),
+      q("l5-34", "According to the man, what is a limit of the program?", ["It is only available on weekends.", "Each ride can last up to 45 minutes.", "Bikes must be returned to the same station.", "Only employees can use it."], "B", "detalle", "'Up to forty-five minutes at a time.'"),
+      q("l5-35", "What does the woman say about parking?", ["It is hard to find.", "It is free on weekends.", "It costs a lot downtown.", "It is close to the station."], "C", "detalle", "'Parking downtown is so expensive.'"),
+    ]),
+
+    talk("l5-p4-1", V.M_AU,
+      "Hi, Mr. Lawson, this is Diane from Parkside Realty. I'm calling with good news about the office space on Elm Street that you looked at last week. The owner has agreed to lower the monthly rent by two hundred dollars if you sign a three-year lease. She's also willing to repaint the walls before you move in. Another company has shown interest in the space, so I'd recommend making a decision by Friday. Please call me back at your earliest convenience.",
+      [
+        q("l5-36", "Who most likely is the speaker?", ["A painter", "An accountant", "A real estate agent", "A lawyer"], "C", "identidad", "Llama de Parkside Realty sobre una oficina en renta."),
+        q("l5-37", "What has the owner agreed to do?", ["Reduce the rent", "Sell the building", "Add parking spaces", "Shorten the lease"], "A", "detalle", "'Lower the monthly rent by two hundred dollars.'"),
+        q("l5-38", "Why does the speaker recommend deciding by Friday?", ["The owner is leaving town.", "The rent will increase.", "The office will be repainted.", "Someone else may rent the space."], "D", "razón", "'Another company has shown interest in the space.'"),
+      ], INTRO.p4),
+    talk("l5-p4-2", V.W_GB,
+      "Good evening, shoppers. The time is now eight forty-five, and Bayside Market will be closing in fifteen minutes. Please bring your final purchases to the checkout counters at the front of the store. Our pharmacy has already closed for the day, but it will reopen tomorrow at eight A.M. And don't forget: starting tomorrow, all fresh fruit and vegetables will be twenty-five percent off for members of our Bayside Rewards program. Thank you for shopping with us.",
+      [
+        q("l5-39", "What time does the store close?", ["At 8:00", "At 9:00", "At 8:45", "At 9:15"], "B", "inferencia", "Son las 8:45 y cierra en quince minutos: a las 9:00."),
+        q("l5-40", "What is said about the pharmacy?", ["It is open late tonight.", "It has moved.", "It has closed for the day.", "It is hiring staff."], "C", "detalle", "'Our pharmacy has already closed for the day.'"),
+        q("l5-41", "What will happen tomorrow?", ["The store will close early.", "A new pharmacy will open.", "Membership will be free.", "Some produce will be discounted for members."], "D", "paráfrasis", "Fruit and vegetables = produce; 25% de descuento para miembros."),
+      ]),
+    talk("l5-p4-3", V.M_US,
+      "Before we finish, I want to share some results from our customer satisfaction survey. Overall, our scores went up compared to last year. Customers especially liked how quickly we respond to e-mails. However, many people said they had to wait too long on the phone. To fix this, we're going to hire four new customer service representatives next month. In the meantime, I'd like each of you to review the new call-handling guidelines I sent this morning. They should help shorten our calls.",
+      [
+        q("l5-42", "What did customers like?", ["Fast responses to e-mails", "Low prices", "Short phone calls", "Friendly store staff"], "A", "detalle", "'Customers especially liked how quickly we respond to e-mails.'"),
+        q("l5-43", "What will happen next month?", ["A survey will be conducted.", "New staff will join the team.", "The phone system will be replaced.", "Office hours will be extended."], "B", "futuro", "Contratarán a cuatro representantes nuevos."),
+        q("l5-44", "What are listeners asked to do?", ["Answer more e-mails", "Work overtime", "Read a set of guidelines", "Call customers back"], "C", "petición", "'Review the new call-handling guidelines.'"),
+      ]),
+    talk("l5-p4-4", V.W_US,
+      "This is Linda Shaw with your WKRT weekend update. Heavy rain is expected throughout Saturday, so organizers of the Downtown Food Festival have decided to move the event to Sunday. The festival will now run from eleven A.M. to six P.M. on Sunday at Central Plaza. Tickets bought for Saturday will be accepted on Sunday, and anyone who can't attend can request a refund on the festival Web site. Coming up next, we'll have an interview with the festival's head chef.",
+      [
+        q("l5-45", "Why was the event moved?", ["Because of a scheduling conflict", "Because of low ticket sales", "Because a chef was sick", "Because heavy rain is expected"], "D", "causa", "'Heavy rain is expected throughout Saturday.'"),
+        q("l5-46", "What can people who cannot attend do?", ["Get a refund online", "Exchange tickets at the plaza", "Attend next year for free", "Call the radio station"], "A", "detalle", "'Request a refund on the festival Web site.'"),
+        q("l5-47", "What will listeners hear next?", ["A weather report", "An interview", "Some music", "Traffic news"], "B", "siguiente", "'An interview with the festival's head chef.'"),
+      ]),
+    talk("l5-p4-5", V.M_GB,
+      "Good evening, everyone. Tonight, we're here to honor Margaret Hill, who is retiring after thirty-two years with Benson Engineering. Margaret started as a junior designer and went on to lead our largest projects, including the Harbor Bridge, which won a national award. She also started our mentoring program, which has helped more than one hundred young engineers. Margaret, on behalf of everyone here, we'd like to present you with this painting of the Harbor Bridge as a thank-you for your years of service.",
+      [
+        q("l5-48", "What is the purpose of the event?", ["To introduce a new employee", "To announce a merger", "To honor someone who is retiring", "To open a bridge"], "C", "propósito", "'We're here to honor Margaret Hill, who is retiring.'"),
+        q("l5-49", "What did Ms. Hill start at the company?", ["A mentoring program", "A design award", "An engineering school", "A new office"], "A", "detalle", "'She also started our mentoring program.'"),
+        q("l5-50", "What will Ms. Hill receive?", ["A trophy", "A trip", "A book", "A work of art"], "D", "paráfrasis", "A painting = una obra de arte."),
+      ]),
+  ],
+};

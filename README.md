@@ -1,0 +1,64 @@
+# TOEIC Prep
+
+Web para aprender y practicar el **TOEIC Listening & Reading**, con explicaciones en español.
+
+- **Aprender**: 21 lecciones — estrategias para cada parte (1–7), trampas comunes, plan de estudio de 4 semanas, manejo del tiempo y 12 temas de gramática de Part 5/6. Cada lección trae ejemplo resuelto y ejercicios propios.
+- **Práctica por parte**: 61 ejercicios cortos para entrenar Part 1 a Part 7 por separado, con explicación al instante.
+- **Vocabulario**: 70 palabras en 7 temas, con tarjetas y pronunciación.
+- **Simulacros**: 5 de Listening y 5 de Reading (50 preguntas cada uno, 500 en total). Listening con voces de varios acentos (EE. UU., Reino Unido, Australia, Canadá) y Reading con cronómetro. Modo examen (audio una sola vez) y modo práctica (repetir, comprobar y transcripción).
+- **Errores**: repaso de lo que fallaste, agrupado por habilidad.
+- **Puntaje**: cómo se califica, niveles MCER y calculadora estimada.
+
+## Tecnologías
+
+Next.js (App Router, exportación estática) · React · TypeScript · Tailwind CSS v4 · shadcn/ui · React Hook Form · Zod · `@hookform/resolvers` (`zodResolver` conecta Zod con los formularios, así validas sin if/else).
+
+**No hay backend ni base de datos.** El progreso se guarda en el navegador (`localStorage`) y el audio usa la voz del navegador (Web Speech API), así que no hace falta ningún MP3.
+
+## Cómo correrlo
+
+```bash
+npm install
+npm run dev          # http://localhost:3000
+npm run check:content  # valida preguntas, respuestas, ejercicios e imágenes
+npm run build        # genera /out (sitio estático)
+```
+
+Para publicarlo, sube el proyecto a Vercel o Netlify (detectan Next.js solos) o sube la carpeta `out/` a cualquier hosting estático.
+
+## Estructura
+
+```
+src/
+  app/                 páginas (inicio, aprender, vocabulario, examen, errores, puntaje)
+  components/
+    ui/                componentes shadcn
+    exam/              simulacro, preguntas, resultados, formulario de configuración
+    learn/             lecciones, ejercicios, tarjetas
+  data/
+    tests/             simulacros 1–5 (listening-N.ts, reading-N.ts) + helpers.ts
+    lessons/           estrategias y gramática (strategies.ts, grammar.ts, more.ts)
+    practice.ts        práctica por parte
+    vocabulary.ts
+  lib/
+    schemas.ts         esquemas Zod (contenido + formularios)
+    speech.ts          voces del navegador por acento y género
+    progress.ts        progreso en localStorage
+    scoring.ts         puntaje estimado y niveles
+    exam.ts            numeración, páginas y guiones de audio
+scripts/check-content.ts         verificación del contenido
+scripts/generate-part1-images.py  genera las ilustraciones SVG de Part 1
+```
+
+## Agregar más contenido
+
+- **Simulacro nuevo**: copia `src/data/tests/reading-5.ts` o `listening-5.ts` (usan los atajos de `helpers.ts`), cambia `id` y los ids de las preguntas, y agrégalo en `src/data/tests/index.ts`. En las explicaciones no menciones letras (A, B, C) para poder reordenar opciones.
+- **Ejercicios de práctica**: agrégalos en `src/data/practice.ts` dentro de la parte que corresponda.
+- **Lección nueva**: agrega un objeto en `src/data/lessons/strategies.ts` o `grammar.ts`.
+- Corre `npm run check:content` para verificar que todo esté bien.
+
+En los textos: `**negrita**`, `{{1}}` marca el espacio de la pregunta 1 en Part 6, `[1]`–`[4]` marcan posiciones para insertar oraciones en Part 7, y las líneas que empiezan con `|` forman tablas.
+
+## Nota
+
+Las preguntas son originales, escritas con el formato y el nivel del examen real. TOEIC® es una marca registrada de ETS; este proyecto no está afiliado a ETS. Para preguntas oficiales, usa el [examen de muestra gratuito de ETS](https://www.ets.org/toeic/test-takers/listening-reading/prepare/sample-test.html).

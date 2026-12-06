@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Bicycles parked in a row beside a fence">
+  <rect width="480" height="320" fill="#dfe9f1"/>
+  <ellipse cx="90" cy="80" rx="70" ry="40" fill="#a9c79a"/>
+  <ellipse cx="400" cy="70" rx="90" ry="45" fill="#a9c79a"/>
+  <rect y="200" width="480" height="120" fill="#bfc4ca"/>
+  <rect y="196" width="480" height="8" fill="#9aa1a9"/>
+  <!-- fence -->
+  <g fill="#8c7158">
+    <rect x="0" y="120" width="480" height="10"/>
+    <rect x="0" y="165" width="480" height="10"/>
+    <rect x="15" y="105" width="12" height="95"/><rect x="75" y="105" width="12" height="95"/>
+    <rect x="135" y="105" width="12" height="95"/><rect x="195" y="105" width="12" height="95"/>
+    <rect x="255" y="105" width="12" height="95"/><rect x="315" y="105" width="12" height="95"/>
+    <rect x="375" y="105" width="12" height="95"/><rect x="435" y="105" width="12" height="95"/>
+  </g>
+  <!-- bicycle template -->
+  <defs>
+    <g id="bike" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="0" cy="0" r="26" stroke="#2f3640"/>
+      <circle cx="78" cy="0" r="26" stroke="#2f3640"/>
+      <path d="M0 0 L28 -42 L66 -42 L78 0 M28 -42 L40 0 L66 -42 M40 0 L0 0" stroke="currentColor"/>
+      <path d="M24 -50 L36 -50 M66 -42 L62 -58 L74 -60" stroke="#2f3640"/>
+    </g>
+  </defs>
+  <use href="#bike" x="30" y="252" color="#c0392b"/>
+  <use href="#bike" x="140" y="256" color="#2e6da4"/>
+  <use href="#bike" x="250" y="252" color="#27ae60"/>
+  <use href="#bike" x="360" y="256" color="#f39c12"/>
+</svg>

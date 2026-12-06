@@ -1,0 +1,126 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import type { Part, Section } from "./types";
+
+/**
+ * Progreso guardado en el navegador (localStorage). Sin cuentas ni base de datos.
+ * Si el navegador bloquea el almacenamiento, la app sigue funcionando en memoria.
+ */
+
+export interface Attempt {
+  id: string;
+  testId: string;
+  testTitle: string;
+  section: Section;
+  mode: "examen" | "practica";
+  date: string; // ISO
+  correct: number;
+  total: number;
+  estimated: number; // puntaje estimado de la sección (5–495) escalado a 100 preguntas
+  byPart: Partial<Record<Part, { correct: number; total: number }>>;
+}
+
+export interface Mistake {
+  questionId: string;
+  testId: string;
+  part: Part;
+  skill: string;
+  chosen: string | null;
+  date: string;
+}
+
+export interface Goal {
+  target: number;
+  examDate?: string;
+}
+
+export interface ProgressState {
+  attempts: Attempt[];
+  mistakes: Mistake[];
+  /** ejercicios de Aprender completados: id → acertado */
+  exercises: Record<string, boolean>;
+  goal: Goal | null;
+}
+
+const KEY = "toeic-prep:v1";
+const EMPTY: ProgressState = { attempts: [], mistakes: [], exercises: {}, goal: null };
+
+let state: ProgressState = EMPTY;
+let loaded = false;
+const listeners = new Set<() => void>();
+
+function load() {
+  if (loaded || typeof window === "undefined") return;
+  loaded = true;
+  try {
+    const raw = window.localStorage.getItem(KEY);
+    if (raw) state = { ...EMPTY, ...JSON.parse(raw) };
+  } catch {
+    state = EMPTY;
+  }
+}
+
+function save() {
+  try {
+    window.localStorage.setItem(KEY, JSON.stringify(state));
+  } catch {
+    /* almacenamiento no disponible: seguimos en memoria */
+  }
+}
+
+function update(fn: (s: ProgressState) => ProgressState) {
+  load();
+  state = fn(state);
+  save();
+  listeners.forEach((l) => l());
+}
+
+function subscribe(l: () => void) {
+  listeners.add(l);
+  const onStorage = (e: StorageEvent) => {
+    if (e.key === KEY) {
+      loaded = false;
+      load();
+      l();
+    }
+  };
+  window.addEventListener("storage", onStorage);
+  return () => {
+    listeners.delete(l);
+    window.removeEventListener("storage", onStorage);
+  };
+}
+
+function getSnapshot() {
+  load();
+  return state;
+}
+
+export function useProgress(): ProgressState {
+  return useSyncExternalStore(subscribe, getSnapshot, () => EMPTY);
+}
+
+export const progress = {
+  addAttempt(attempt: Attempt, mistakes: Mistake[], correctIds: string[]) {
+    update((s) => {
+      // Quitamos de "errores" las preguntas que ahora contestaste bien y agregamos las nuevas.
+      const fixed = new Set(correctIds);
+      const newIds = new Set(mistakes.map((m) => m.questionId));
+      const kept = s.mistakes.filter((m) => !fixed.has(m.questionId) && !newIds.has(m.questionId));
+      return { ...s, attempts: [attempt, ...s.attempts].slice(0, 50), mistakes: [...mistakes, ...kept] };
+    });
+  },
+  resolveMistake(questionId: string) {
+    update((s) => ({ ...s, mistakes: s.mistakes.filter((m) => m.questionId !== questionId) }));
+  },
+  markExercise(id: string, correct: boolean) {
+    update((s) => ({ ...s, exercises: { ...s.exercises, [id]: correct } }));
+  },
+  setGoal(goal: Goal | null) {
+    update((s) => ({ ...s, goal }));
+  },
+  reset() {
+    update(() => EMPTY);
+  },
+};
