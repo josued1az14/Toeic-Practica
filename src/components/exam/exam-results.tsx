@@ -12,6 +12,7 @@ import { QuestionBlock } from "@/components/exam/question-block";
 import { Transcript } from "@/components/exam/transcript";
 import { PART_NAMES, type ExamPage } from "@/lib/exam";
 import { progress, type Attempt, type Mistake } from "@/lib/progress";
+import { asset } from "@/lib/asset";
 import { estimateSectionScore } from "@/lib/scoring";
 import type { Choice, Part, Test } from "@/lib/types";
 
@@ -185,7 +186,7 @@ export function ExamResults({ test, pages, answers, mode, onExit }: Props) {
               {page.audio && <Transcript lines={page.audio} speakers={page.speakers} />}
               {page.set.image && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={page.set.image} alt={page.set.imageAlt ?? ""} className="w-full max-w-sm rounded-lg border" />
+                <img src={asset(page.set.image)} alt={page.set.imageAlt ?? ""} className="w-full max-w-sm rounded-lg border" />
               )}
               {page.set.passages?.map((p, i) => (
                 <PassageView key={i} passage={p} blankNumbers={page.set.part === 6 ? pagesNumbers(pages, page.key) : undefined} />

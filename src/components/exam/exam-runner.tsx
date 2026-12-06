@@ -15,6 +15,7 @@ import { buildPages, formatTime, PART_NAMES } from "@/lib/exam";
 import type { ExamConfig } from "@/lib/schemas";
 import type { Choice, Test } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { asset } from "@/lib/asset";
 
 interface Props {
   test: Test;
@@ -137,7 +138,7 @@ export function ExamRunner({ test, config, onExit }: Props) {
       {/* Imagen Part 1 */}
       {page.set.image && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={page.set.image} alt={page.set.imageAlt ?? "Photograph"} className="mx-auto w-full max-w-lg rounded-xl border" />
+        <img src={asset(page.set.image)} alt={page.set.imageAlt ?? "Photograph"} className="mx-auto w-full max-w-lg rounded-xl border" />
       )}
 
       {/* Textos Part 6 y 7 */}

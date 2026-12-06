@@ -24,7 +24,11 @@ npm run check:content  # valida preguntas, respuestas, ejercicios e imágenes
 npm run build        # genera /out (sitio estático)
 ```
 
-Para publicarlo, sube el proyecto a Vercel o Netlify (detectan Next.js solos) o sube la carpeta `out/` a cualquier hosting estático.
+## Publicación
+
+- **GitHub Pages (configurado):** el workflow `.github/workflows/deploy.yml` compila y publica la web en cada push a `main`. Solo hay que activarlo una vez en **Settings → Pages → Source: GitHub Actions**. La web queda en `https://<usuario>.github.io/<repo>/`.
+- **Netlify:** `netlify.toml` ya trae el comando y la carpeta de salida; basta con enlazar el repositorio.
+- **Vercel:** importa el repositorio; detecta Next.js solo.
 
 ## Estructura
 

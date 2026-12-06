@@ -14,6 +14,7 @@ import { Transcript } from "@/components/exam/transcript";
 import { tests } from "@/data/tests";
 import { findQuestion, PART_NAMES } from "@/lib/exam";
 import { progress, useProgress, type Mistake } from "@/lib/progress";
+import { asset } from "@/lib/asset";
 import type { Choice } from "@/lib/types";
 
 function MistakeCard({ mistake }: { mistake: Mistake }) {
@@ -44,7 +45,7 @@ function MistakeCard({ mistake }: { mistake: Mistake }) {
         )}
         {page.set.image && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={page.set.image} alt={page.set.imageAlt ?? ""} className="w-full max-w-sm rounded-lg border" />
+          <img src={asset(page.set.image)} alt={page.set.imageAlt ?? ""} className="w-full max-w-sm rounded-lg border" />
         )}
         {page.set.passages?.map((p, i) => (
           <PassageView key={i} passage={p} blankNumbers={page.set.part === 6 ? page.numbers : undefined} />
