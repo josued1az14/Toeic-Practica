@@ -19,7 +19,7 @@ function LessonGrid({ lessons }: { lessons: Lesson[] }) {
           <Card className="h-full overflow-hidden pt-0 transition-colors group-hover:border-primary/50">
             {lessonImage(l.slug) && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={asset(lessonImage(l.slug)!.src)} alt="" className="aspect-[2/1] w-full border-b bg-white object-cover" />
+              <img src={asset(lessonImage(l.slug)!.src)} alt={lessonImage(l.slug)!.alt} className="aspect-[2/1] w-full border-b bg-white object-cover" />
             )}
             <CardHeader className={lessonImage(l.slug) ? "" : "pt-5"}>
               <div className="flex flex-wrap gap-1">
