@@ -24,7 +24,8 @@ const SAMPLE = "Good morning. The meeting has been moved to three o'clock in Con
 function qualityLabel(v: SpeechSynthesisVoice) {
   const q = voiceQuality(v);
   if (q >= 35) return { text: "Muy natural", variant: "success" as const };
-  if (q >= 20) return { text: "Natural", variant: "secondary" as const };
+  if (q >= 10) return { text: "Natural", variant: "secondary" as const };
+  if (q < 0) return { text: "Robótica", variant: "destructive" as const };
   return { text: "Básica", variant: "outline" as const };
 }
 
@@ -88,9 +89,10 @@ export function VoiceSettings() {
           <div>
             <p className="font-semibold">iPhone / iPad</p>
             <p className="text-muted-foreground">
-              Ajustes → Accesibilidad → <strong>Lectura y voz</strong> (en versiones anteriores se llama "Contenido leído") →
-              Voces → Inglés. Descarga una voz que diga <strong>Mejorada</strong> o <strong>Premium</strong> (por ejemplo, Ava, Zoe,
-              Evan o Nathan en EE. UU.; Serena o Daniel en Reino Unido). Después cierra Safari por completo y vuelve a abrir la web.
+              Apple no deja que las páginas web usen las voces que descargas en Ajustes; solo se pueden usar las que vienen
+              instaladas, y eso pasa en cualquier navegador del iPhone. La web elige automáticamente las más claras (Samantha,
+              Daniel, Karen, Moira) y deja las más robóticas (Eddy, Flo, Reed…) solo como último recurso. Para escuchar voces
+              realmente naturales, usa la web en una computadora con Microsoft Edge o Chrome, o en un celular Android con Chrome.
             </p>
           </div>
           <div>

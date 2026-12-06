@@ -43,6 +43,9 @@ const NOVELTY = [
   "kathy", "princess", "deranged", "hysterical", "espeak", "compact",
 ];
 
+/** Voces "Eloquence" del iPhone: entendibles pero muy robóticas. Se usan solo si no hay otra. */
+const ELOQUENCE = ["eddy", "flo", "grandma", "grandpa", "reed", "rocko", "sandy", "shelley"];
+
 /** Puntaje de naturalidad: las voces "Natural", "Premium", "Enhanced" o de Google suenan mucho mejor. */
 export function voiceQuality(v: SpeechSynthesisVoice): number {
   const n = v.name.toLowerCase();
@@ -54,6 +57,8 @@ export function voiceQuality(v: SpeechSynthesisVoice): number {
   if (/^google/.test(n)) q += 25;
   if (/online/.test(n)) q += 20;
   if (!v.localService) q += 5;
+  if (ELOQUENCE.some((x) => n.startsWith(x) || n.includes(`eloquence`))) q -= 30;
+  if (/^(samantha|daniel|karen|moira|tessa|rishi|serena|alex|ava|allison|tom|susan)\b/.test(n)) q += 10;
   if (NOVELTY.some((x) => n.includes(x))) q -= 100;
   return q;
 }
