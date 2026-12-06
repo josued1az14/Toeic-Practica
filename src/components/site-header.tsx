@@ -12,6 +12,7 @@ import {
   GraduationCap,
   House,
   Layers,
+  SpellCheck,
   Target,
   TriangleAlert,
   X,
@@ -37,7 +38,8 @@ const MAIN: NavItem[] = [
 
 /** Secciones secundarias: van en "Más" en el celular. */
 const MORE: NavItem[] = [
-  { href: "/vocabulario/", label: "Vocabulario", icon: Layers, description: "70 palabras con tarjetas" },
+  { href: "/vocabulario/", label: "Vocabulario", icon: Layers, description: "Palabras de negocios con tarjetas" },
+  { href: "/verbos/", label: "Verbos", icon: SpellCheck, description: "Conjugador de los 12 tiempos y familias de palabras" },
   { href: "/errores/", label: "Mis errores", icon: TriangleAlert, description: "Repasa lo que fallaste" },
   { href: "/puntaje/", label: "Puntaje", icon: Target, description: "Cómo se califica y calculadora" },
   { href: "/voces/", label: "Voces", icon: AudioLines, description: "Elige y prueba las voces" },

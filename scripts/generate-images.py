@@ -455,6 +455,54 @@ scenes["ex-painted"] = svg("An empty office with a freshly painted wall",
     + '<rect x="290" y="200" width="150" height="12" fill="#8a6a4f"/><rect x="300" y="212" width="10" height="58" fill="#6f543e"/><rect x="420" y="212" width="10" height="58" fill="#6f543e"/>'
     + '<path d="M330 200 L380 200 L374 176 L336 176z" fill="#4a5361"/><rect x="250" y="250" width="40" height="20" fill="#7f8c8d"/><rect x="254" y="240" width="32" height="12" fill="#a8d5ba"/>')
 
+
+# ---------- Tiempos verbales por grupo ----------
+def tense_timeline(label, title, color, items, now_x):
+    body = t(320, 38, title, 17, 700)
+    body += '<line x1="40" y1="150" x2="600" y2="150" stroke="#94a3b8" stroke-width="4"/><path d="M600 140 L620 150 L600 160z" fill="#94a3b8"/>'
+    body += f'<line x1="{now_x}" y1="70" x2="{now_x}" y2="186" stroke="{RED}" stroke-width="3" stroke-dasharray="5 4"/>' + t(now_x, 204, "AHORA", 12, 700, RED)
+    def badge(x, y, n):
+        return f'<circle cx="{x}" cy="{y}" r="11" fill="#1f2a37"/>' + t(x, y + 4, str(n), 12, 700, "#fff")
+    for n, (kind, x1, x2, y, name, ex) in enumerate(items, 1):
+        if kind == "dot":
+            body += f'<circle cx="{x1}" cy="150" r="10" fill="{color}"/>' + f'<line x1="{x1}" y1="140" x2="{x1}" y2="{y + 11}" stroke="#1f2a37" stroke-width="1.5"/>' + badge(x1, y, n)
+        elif kind == "bar":
+            body += f'<rect x="{x1}" y="{y}" width="{x2 - x1}" height="12" rx="6" fill="{color}" opacity=".85"/>' + badge(x1 - 16, y + 6, n)
+        elif kind == "repeat":
+            body += "".join(f'<circle cx="{x}" cy="150" r="6" fill="{color}"/>' for x in range(x1, x2, 36)) + badge(x1 - 24, 150, n)
+    for i, (_, _, _, _, name, ex) in enumerate(items):
+        x = 30 + (i % 2) * 300
+        y = 222 + (i // 2) * 48
+        body += f'<rect x="{x}" y="{y}" width="280" height="40" rx="10" fill="#fff" stroke="{color}" stroke-width="2"/>' + badge(x + 20, y + 20, i + 1) + t(x + 40, y + 17, name, 12, 700, color, "start") + t(x + 40, y + 33, ex, 11, 500, "#475569", "start")
+    return diagram(label, body, h=330)
+
+scenes["lesson-present"] = tense_timeline("The four present tenses", "Los 4 presentes", BLUE, [
+    ("repeat", 120, 560, 0, "Present Simple", "She works every day."),
+    ("dot", 320, 0, 84, "Present Continuous", "She is working now."),
+    ("dot", 240, 0, 84, "Present Perfect", "She has finished the report."),
+    ("bar", 150, 318, 166, "Present Perfect Continuous", "She has been working since 9."),
+], 320)
+scenes["lesson-past"] = tense_timeline("The four past tenses", "Los 4 pasados", ORANGE, [
+    ("dot", 380, 0, 84, "Past Simple", "We signed it last week."),
+    ("bar", 250, 350, 118, "Past Continuous", "I was working when you called."),
+    ("dot", 170, 0, 84, "Past Perfect", "It had started before I arrived."),
+    ("bar", 80, 230, 168, "Past Perfect Continuous", "He had been waiting for an hour."),
+], 470)
+scenes["lesson-future"] = tense_timeline("The four future tenses", "Los 4 futuros", GREEN, [
+    ("dot", 330, 0, 84, "Future Simple", "The store will open in May."),
+    ("bar", 410, 500, 118, "Future Continuous", "I will be meeting them at 10."),
+    ("dot", 560, 0, 84, "Future Perfect", "We will have finished by Friday."),
+    ("bar", 240, 540, 168, "Future Perfect Continuous", "She will have been working 5 years."),
+], 200)
+scenes["lesson-parts"] = diagram("Noun, verb, adjective and adverb in a sentence",
+    t(320, 44, "Cada palabra tiene su lugar", 17, 700)
+    + "".join(pill(x, 80, w, 40, c, wd, size=16) + t(x + w / 2, 144, lab, 13, 700, c) for x, w, c, wd, lab in [
+        (30, 70, "#94a3b8", "The", ""), (108, 120, ORANGE, "new", "adjetivo"), (236, 120, BLUE, "manager", "sustantivo"),
+        (364, 110, GREEN, "speaks", "verbo"), (482, 128, PURPLE, "clearly.", "adverbio")])
+    + "".join(f'<rect x="{30 + i * 148}" y="180" width="136" height="110" rx="12" fill="#fff" stroke="{c}" stroke-width="2"/>' + t(98 + i * 148, 206, n, 14, 700, c) + t(98 + i * 148, 232, a, 12, 500, "#475569") + t(98 + i * 148, 252, b, 12, 500, "#475569") + t(98 + i * 148, 274, e, 11, 400, "#64748b")
+              for i, (n, c, a, b, e) in enumerate([("Sustantivo", BLUE, "-tion -ment", "-ness -ity -er", "the ___ of"), ("Verbo", GREEN, "-ize -ify", "-en -ate", "will ___ / to ___"),
+                                                    ("Adjetivo", ORANGE, "-ful -ive -able", "-al -ous -ent", "a ___ + sustantivo"), ("Adverbio", PURPLE, "-ly", "", "verbo + ___")])), h=310)
+
 for name, content in scenes.items():
     open(OUT + name + ".svg", "w").write(content)
 print(len(scenes), "scenes")

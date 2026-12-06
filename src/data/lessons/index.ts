@@ -2,6 +2,7 @@ import type { Lesson, LessonBlock } from "@/lib/types";
 import { strategyLessons as baseStrategies } from "./strategies";
 import { grammarLessons as baseGrammar } from "./grammar";
 import { moreGrammarLessons, moreStrategyLessons } from "./more";
+import { tenseLessons } from "./tenses";
 
 /** Ilustraciones de cada lección (public/images, generadas con scripts/generate-images.py). */
 const LESSON_IMAGES: Record<string, { src: string; alt: string; caption?: string }> = {
@@ -20,6 +21,10 @@ const LESSON_IMAGES: Record<string, { src: string; alt: string; caption?: string
   conectores: { src: "/images/lesson-connectors.svg", alt: "Conectores con oración o con sustantivo" },
   "voz-pasiva": { src: "/images/lesson-passive.svg", alt: "De voz activa a voz pasiva" },
   "comparativos-superlativos": { src: "/images/lesson-comparatives.svg", alt: "Fast, faster, the fastest" },
+  "tiempos-presentes": { src: "/images/lesson-present.svg", alt: "Línea de tiempo de los 4 tiempos presentes" },
+  "tiempos-pasados": { src: "/images/lesson-past.svg", alt: "Línea de tiempo de los 4 tiempos pasados" },
+  "tiempos-futuros": { src: "/images/lesson-future.svg", alt: "Línea de tiempo de los 4 tiempos futuros" },
+  "partes-de-la-oracion": { src: "/images/lesson-parts.svg", alt: "Sustantivo, verbo, adjetivo y adverbio en una oración" },
   pronombres: { src: "/images/lesson-pronouns.svg", alt: "Dónde va cada pronombre: sujeto, objeto, posesivo y reflexivo" },
   "gerundio-infinitivo": { src: "/images/lesson-gerund.svg", alt: "Verbos que llevan -ing y verbos que llevan to + verbo" },
   "pronombres-relativos": { src: "/images/lesson-relatives.svg", alt: "Who, which, whose y where" },
@@ -38,7 +43,7 @@ function withImage(lesson: Lesson): Lesson {
 }
 
 export const strategyLessons = [...baseStrategies, ...moreStrategyLessons].map(withImage);
-export const grammarLessons = [...baseGrammar, ...moreGrammarLessons].map(withImage);
+export const grammarLessons = [...tenseLessons, ...baseGrammar, ...moreGrammarLessons].map(withImage);
 export const lessons = [...strategyLessons, ...grammarLessons];
 
 export const getLesson = (slug: string) => lessons.find((l) => l.slug === slug);

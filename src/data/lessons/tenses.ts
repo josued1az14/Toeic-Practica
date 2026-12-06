@@ -1,0 +1,250 @@
+import type { Lesson } from "@/lib/types";
+
+/** Los 12 tiempos verbales (4 presentes, 4 pasados, 4 futuros) y las partes de la oración. */
+
+export const tenseLessons: Lesson[] = [
+  {
+    slug: "tiempos-presentes",
+    category: "gramatica",
+    title: "Los 4 tiempos presentes",
+    summary: "Present simple, continuous, perfect y perfect continuous: cuándo se usa cada uno, cómo se forma y cómo aparece en el TOEIC.",
+    parts: [5, 6],
+    blocks: [
+      { type: "p", text: "Los cuatro presentes hablan del momento actual, pero cada uno mira el tiempo de forma distinta: como hábito, como algo que pasa ahora, como algo que ya pasó y sigue importando, o como algo que lleva tiempo pasando." },
+      {
+        type: "table",
+        headers: ["Tiempo", "Estructura", "Se usa para", "Ejemplo"],
+        rows: [
+          ["**Present Simple**", "verbo / verbo**+s** (he, she, it)", "hábitos, rutinas, verdades, horarios fijos", "The store **opens** at 9 every day."],
+          ["**Present Continuous**", "am / is / are + verbo**-ing**", "algo que pasa ahora o un plan ya decidido", "We **are reviewing** the applications now."],
+          ["**Present Perfect**", "have / has + **participio**", "pasado sin fecha que importa hoy; desde… hasta hoy", "She **has worked** here since 2019."],
+          ["**Present Perfect Continuous**", "have / has **been** + verbo-ing", "acción que empezó antes y sigue, enfocada en la duración", "They **have been waiting** for two hours."],
+        ],
+      },
+      { type: "h", text: "Afirmativa, negativa y pregunta (verbo work)" },
+      {
+        type: "table",
+        headers: ["Tiempo", "Afirmativa", "Negativa", "Pregunta"],
+        rows: [
+          ["Present Simple", "He **works**.", "He **doesn't work**.", "**Does** he **work**?"],
+          ["Present Continuous", "He **is working**.", "He **isn't working**.", "**Is** he **working**?"],
+          ["Present Perfect", "He **has worked**.", "He **hasn't worked**.", "**Has** he **worked**?"],
+          ["Present Perfect Continuous", "He **has been working**.", "He **hasn't been working**.", "**Has** he **been working**?"],
+        ],
+      },
+      { type: "tip", text: "Practica con cualquier verbo y sujeto en el [conjugador de 12 tiempos](/verbos/)." },
+      { type: "h", text: "Palabras pista" },
+      {
+        type: "list",
+        items: [
+          "**Simple:** every day, usually, always, often, never, on Mondays.",
+          "**Continuous:** now, right now, currently, at the moment, this week.",
+          "**Perfect:** already, yet, just, recently, ever, never, since 2019, for three years (hasta hoy).",
+          "**Perfect continuous:** for two hours, since this morning, all day, lately (con énfasis en la duración).",
+        ],
+      },
+      {
+        type: "warning",
+        text: "Verbos de estado (know, believe, own, need, belong, prefer) casi nunca van en continuo: *I **know** the answer* (no 'I am knowing').",
+      },
+      {
+        type: "example",
+        sentence: "Our team ------- on the new product design since January.",
+        options: ["works", "is working", "has been working", "worked"],
+        answer: "has been working",
+        steps: [
+          "Pista: 'since January' → empezó en el pasado y sigue hasta hoy.",
+          "Eso elimina el presente simple, el continuo y el pasado simple.",
+          "Se enfoca en la actividad continua → present perfect continuous: has been working.",
+          "('has worked' también usa since, pero no está entre las opciones).",
+        ],
+      },
+    ],
+    exercises: [
+      { id: "t-pr-1", prompt: "The bank ------- at 8:30 A.M. from Monday to Friday.", options: ["opens", "is opening", "has opened", "opened"], answer: 0, explanation: "Horario fijo y repetido → present simple. Tercera persona → opens." },
+      { id: "t-pr-2", prompt: "Please be quiet. The director ------- a call with an important client right now.", options: ["has", "is having", "has had", "had"], answer: 1, explanation: "'Right now' → present continuous: is having." },
+      { id: "t-pr-3", prompt: "Mr. Ruiz ------- the report yet, so we can't send it to the client.", options: ["doesn't finish", "isn't finishing", "hasn't finished", "didn't finish"], answer: 2, explanation: "'Yet' en negativa → present perfect: hasn't finished." },
+      { id: "t-pr-4", prompt: "The engineers ------- the system for three hours, but they still haven't found the problem.", options: ["test", "are testing", "have been testing", "tested"], answer: 2, explanation: "Duración que empezó antes y sigue ('for three hours… still') → present perfect continuous." },
+      { id: "t-pr-5", prompt: "Ms. Kim ------- three international conferences this year.", options: ["attends", "has attended", "is attending", "attend"], answer: 1, explanation: "'This year' (periodo que no ha terminado) + cantidad → present perfect." },
+      { id: "t-pr-6", prompt: "------- the new software meet all of our security requirements?", options: ["Do", "Does", "Is", "Has"], answer: 1, explanation: "Pregunta en present simple con sujeto singular ('the new software') → Does + verbo base (meet)." },
+    ],
+  },
+  {
+    slug: "tiempos-pasados",
+    category: "gramatica",
+    title: "Los 4 tiempos pasados",
+    summary: "Past simple, continuous, perfect y perfect continuous: ordenar acciones del pasado sin confundirse.",
+    parts: [5, 6],
+    blocks: [
+      { type: "p", text: "Los pasados cuentan lo que ya ocurrió. La clave es saber si la acción terminó, si estaba en progreso o si ocurrió antes de otra acción pasada." },
+      {
+        type: "table",
+        headers: ["Tiempo", "Estructura", "Se usa para", "Ejemplo"],
+        rows: [
+          ["**Past Simple**", "verbo**-ed** o forma irregular", "acción terminada en un momento concreto", "We **signed** the contract last week."],
+          ["**Past Continuous**", "was / were + verbo**-ing**", "acción en progreso en el pasado (a veces interrumpida)", "I **was preparing** the slides when you called."],
+          ["**Past Perfect**", "had + **participio**", "algo que pasó **antes** de otra acción pasada", "The meeting **had started** before I arrived."],
+          ["**Past Perfect Continuous**", "had **been** + verbo-ing", "duración antes de otro momento pasado", "She **had been working** there for ten years when she retired."],
+        ],
+      },
+      { type: "h", text: "Afirmativa, negativa y pregunta (verbo go)" },
+      {
+        type: "table",
+        headers: ["Tiempo", "Afirmativa", "Negativa", "Pregunta"],
+        rows: [
+          ["Past Simple", "They **went**.", "They **didn't go**.", "**Did** they **go**?"],
+          ["Past Continuous", "They **were going**.", "They **weren't going**.", "**Were** they **going**?"],
+          ["Past Perfect", "They **had gone**.", "They **hadn't gone**.", "**Had** they **gone**?"],
+          ["Past Perfect Continuous", "They **had been going**.", "They **hadn't been going**.", "**Had** they **been going**?"],
+        ],
+      },
+      { type: "tip", text: "Practica con cualquier verbo y sujeto en el [conjugador de 12 tiempos](/verbos/)." },
+      { type: "h", text: "Palabras pista" },
+      {
+        type: "list",
+        items: [
+          "**Simple:** yesterday, last week/month/year, ago, in 2020, when I was…",
+          "**Continuous:** while, when (interrupción), at 3 P.M. yesterday, all morning.",
+          "**Perfect:** before, after, by the time + pasado, already (en pasado).",
+          "**Perfect continuous:** for… / since… + antes de otra acción pasada.",
+        ],
+      },
+      { type: "tip", text: "Con **didn't** el verbo vuelve a su forma base: *They didn't **go*** (nunca 'didn't went')." },
+      {
+        type: "example",
+        sentence: "By the time the client arrived, the team ------- the presentation.",
+        options: ["finished", "was finishing", "had finished", "has finished"],
+        answer: "had finished",
+        steps: [
+          "'By the time the client arrived' es un momento del pasado.",
+          "La presentación se terminó ANTES de ese momento.",
+          "Antes de otro pasado → past perfect: had finished.",
+        ],
+      },
+    ],
+    exercises: [
+      { id: "t-pa-1", prompt: "The company ------- its first store in Seattle in 1998.", options: ["opens", "has opened", "opened", "had been opening"], answer: 2, explanation: "Fecha concreta del pasado ('in 1998') → past simple." },
+      { id: "t-pa-2", prompt: "While Ms. Lee ------- the documents, the printer stopped working.", options: ["printed", "was printing", "has printed", "prints"], answer: 1, explanation: "Acción en progreso interrumpida por otra ('stopped') → past continuous con while." },
+      { id: "t-pa-3", prompt: "When we arrived at the airport, our flight ------- already -------.", options: ["has / left", "had / left", "was / leaving", "did / leave"], answer: 1, explanation: "El vuelo salió ANTES de que llegáramos → past perfect: had already left." },
+      { id: "t-pa-4", prompt: "The staff ------- for over an hour when the manager finally joined the meeting.", options: ["waited", "were waiting", "had been waiting", "have been waiting"], answer: 2, explanation: "Duración ('for over an hour') antes de otro momento pasado → past perfect continuous." },
+      { id: "t-pa-5", prompt: "The shipment ------- on time because of the storm.", options: ["didn't arrive", "didn't arrived", "wasn't arrive", "hasn't arrived yesterday"], answer: 0, explanation: "Didn't + verbo base: didn't arrive. 'Yesterday' no se usa con present perfect." },
+      { id: "t-pa-6", prompt: "------- you speak with the supplier before you placed the order?", options: ["Do", "Did", "Were", "Have"], answer: 1, explanation: "Pregunta en past simple → Did + verbo base (speak)." },
+    ],
+  },
+  {
+    slug: "tiempos-futuros",
+    category: "gramatica",
+    title: "Los 4 tiempos futuros (y going to)",
+    summary: "Future simple, continuous, perfect y perfect continuous, más 'going to' y el presente con sentido de futuro.",
+    parts: [5, 6],
+    blocks: [
+      { type: "p", text: "En el TOEIC el futuro aparece en anuncios, correos y planes de trabajo. Lo más preguntado: will, el futuro perfecto con 'by', y la regla de usar **presente** después de when, if y as soon as." },
+      {
+        type: "table",
+        headers: ["Tiempo", "Estructura", "Se usa para", "Ejemplo"],
+        rows: [
+          ["**Future Simple**", "will + verbo", "decisiones, promesas, predicciones, hechos futuros", "The new branch **will open** in May."],
+          ["**Future Continuous**", "will be + verbo**-ing**", "acción en progreso en un momento futuro", "At 10 A.M. tomorrow, I **will be meeting** the client."],
+          ["**Future Perfect**", "will have + **participio**", "algo terminado **antes** de un momento futuro", "By Friday, we **will have finished** the project."],
+          ["**Future Perfect Continuous**", "will have been + verbo-ing", "duración hasta un momento futuro", "In June, she **will have been working** here for five years."],
+        ],
+      },
+      { type: "h", text: "Afirmativa, negativa y pregunta (verbo send)" },
+      {
+        type: "table",
+        headers: ["Tiempo", "Afirmativa", "Negativa", "Pregunta"],
+        rows: [
+          ["Future Simple", "We **will send** it.", "We **won't send** it.", "**Will** we **send** it?"],
+          ["Future Continuous", "We **will be sending** it.", "We **won't be sending** it.", "**Will** we **be sending** it?"],
+          ["Future Perfect", "We **will have sent** it.", "We **won't have sent** it.", "**Will** we **have sent** it?"],
+          ["Future Perfect Continuous", "We **will have been sending** it.", "We **won't have been sending** it.", "**Will** we **have been sending** it?"],
+        ],
+      },
+      { type: "tip", text: "Practica con cualquier verbo y sujeto en el [conjugador de 12 tiempos](/verbos/)." },
+      { type: "h", text: "Otras formas de hablar del futuro" },
+      {
+        type: "list",
+        items: [
+          "**Going to + verbo:** planes ya decididos o algo que se ve venir. *We **are going to hire** two interns.*",
+          "**Present continuous:** citas y planes fijos. *I**'m meeting** Mr. Tan on Monday.*",
+          "**Present simple:** horarios oficiales. *The train **leaves** at 6:45.*",
+        ],
+      },
+      {
+        type: "warning",
+        text: "Después de **when, if, before, after, until, as soon as, once** va **presente**, aunque hables del futuro: *Call me when the package **arrives*** (no 'will arrive').",
+      },
+      {
+        type: "example",
+        sentence: "By the end of next year, the factory ------- more than two million units.",
+        options: ["produces", "will produce", "will have produced", "has produced"],
+        answer: "will have produced",
+        steps: ["'By the end of next year' = un límite en el futuro.", "La producción estará completa antes de ese límite.", "Future perfect: will have produced."],
+      },
+    ],
+    exercises: [
+      { id: "t-fu-1", prompt: "Don't worry about the boxes. I ------- you carry them.", options: ["help", "will help", "helped", "have helped"], answer: 1, explanation: "Decisión u ofrecimiento en el momento → will." },
+      { id: "t-fu-2", prompt: "This time next week, Mr. Patel ------- to Tokyo for the trade show.", options: ["flies", "will be flying", "will have flown", "flew"], answer: 1, explanation: "'This time next week' = en progreso en un momento futuro → future continuous." },
+      { id: "t-fu-3", prompt: "By the time you read this e-mail, I ------- for the airport.", options: ["will leave", "will have left", "leave", "am leaving"], answer: 1, explanation: "Algo terminado antes de un momento futuro ('by the time you read') → future perfect." },
+      { id: "t-fu-4", prompt: "Please send me the invoice as soon as you ------- the payment.", options: ["will receive", "receive", "received", "will have received"], answer: 1, explanation: "Después de 'as soon as' va presente aunque sea futuro → receive." },
+      { id: "t-fu-5", prompt: "In September, Ms. Grant ------- for the company for twenty years.", options: ["will work", "will be working", "will have been working", "works"], answer: 2, explanation: "Duración ('for twenty years') hasta un momento futuro → future perfect continuous." },
+      { id: "t-fu-6", prompt: "Look at those clouds. It ------- rain this afternoon.", options: ["is going to", "will have", "goes to", "is raining to"], answer: 0, explanation: "Predicción basada en algo que se ve → going to." },
+    ],
+  },
+  {
+    slug: "partes-de-la-oracion",
+    category: "gramatica",
+    title: "Sustantivos, verbos, adjetivos y adverbios",
+    summary: "Qué es cada uno, dónde va en la oración, sus terminaciones típicas y las palabras de negocios más comunes de cada tipo.",
+    parts: [5, 6],
+    blocks: [
+      { type: "p", text: "Casi una de cada cuatro preguntas de Part 5 se resuelve sabiendo qué tipo de palabra va en el espacio. Aprende la función de cada una y dónde se coloca." },
+      {
+        type: "table",
+        headers: ["Tipo", "Qué hace", "Dónde va", "Terminaciones", "Ejemplos TOEIC"],
+        rows: [
+          ["**Sustantivo** (noun)", "nombra personas, cosas, ideas", "después de a/the/my, antes de of, como sujeto u objeto", "-tion, -ment, -ness, -ity, -ance, -er/-or, -ee", "decision, payment, manager, employee, quality"],
+          ["**Verbo** (verb)", "expresa una acción o estado", "después del sujeto; después de to, will, can, must", "-ize, -ify, -en, -ate", "organize, simplify, widen, approve, deliver"],
+          ["**Adjetivo** (adjective)", "describe a un sustantivo", "antes del sustantivo; después de be, seem, become", "-ful, -ive, -able, -al, -ous, -ent, -ic", "successful, effective, reliable, annual, efficient"],
+          ["**Adverbio** (adverb)", "describe un verbo, un adjetivo u otro adverbio", "antes o después del verbo; antes de un adjetivo", "-ly", "quickly, carefully, recently, highly, fully"],
+        ],
+      },
+      { type: "h", text: "Una misma raíz, cuatro palabras" },
+      {
+        type: "table",
+        headers: ["Sustantivo", "Verbo", "Adjetivo", "Adverbio"],
+        rows: [
+          ["success", "succeed", "successful", "successfully"],
+          ["competition", "compete", "competitive", "competitively"],
+          ["production", "produce", "productive", "productively"],
+          ["satisfaction", "satisfy", "satisfactory", "satisfactorily"],
+          ["creation", "create", "creative", "creatively"],
+        ],
+      },
+      { type: "tip", text: "En la página [Verbos](/verbos/) tienes 40 familias de palabras más, la tabla de verbos irregulares y un conjugador con los 12 tiempos." },
+      { type: "h", text: "Cómo decidir en 3 segundos" },
+      {
+        type: "list",
+        ordered: true,
+        items: [
+          "¿Hay **a / the / my / their** antes y nada después? → **sustantivo**.",
+          "¿Hay un **sustantivo justo después** del espacio? → **adjetivo**.",
+          "¿El espacio está después de **be / become / seem**? → **adjetivo**.",
+          "¿Modifica a un **verbo** o a un **adjetivo**? → **adverbio** (-ly).",
+          "¿Falta la **acción** de la oración (no hay verbo)? → **verbo** conjugado.",
+        ],
+      },
+      { type: "warning", text: "Algunas palabras en -ly son adjetivos: **friendly, costly, timely, likely, lively**. *A **timely** reply* = una respuesta oportuna." },
+    ],
+    exercises: [
+      { id: "ps-1", prompt: "The ------- of the new factory will create 300 jobs.", options: ["construct", "construction", "constructive", "constructively"], answer: 1, explanation: "The + ___ + of → sustantivo: construction." },
+      { id: "ps-2", prompt: "Our customer service team responds ------- to every complaint.", options: ["prompt", "promptness", "promptly", "prompted"], answer: 2, explanation: "Describe CÓMO responde (verbo) → adverbio: promptly." },
+      { id: "ps-3", prompt: "Ms. Diaz is one of the most ------- managers in the company.", options: ["experience", "experienced", "experiencing", "experiences"], answer: 1, explanation: "Antes del sustantivo 'managers' → adjetivo: experienced." },
+      { id: "ps-4", prompt: "The new policy will ------- the approval process for travel requests.", options: ["simple", "simplify", "simply", "simplicity"], answer: 1, explanation: "Después de 'will' falta la acción → verbo base: simplify." },
+      { id: "ps-5", prompt: "The results of the survey were very -------.", options: ["encourage", "encouragement", "encouraging", "encouragingly"], answer: 2, explanation: "Después de 'were very' → adjetivo: encouraging." },
+      { id: "ps-6", prompt: "All ------- must wear their badges at all times.", options: ["employ", "employees", "employment", "employable"], answer: 1, explanation: "Sujeto de la oración que lleva badges (personas) → sustantivo plural: employees." },
+      { id: "ps-7", prompt: "The hotel staff were extremely ------- during our stay.", options: ["friend", "friendly", "friendship", "friendlily"], answer: 1, explanation: "Después de 'were extremely' → adjetivo. 'Friendly' termina en -ly, pero es adjetivo." },
+      { id: "ps-8", prompt: "Sales have increased ------- since the new advertising campaign began.", options: ["dramatic", "drama", "dramatically", "dramatize"], answer: 2, explanation: "Modifica al verbo 'have increased' → adverbio: dramatically." },
+    ],
+  },
+];

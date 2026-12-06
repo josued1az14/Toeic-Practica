@@ -57,8 +57,8 @@ export const grammarLessons: Lesson[] = [
   {
     slug: "tiempos-verbales",
     category: "gramatica",
-    title: "Tiempos verbales en el TOEIC",
-    summary: "No necesitas los 12 tiempos por igual: aprende las palabras pista que deciden el tiempo correcto.",
+    title: "Tiempos verbales: resumen y pistas",
+    summary: "Repaso rápido de los 12 tiempos: la palabra pista de la oración casi siempre decide el tiempo correcto.",
     parts: [5, 6],
     blocks: [
       { type: "p", text: "En el TOEIC el tiempo verbal casi siempre se decide por una **palabra pista** en la oración." },
