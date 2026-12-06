@@ -85,3 +85,11 @@
     @apply bg-background text-foreground antialiased;
   }
 }
+
+/* Durante un simulacro se oculta la barra inferior del celular */
+body.exam-mode [data-bottom-nav] {
+  display: none;
+}
+body.exam-mode footer {
+  padding-bottom: 2rem;
+}

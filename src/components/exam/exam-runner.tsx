@@ -61,6 +61,12 @@ export function ExamRunner({ test, config, onExit }: Props) {
     return () => clearInterval(id);
   }, [useTimer, finished]);
 
+  // Durante el examen se oculta la barra de navegación inferior (más espacio y menos distracciones)
+  useEffect(() => {
+    document.body.classList.add("exam-mode");
+    return () => document.body.classList.remove("exam-mode");
+  }, []);
+
   // Al cambiar de pregunta, volver arriba de la página
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -88,7 +94,7 @@ export function ExamRunner({ test, config, onExit }: Props) {
   return (
     <div className="space-y-5">
       {/* Barra superior */}
-      <div className="sticky top-[57px] z-20 -mx-4 space-y-2 border-b bg-background/95 px-4 py-3 backdrop-blur">
+      <div className="sticky top-14 z-20 -mx-4 space-y-2 border-b bg-background/95 px-4 py-3 backdrop-blur">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold">{test.title}</p>
@@ -143,7 +149,7 @@ export function ExamRunner({ test, config, onExit }: Props) {
 
       {/* Textos Part 6 y 7 */}
       {page.set.passages && (
-        <div className={cn("grid gap-4", page.set.passages.length > 1 && "lg:grid-cols-2")}>
+        <div className={cn("grid min-w-0 grid-cols-1 gap-4", page.set.passages.length > 1 && "lg:grid-cols-2")}>
           {page.set.passages.map((p, i) => (
             <PassageView key={i} passage={p} blankNumbers={page.set.part === 6 ? page.numbers : undefined} />
           ))}

@@ -42,7 +42,7 @@ function Table({ block }: { block: string }) {
   const [head, ...body] = rows;
   return (
     <div className="overflow-x-auto">
-      <table className="w-full min-w-[420px] border-collapse text-sm">
+      <table className="w-full border-collapse text-[13px] sm:text-sm">
         <thead>
           <tr>
             {head.map((h, i) => (
@@ -71,7 +71,7 @@ function Table({ block }: { block: string }) {
 export function PassageView({ passage, blankNumbers }: Props) {
   const blocks = passage.body.split(/\n\s*\n/);
   return (
-    <article className="rounded-lg border bg-card p-4 font-serif text-[15px] leading-relaxed shadow-xs">
+    <article className="min-w-0 rounded-lg border bg-card p-4 font-serif text-[15px] leading-relaxed break-words shadow-xs">
       <p className="mb-2 font-sans text-xs font-semibold tracking-wide text-muted-foreground uppercase">{passage.kind}</p>
       {passage.header && (
         <div className="mb-3 border-b pb-2 font-sans text-sm">

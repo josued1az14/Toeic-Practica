@@ -88,9 +88,9 @@ function Deck({ topic }: { topic: VocabTopic }) {
 export function Flashcards({ topics }: { topics: VocabTopic[] }) {
   return (
     <Tabs defaultValue={topics[0].slug}>
-      <TabsList>
+      <TabsList className="flex-nowrap overflow-x-auto [scrollbar-width:none]">
         {topics.map((t) => (
-          <TabsTrigger key={t.slug} value={t.slug}>
+          <TabsTrigger key={t.slug} value={t.slug} className="flex-none">
             {t.title}
           </TabsTrigger>
         ))}
