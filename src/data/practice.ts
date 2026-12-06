@@ -22,6 +22,14 @@ const ex = (id: string, prompt: string, options: string[], answer: number, expla
   ...(audio ? { audio } : {}),
 });
 
+/** Part 1: la descripción se vuelve el texto alternativo de la imagen. */
+const photoEx = (image: string, e: Exercise): Exercise => ({
+  ...e,
+  image: `/images/${image}.svg`,
+  imageAlt: e.prompt.replace(/^Foto:\s*/, ""),
+  prompt: "Mira la foto y escucha las cuatro frases. ¿Cuál la describe mejor?",
+});
+
 const L4 = ["A", "B", "C", "D"];
 const L3 = ["A", "B", "C"];
 
@@ -29,26 +37,26 @@ export const practiceParts: PracticePart[] = [
   {
     part: 1,
     title: "Part 1 · Photographs",
-    summary: "Imagina la foto que se describe y escucha las cuatro frases.",
+    summary: "Mira la foto, escucha las cuatro frases y elige la que la describe.",
     tip: "Si no hay personas, desconfía de cualquier frase con alguien haciendo algo. Busca 'has/have been + participio'.",
     lesson: "part-1-fotografias",
     exercises: [
-      ex("pr1-1", "Foto: dos personas en una oficina dándose la mano.", L4, 1, "Se dan la mano: 'shaking hands'. No hay tarjetas, escritorio ni puerta en uso.",
-        "A. They're exchanging business cards. B. They're shaking hands. C. They're sitting at a desk. D. They're opening a door."),
-      ex("pr1-2", "Foto: un estacionamiento con muchos carros en filas. No hay personas.", L4, 2, "Sin personas → estado: 'are parked in rows'. Las otras necesitan a alguien haciendo la acción.",
-        "A. Some cars are being washed. B. A man is parking a car. C. Some vehicles are parked in rows. D. A road is being repaved."),
-      ex("pr1-3", "Foto: una mujer sentada en un restaurante leyendo el menú.", L4, 3, "'Looking at a menu' describe lo que hace. No cocina, no paga ni pone la mesa.",
-        "A. She's cooking a meal. B. She's paying the bill. C. She's setting the table. D. She's looking at a menu."),
-      ex("pr1-4", "Foto: libros ordenados en los estantes de una biblioteca vacía.", L4, 0, "'Have been arranged' = están ordenados. No hay nadie leyendo ni empacando.",
-        "A. Some books have been arranged on shelves. B. A woman is reading a book. C. Shelves are being installed. D. Books are being packed into boxes."),
-      ex("pr1-5", "Foto: un hombre de pie junto a una ventana hablando por teléfono.", L4, 1, "La ventana aparece en la foto, pero él no la limpia: habla por teléfono.",
-        "A. He's cleaning a window. B. He's talking on the phone. C. He's writing a letter. D. He's hanging up a coat."),
-      ex("pr1-6", "Foto: trabajadores con casco en una obra; uno carga una tabla de madera en el hombro.", L4, 0, "'Carrying a board' = carga una tabla. Los cascos los llevan puestos, no están en un estante.",
-        "A. A worker is carrying a board. B. Some workers are eating lunch. C. A building is being demolished. D. Some helmets are on a shelf."),
-      ex("pr1-7", "Foto: botes amarrados en un muelle con el agua tranquila. No hay personas.", L4, 2, "'Tied up at a dock' = amarrados al muelle. No navegan ni hay gente.",
-        "A. Some people are swimming. B. Boats are sailing in the ocean. C. Some boats are tied up at a dock. D. A ship is being loaded."),
-      ex("pr1-8", "Foto: una mujer sirviendo agua de una jarra en un vaso.", L4, 2, "'Filling a glass' = llenando el vaso. 'Drinking' y 'washing' usan el vaso de otra forma.",
-        "A. She's drinking from a cup. B. She's washing a glass. C. She's filling a glass with water. D. She's carrying a tray."),
+      photoEx("pr1-handshake", ex("pr1-1", "Foto: dos personas en una oficina dándose la mano.", L4, 1, "Se dan la mano: 'shaking hands'. No hay tarjetas, escritorio ni puerta en uso.",
+        "A. They're exchanging business cards. B. They're shaking hands. C. They're sitting at a desk. D. They're opening a door.")),
+      photoEx("pr1-parking", ex("pr1-2", "Foto: un estacionamiento con muchos carros en filas. No hay personas.", L4, 2, "Sin personas → estado: 'are parked in rows'. Las otras necesitan a alguien haciendo la acción.",
+        "A. Some cars are being washed. B. A man is parking a car. C. Some vehicles are parked in rows. D. A road is being repaved.")),
+      photoEx("pr1-menu", ex("pr1-3", "Foto: una mujer sentada en un restaurante leyendo el menú.", L4, 3, "'Looking at a menu' describe lo que hace. No cocina, no paga ni pone la mesa.",
+        "A. She's cooking a meal. B. She's paying the bill. C. She's setting the table. D. She's looking at a menu.")),
+      photoEx("pr1-library", ex("pr1-4", "Foto: libros ordenados en los estantes de una biblioteca vacía.", L4, 0, "'Have been arranged' = están ordenados. No hay nadie leyendo ni empacando.",
+        "A. Some books have been arranged on shelves. B. A woman is reading a book. C. Shelves are being installed. D. Books are being packed into boxes.")),
+      photoEx("pr1-phone", ex("pr1-5", "Foto: un hombre de pie junto a una ventana hablando por teléfono.", L4, 1, "La ventana aparece en la foto, pero él no la limpia: habla por teléfono.",
+        "A. He's cleaning a window. B. He's talking on the phone. C. He's writing a letter. D. He's hanging up a coat.")),
+      photoEx("pr1-construction", ex("pr1-6", "Foto: trabajadores con casco en una obra; uno carga una tabla de madera en el hombro.", L4, 0, "'Carrying a board' = carga una tabla. Los cascos los llevan puestos, no están en un estante.",
+        "A. A worker is carrying a board. B. Some workers are eating lunch. C. A building is being demolished. D. Some helmets are on a shelf.")),
+      photoEx("pr1-dock", ex("pr1-7", "Foto: botes amarrados en un muelle con el agua tranquila. No hay personas.", L4, 2, "'Tied up at a dock' = amarrados al muelle. No navegan ni hay gente.",
+        "A. Some people are swimming. B. Boats are sailing in the ocean. C. Some boats are tied up at a dock. D. A ship is being loaded.")),
+      photoEx("pr1-pouring", ex("pr1-8", "Foto: una mujer sirviendo agua de una jarra en un vaso.", L4, 2, "'Filling a glass' = llenando el vaso. 'Drinking' y 'washing' usan el vaso de otra forma.",
+        "A. She's drinking from a cup. B. She's washing a glass. C. She's filling a glass with water. D. She's carrying a tray.")),
     ],
   },
   {

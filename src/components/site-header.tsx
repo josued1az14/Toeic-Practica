@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Dumbbell, GraduationCap, House, Layers, Target, TriangleAlert } from "lucide-react";
+import { AudioLines, BookOpen, Dumbbell, GraduationCap, House, Layers, Target, TriangleAlert } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -14,6 +14,7 @@ const links = [
   { href: "/examen/", label: "Simulacros", icon: BookOpen },
   { href: "/errores/", label: "Errores", icon: TriangleAlert },
   { href: "/puntaje/", label: "Puntaje", icon: Target },
+  { href: "/voces/", label: "Voces", icon: AudioLines },
 ];
 
 export function SiteHeader() {

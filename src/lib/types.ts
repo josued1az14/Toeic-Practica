@@ -83,6 +83,7 @@ export type LessonBlock =
   | { type: "warning"; text: string }
   | { type: "list"; items: string[]; ordered?: boolean }
   | { type: "table"; headers: string[]; rows: string[][] }
+  | { type: "image"; src: string; alt: string; caption?: string }
   | {
       type: "example";
       title?: string;
@@ -97,6 +98,9 @@ export interface Exercise {
   prompt: string;
   /** Texto que se escucha (ejercicios de listening). */
   audio?: string;
+  /** Imagen (ruta en /public), por ejemplo la foto de Part 1. */
+  image?: string;
+  imageAlt?: string;
   options: string[];
   answer: number; // índice en options
   explanation: string;

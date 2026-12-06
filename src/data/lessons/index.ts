@@ -1,9 +1,38 @@
+import type { Lesson, LessonBlock } from "@/lib/types";
 import { strategyLessons as baseStrategies } from "./strategies";
 import { grammarLessons as baseGrammar } from "./grammar";
 import { moreGrammarLessons, moreStrategyLessons } from "./more";
 
-export const strategyLessons = [...baseStrategies, ...moreStrategyLessons];
-export const grammarLessons = [...baseGrammar, ...moreGrammarLessons];
+/** Ilustraciones de cada lección (public/images, generadas con scripts/generate-images.py). */
+const LESSON_IMAGES: Record<string, { src: string; alt: string; caption?: string }> = {
+  "part-1-fotografias": { src: "/images/part1-office.svg", alt: "Mujer escribiendo en una laptop en su escritorio", caption: "Correcta: She's typing on a keyboard. Trampa: She's pouring some coffee (la taza está, pero nadie sirve café)." },
+  "part-2-pregunta-respuesta": { src: "/images/lesson-part2.svg", alt: "Palabras interrogativas y el tipo de respuesta que piden" },
+  "part-3-4-conversaciones": { src: "/images/lesson-part34.svg", alt: "Dónde están las respuestas en el audio: inicio, centro y final" },
+  "part-5-oraciones": { src: "/images/lesson-wordforms.svg", alt: "Familia de palabras: decide, decision, decisive, decisively" },
+  "part-6-textos": { src: "/images/lesson-connectors.svg", alt: "Conectores con oración o con sustantivo" },
+  "part-7-lectura": { src: "/images/lesson-part7.svg", alt: "Textos simples, dobles y triples en Part 7" },
+  "manejo-del-tiempo": { src: "/images/lesson-time.svg", alt: "Reparto de los 75 minutos de Reading" },
+  "trampas-comunes": { src: "/images/l3-restaurant.svg", alt: "Restaurante vacío con mesas puestas", caption: "Sin personas en la foto: 'Tables have been set' ✓ · 'A waiter is clearing a table' ✗" },
+  "plan-de-estudio": { src: "/images/lesson-plan.svg", alt: "Plan de estudio de cuatro semanas" },
+  "tipos-de-palabra": { src: "/images/lesson-wordforms.svg", alt: "Familia de palabras: decide, decision, decisive, decisively" },
+  "tiempos-verbales": { src: "/images/lesson-tenses.svg", alt: "Línea de tiempo de los tiempos verbales" },
+  preposiciones: { src: "/images/lesson-prepositions.svg", alt: "At, on, in, y la diferencia entre by y until" },
+  conectores: { src: "/images/lesson-connectors.svg", alt: "Conectores con oración o con sustantivo" },
+  "voz-pasiva": { src: "/images/lesson-passive.svg", alt: "De voz activa a voz pasiva" },
+  "comparativos-superlativos": { src: "/images/lesson-comparatives.svg", alt: "Fast, faster, the fastest" },
+};
+
+/** Inserta la ilustración después del primer párrafo de la lección. */
+function withImage(lesson: Lesson): Lesson {
+  const img = LESSON_IMAGES[lesson.slug];
+  if (!img) return lesson;
+  const block: LessonBlock = { type: "image", ...img };
+  const at = lesson.blocks[0]?.type === "p" ? 1 : 0;
+  return { ...lesson, blocks: [...lesson.blocks.slice(0, at), block, ...lesson.blocks.slice(at)] };
+}
+
+export const strategyLessons = [...baseStrategies, ...moreStrategyLessons].map(withImage);
+export const grammarLessons = [...baseGrammar, ...moreGrammarLessons].map(withImage);
 export const lessons = [...strategyLessons, ...grammarLessons];
 
 export const getLesson = (slug: string) => lessons.find((l) => l.slug === slug);

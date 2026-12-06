@@ -10,6 +10,7 @@ import { RichText } from "@/components/rich-text";
 import { progress, useProgress } from "@/lib/progress";
 import { ALT_VOICE } from "@/lib/speech";
 import type { AudioLine, Exercise } from "@/lib/types";
+import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
 
 /** Convierte "Woman: ... Man: ..." o "A. ... B. ..." en líneas con voces distintas. */
@@ -46,6 +47,10 @@ function ExerciseItem({ ex, index }: { ex: Exercise; index: number }) {
             <RichText text={ex.prompt} />
           </p>
         </div>
+        {ex.image && (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={asset(ex.image)} alt={ex.imageAlt ?? ""} className="mx-auto w-full max-w-md rounded-xl border" />
+        )}
         {lines && <AudioPlayer lines={lines} speakers={[ALT_VOICE]} compact />}
         <div className={cn("grid gap-2", ex.options.every((o) => o.length <= 2) ? "grid-cols-4" : "sm:grid-cols-2")}>
           {ex.options.map((o, i) => (

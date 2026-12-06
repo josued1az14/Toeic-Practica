@@ -8,6 +8,8 @@ Web para aprender y practicar el **TOEIC Listening & Reading**, con explicacione
 - **Simulacros**: 5 de Listening y 5 de Reading (50 preguntas cada uno, 500 en total). Listening con voces de varios acentos (EE. UU., Reino Unido, Australia, Canadá) y Reading con cronómetro. Modo examen (audio una sola vez) y modo práctica (repetir, comprobar y transcripción).
 - **Errores**: repaso de lo que fallaste, agrupado por habilidad.
 - **Puntaje**: cómo se califica, niveles MCER y calculadora estimada.
+- **Voces**: elige y prueba las voces de tu dispositivo; la web prioriza automáticamente las más naturales ("Natural", "Premium", "Enhanced", Google) y descarta las voces robóticas.
+- **Imágenes**: escenas de Part 1 en simulacros y práctica, diagramas en las lecciones e íconos en el vocabulario (todas en SVG, generadas con `scripts/generate-images.py`).
 
 ## Tecnologías
 
@@ -51,7 +53,7 @@ src/
     scoring.ts         puntaje estimado y niveles
     exam.ts            numeración, páginas y guiones de audio
 scripts/check-content.ts         verificación del contenido
-scripts/generate-part1-images.py  genera las ilustraciones SVG de Part 1
+scripts/generate-images.py        genera todas las ilustraciones SVG (Part 1, práctica, lecciones, inicio)
 ```
 
 ## Agregar más contenido

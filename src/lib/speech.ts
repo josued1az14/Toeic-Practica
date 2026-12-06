@@ -30,12 +30,60 @@ const FEMALE_HINTS = [
   "heather", "clara", "nicky", "martha", "google uk english female", "google us english",
 ];
 const MALE_HINTS = [
-  "male", "daniel", "alex", "fred", "lee", "oliver", "arthur", "george", "david", "mark",
+  "male", "daniel", "alex", "lee", "oliver", "arthur", "george", "david", "mark",
   "james", "guy", "ryan", "thomas", "william", "brian", "matthew", "russell", "rishi",
-  "aaron", "gordon", "google uk english male",
+  "aaron", "gordon", "liam", "davis", "tony", "jason", "andrew", "christopher", "eric",
+  "roger", "steffan", "evan", "nathan", "tom", "google uk english male",
 ];
 
-function guessGender(v: SpeechSynthesisVoice): "male" | "female" | "unknown" {
+/** Voces "de juguete" o muy antiguas que suenan robóticas: nunca se eligen. */
+const NOVELTY = [
+  "albert", "bad news", "bahh", "bells", "boing", "bubbles", "cellos", "good news", "jester",
+  "organ", "superstar", "trinoids", "whisper", "wobble", "zarvox", "fred", "junior", "ralph",
+  "kathy", "princess", "deranged", "hysterical", "espeak", "compact",
+];
+
+/** Puntaje de naturalidad: las voces "Natural", "Premium", "Enhanced" o de Google suenan mucho mejor. */
+export function voiceQuality(v: SpeechSynthesisVoice): number {
+  const n = v.name.toLowerCase();
+  let q = 0;
+  if (/natural|neural/.test(n)) q += 50;
+  if (/premium/.test(n)) q += 45;
+  if (/siri/.test(n)) q += 40;
+  if (/enhanced|mejorada|mejorado/.test(n)) q += 35;
+  if (/^google/.test(n)) q += 25;
+  if (/online/.test(n)) q += 20;
+  if (!v.localService) q += 5;
+  if (NOVELTY.some((x) => n.includes(x))) q -= 100;
+  return q;
+}
+
+export function isNovelty(v: SpeechSynthesisVoice) {
+  return voiceQuality(v) < -50;
+}
+
+/* ---------- Voces preferidas (las elige el usuario en /voces) ---------- */
+const PREF_KEY = "toeic-prep:voices";
+export interface VoicePrefs {
+  female?: string; // voiceURI
+  male?: string;
+}
+export function getVoicePrefs(): VoicePrefs {
+  try {
+    return JSON.parse(window.localStorage.getItem(PREF_KEY) ?? "{}");
+  } catch {
+    return {};
+  }
+}
+export function setVoicePrefs(prefs: VoicePrefs) {
+  try {
+    window.localStorage.setItem(PREF_KEY, JSON.stringify(prefs));
+  } catch {
+    /* sin almacenamiento: se usa la elección automática */
+  }
+}
+
+export function guessGender(v: SpeechSynthesisVoice): "male" | "female" | "unknown" {
   const name = v.name.toLowerCase();
   if (FEMALE_HINTS.some((h) => name.includes(h)) && !name.includes("male ")) return "female";
   if (MALE_HINTS.some((h) => name.includes(h))) return "male";
@@ -68,26 +116,43 @@ interface VoicePlan {
   pitch: number;
 }
 
-/** Asigna una voz a cada hablante intentando no repetir la misma voz. */
+/** Lista de voces en inglés ordenadas de la más natural a la menos natural (sin voces de juguete). */
+export function englishVoices(voices: SpeechSynthesisVoice[]) {
+  return voices
+    .filter((v) => v.lang.toLowerCase().replace("_", "-").startsWith("en") && !isNovelty(v))
+    .sort((a, b) => voiceQuality(b) - voiceQuality(a));
+}
+
+/**
+ * Asigna una voz a cada hablante: primero la preferida del usuario, luego la más natural
+ * del acento y género correctos, sin repetir voces. El tono solo se ajusta un poco
+ * cuando no hay suficientes voces distintas (cambiar mucho el tono suena robótico).
+ */
 export function planVoices(speakers: Speaker[], voices: SpeechSynthesisVoice[]): Record<string, VoicePlan> {
-  const english = voices.filter((v) => v.lang.toLowerCase().replace("_", "-").startsWith("en"));
+  const english = englishVoices(voices);
+  const prefs = typeof window !== "undefined" ? getVoicePrefs() : {};
   const used = new Set<string>();
   const plan: Record<string, VoicePlan> = {};
 
   for (const sp of speakers) {
     const langs = LANG[sp.accent].map((l) => l.toLowerCase());
-    const byLang = english.filter((v) => langs.includes(v.lang.toLowerCase().replace("_", "-")));
-    const pool = byLang.length ? byLang : english;
+    const sameLang = (v: SpeechSynthesisVoice) => langs.includes(v.lang.toLowerCase().replace("_", "-"));
+    const sameGender = (v: SpeechSynthesisVoice) => guessGender(v) === sp.gender;
+    const preferred = english.find((v) => v.voiceURI === prefs[sp.gender]);
     const ranked = [
-      ...pool.filter((v) => guessGender(v) === sp.gender),
-      ...pool.filter((v) => guessGender(v) === "unknown"),
-      ...pool,
+      ...(preferred ? [preferred] : []),
+      ...english.filter((v) => sameLang(v) && sameGender(v)),
+      ...english.filter((v) => sameGender(v)),
+      ...english.filter((v) => sameLang(v) && guessGender(v) === "unknown"),
+      ...english.filter((v) => guessGender(v) === "unknown"),
+      ...english,
     ];
-    const voice = ranked.find((v) => !used.has(v.voiceURI)) ?? ranked[0] ?? null;
+    const fresh = ranked.find((v) => !used.has(v.voiceURI));
+    const voice = fresh ?? ranked[0] ?? null;
     if (voice) used.add(voice.voiceURI);
-    // Sin voz del género correcto (o sin voces), cambiamos el tono para diferenciar hablantes.
-    const matches = voice ? guessGender(voice) === sp.gender : false;
-    const pitch = matches ? 1 : sp.gender === "female" ? 1.2 : 0.85;
+    const genderOk = voice ? guessGender(voice) === sp.gender : false;
+    // Solo un ajuste leve si tuvimos que repetir voz o usar una del otro género.
+    const pitch = fresh && genderOk ? 1 : sp.gender === "female" ? 1.1 : 0.9;
     plan[sp.id] = { voice, pitch };
   }
   return plan;
@@ -139,6 +204,7 @@ export function playScript(lines: AudioLine[], speakers: Speaker[], opts: PlayOp
   // y se precargan para la próxima vez.
   const voices = synth.getVoices();
   if (!voices.length) void loadVoices();
+  else voicesPromise ??= Promise.resolve(voices);
   const plan = planVoices(speakers, voices);
   const rate = opts.rate ?? 0.95;
   const pause = opts.pauseMs ?? 450;

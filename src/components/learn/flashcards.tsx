@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { NARRATOR, playScript } from "@/lib/speech";
 import type { VocabTopic, VocabWord } from "@/lib/types";
+import { VocabIcon } from "@/components/learn/vocab-icons";
 
 const POS_ES: Record<VocabWord["pos"], string> = {
   noun: "sustantivo",
@@ -47,12 +48,16 @@ function Deck({ topic }: { topic: VocabTopic }) {
         </span>
         {!flipped ? (
           <div className="space-y-2">
+            <span className="mx-auto grid size-20 place-items-center rounded-2xl bg-primary/10 text-primary">
+              <VocabIcon term={word.term} topic={topic.slug} className="size-10" />
+            </span>
             <p className="text-3xl font-bold">{word.term}</p>
             <p className="text-sm text-muted-foreground italic">{POS_ES[word.pos]}</p>
             <p className="pt-4 text-xs text-muted-foreground">Toca para ver el significado</p>
           </div>
         ) : (
           <div className="space-y-3">
+            <VocabIcon term={word.term} topic={topic.slug} className="mx-auto size-10 text-primary" />
             <p className="text-2xl font-semibold text-primary">{word.es}</p>
             <p className="text-muted-foreground">&ldquo;{word.example}&rdquo;</p>
           </div>
@@ -106,7 +111,12 @@ export function Flashcards({ topics }: { topics: VocabTopic[] }) {
               <tbody>
                 {t.words.map((w) => (
                   <tr key={w.term} className="border-t">
-                    <td className="px-3 py-2 font-medium">{w.term}</td>
+                    <td className="px-3 py-2 font-medium">
+                      <span className="flex items-center gap-2">
+                        <VocabIcon term={w.term} topic={t.slug} className="size-4 shrink-0 text-primary" />
+                        {w.term}
+                      </span>
+                    </td>
                     <td className="px-3 py-2 text-muted-foreground">{POS_ES[w.pos]}</td>
                     <td className="px-3 py-2">{w.es}</td>
                     <td className="px-3 py-2 text-muted-foreground">{w.example}</td>

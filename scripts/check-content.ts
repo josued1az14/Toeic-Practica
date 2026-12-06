@@ -77,9 +77,13 @@ for (const group of exerciseGroups) {
     exIds.add(ex.id);
     if (ex.answer < 0 || ex.answer >= ex.options.length) fail(`${ex.id}: índice de respuesta inválido`);
     if (allPrompts.has(ex.prompt.trim().toLowerCase())) fail(`${ex.id}: repite una pregunta de los simulacros`);
+    if (ex.image && !existsSync(join(process.cwd(), "public", ex.image))) fail(`${ex.id}: no existe public${ex.image}`);
   }
 }
 const words = vocabTopics.reduce((n, t) => n + t.words.length, 0);
+for (const l of lessons)
+  for (const b of l.blocks)
+    if (b.type === "image" && !existsSync(join(process.cwd(), "public", b.src))) fail(`${l.slug}: no existe public${b.src}`);
 const lessonSlugs = new Set(lessons.map((l) => l.slug));
 for (const p of practiceParts) if (!lessonSlugs.has(p.lesson)) fail(`Práctica Part ${p.part}: la lección "${p.lesson}" no existe`);
 const practiceCount = practiceParts.reduce((n, p) => n + p.exercises.length, 0);

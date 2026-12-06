@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { GoalCard } from "@/components/goal-card";
 import { RecentActivity } from "@/components/recent-activity";
+import { asset } from "@/lib/asset";
 
 const sections = [
   {
@@ -42,7 +43,8 @@ const sections = [
 export default function HomePage() {
   return (
     <div className="space-y-10">
-      <section className="space-y-4">
+      <section className="grid items-center gap-6 md:grid-cols-[1.1fr_1fr]">
+        <div className="space-y-4">
         <p className="text-sm font-semibold text-primary">TOEIC® Listening & Reading</p>
         <h1 className="max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
           Aprende cómo funciona el examen, no solo memorices respuestas.
@@ -61,6 +63,9 @@ export default function HomePage() {
             <Link href="/examen/">Hacer un simulacro</Link>
           </Button>
         </div>
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset("/images/hero.svg")} alt="Estudiante con audífonos practicando para el TOEIC" className="w-full rounded-2xl" />
       </section>
 
       <div className="grid gap-4 lg:grid-cols-2">

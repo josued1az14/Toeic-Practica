@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { LoaderCircle, Play, RotateCcw, Square, Volume2, VolumeX } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -89,7 +90,13 @@ export function AudioPlayer({ lines, speakers = [], rate = 0.95, maxPlays, plays
         </p>
       ) : (
         !compact && (
-          <p className="w-full text-xs text-muted-foreground">¿No se escucha? Quita el modo silencio del celular y sube el volumen.</p>
+          <p className="w-full text-xs text-muted-foreground">
+            ¿No se escucha? Quita el modo silencio y sube el volumen. ¿Suena robótica?{" "}
+            <Link href="/voces/" className="underline">
+              Mejora las voces
+            </Link>
+            .
+          </p>
         )
       )}
     </div>

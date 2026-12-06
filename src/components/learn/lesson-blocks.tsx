@@ -2,6 +2,7 @@ import { Lightbulb, TriangleAlert, CircleCheck } from "lucide-react";
 
 import { RichText, renderInline } from "@/components/rich-text";
 import type { LessonBlock } from "@/lib/types";
+import { asset } from "@/lib/asset";
 
 export function LessonBlocks({ blocks }: { blocks: LessonBlock[] }) {
   return (
@@ -74,6 +75,14 @@ export function LessonBlocks({ blocks }: { blocks: LessonBlock[] }) {
                   </tbody>
                 </table>
               </div>
+            );
+          case "image":
+            return (
+              <figure key={i} className="space-y-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={asset(b.src)} alt={b.alt} className="w-full rounded-xl border bg-white" />
+                {b.caption && <figcaption className="text-center text-sm text-muted-foreground">{b.caption}</figcaption>}
+              </figure>
             );
           case "example":
             return (
