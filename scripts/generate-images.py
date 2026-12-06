@@ -353,6 +353,108 @@ scenes["lesson-plan"] = diagram("Four-week study plan",
                                    (490, PURPLE, "Semana 4", ["Simulacros 4–5", "Con cronómetro", "Repasar errores"])])
     + t(320, 306, "Aprender → practicar → medir → corregir", 14, 700, "#334155"))
 
+
+# ---------- Más diagramas de gramática ----------
+scenes["lesson-pronouns"] = diagram("Where each pronoun goes in a sentence",
+    "".join(pill(30 + i * 122, 34, 112, 30, c, w, size=13) + t(86 + i * 122, 88, ex1, 12, 600) + t(86 + i * 122, 110, ex2, 12, 400, "#475569")
+            for i, (w, c, ex1, ex2) in enumerate([("Sujeto", BLUE, "they", "They called."), ("Objeto", GREEN, "them", "Call them."),
+                                                    ("Posesivo + sust.", ORANGE, "their", "their office"), ("Posesivo solo", PURPLE, "theirs", "It's theirs."),
+                                                    ("Reflexivo", RED, "themselves", "by themselves")]))
+    + '<rect x="40" y="150" width="560" height="120" rx="14" fill="#fff" stroke="#e2e8f0"/>'
+    + t(320, 182, "The company changed ___ logo.", 18, 600) + pill(250, 204, 140, 34, ORANGE, "its ✓", size=15)
+    + t(320, 258, "its = posesivo · it's = it is", 13, 500, "#64748b") + t(320, 304, "Antes de un sustantivo → posesivo", 14, 700, "#334155"))
+
+scenes["lesson-gerund"] = diagram("Verbs followed by -ing or by to + verb",
+    '<rect x="30" y="30" width="280" height="200" rx="14" fill="#fff" stroke="' + GREEN + '" stroke-width="2"/><rect x="330" y="30" width="280" height="200" rx="14" fill="#fff" stroke="' + BLUE + '" stroke-width="2"/>'
+    + t(170, 62, "verbo + -ing", 17, 700, GREEN) + t(470, 62, "verbo + to + verbo", 17, 700, BLUE)
+    + "".join(t(170, 96 + i * 26, w, 14, 500) for i, w in enumerate(["avoid using", "consider extending", "suggest moving", "finish writing", "enjoy working"]))
+    + "".join(t(470, 96 + i * 26, w, 14, 500) for i, w in enumerate(["decide to hire", "plan to open", "agree to sign", "hope to meet", "offer to help"]))
+    + pill(70, 252, 500, 36, ORANGE, "preposición + -ing:  before signing · thank you for coming · look forward to meeting", size=13))
+
+scenes["lesson-relatives"] = diagram("Relative pronouns: who, which, whose, where",
+    "".join(f'<rect x="{30 + (i % 2) * 300}" y="{30 + (i // 2) * 88}" width="280" height="74" rx="12" fill="#fff" stroke="{c}" stroke-width="2"/>'
+            + t(60 + (i % 2) * 300, 60 + (i // 2) * 88, w, 18, 700, c, "start") + t(140 + (i % 2) * 300, 60 + (i // 2) * 88, u, 13, 500, "#475569", "start")
+            + t(60 + (i % 2) * 300, 86 + (i // 2) * 88, ex, 13, 400, "#334155", "start")
+            for i, (w, c, u, ex) in enumerate([("who", BLUE, "personas", "the woman who called"), ("which", GREEN, "cosas (con comas)", "the report, which is due…"),
+                                                ("whose", ORANGE, "de quien / cuyo", "the client whose order…"), ("where", PURPLE, "lugares", "the hotel where we stayed")]))
+    + t(320, 222, "Truco: ___ + sustantivo que le pertenece → whose", 14, 700, "#334155")
+    + t(320, 252, "the company ___ products are popular → whose", 13, 500, "#64748b")
+    + t(320, 296, "Entre comas nunca va 'that'.", 13, 600, RED))
+
+scenes["lesson-agreement"] = diagram("Subject-verb agreement: find the real subject",
+    t(320, 50, "Encuentra el sujeto real", 17, 700)
+    + pill(50, 84, 150, 36, BLUE, "The results", size=15) + f'<rect x="210" y="84" width="230" height="36" rx="18" fill="#e2e8f0"/>' + t(325, 108, "of the customer survey", 14, 500, "#64748b")
+    + pill(450, 84, 140, 36, GREEN, "are ✓", size=15)
+    + '<path d="M125 128 q200 60 395 0" stroke="' + BLUE + '" stroke-width="3" fill="none" stroke-dasharray="6 5"/>'
+    + t(320, 186, "Lo que va entre el sujeto y el verbo no cuenta", 14, 600, "#334155")
+    + "".join(pill(40 + i * 150, 216, 140, 30, c, w, size=12) + t(110 + i * 150, 268, v, 13, 600)
+              for i, (w, c, v) in enumerate([("each / every", ORANGE, "→ singular"), ("the number of", PURPLE, "→ singular"), ("a number of", RED, "→ plural"), ("A and B", BLUE, "→ plural")])))
+
+scenes["lesson-conditionals"] = diagram("Conditional sentences",
+    "".join(f'<rect x="30" y="{28 + i * 66}" width="580" height="56" rx="12" fill="#fff" stroke="{c}" stroke-width="2"/>'
+            + pill(44, 40 + i * 66, 120, 32, c, n, size=13) + t(184, 54 + i * 66, f1, 14, 700, "#1f2a37", "start") + t(184, 74 + i * 66, ex, 13, 400, "#475569", "start")
+            for i, (n, c, f1, ex) in enumerate([("Real", GREEN, "If + presente, will + verbo", "If it rains, the event will move indoors."),
+                                                 ("Hipotético", BLUE, "If + pasado, would + verbo", "If we had more staff, we would open on Sundays."),
+                                                 ("Pasado", PURPLE, "If + had + participio, would have + participio", "If you had called, we would have waited."),
+                                                 ("Formal", ORANGE, "Should you… = If you…", "Should you need help, please call us.")]))
+    + t(320, 304, "Nunca 'will' justo después de 'if' para hablar del futuro.", 13, 700, RED))
+
+scenes["lesson-confusing"] = diagram("Commonly confused word pairs",
+    "".join(f'<rect x="{30 + (i % 2) * 300}" y="{26 + (i // 2) * 72}" width="280" height="60" rx="12" fill="#fff" stroke="#e2e8f0"/>'
+            + pill(44 + (i % 2) * 300, 40 + (i // 2) * 72, 110, 32, c, w, size=13) + t(166 + (i % 2) * 300, 54 + (i // 2) * 72, a, 12, 600, "#1f2a37", "start") + t(166 + (i % 2) * 300, 72 + (i // 2) * 72, b, 12, 400, "#475569", "start")
+            for i, (w, c, a, b) in enumerate([("rise / raise", BLUE, "Prices rose.", "They raised prices."), ("lend / borrow", GREEN, "Lend me a pen.", "May I borrow it?"),
+                                               ("affect / effect", ORANGE, "affect = verbo", "effect = sustantivo"), ("among / between", PURPLE, "between = 2", "among = 3 o más")]))
+    + t(320, 186 + 40, "Revisa si el verbo lleva objeto y qué preposición sigue.", 14, 700, "#334155"))
+
+# ---------- Escalas y encabezados ----------
+bands = [(10, 220, "#cbd5e1", "A1"), (225, 545, "#93c5fd", "A2"), (550, 780, BLUE, "B1"), (785, 940, "#1e40af", "B2"), (945, 990, "#0f172a", "C1")]
+def sx(v): return 40 + (v - 10) / 980 * 560
+scenes["score-scale"] = diagram("TOEIC score scale with CEFR levels",
+    t(320, 44, "Puntaje total del TOEIC (10–990)", 17, 700)
+    + "".join(f'<rect x="{sx(a):.1f}" y="80" width="{sx(b) - sx(a) + 2:.1f}" height="54" fill="{c}"/>' + t((sx(a) + sx(b)) / 2, 114, lv, 15, 700, "#fff" if c not in ("#cbd5e1", "#93c5fd") else "#1f2a37")
+              for a, b, c, lv in bands)
+    + "".join(t(sx(v), 158, str(v), 12, 600, "#475569") for v in [10, 225, 550, 785, 945, 990])
+    + "".join(pill(40 + i * 190, 190, 180, 34, c, w, size=13) for i, (w, c) in enumerate([("600+: muchos empleos", BLUE), ("785+: nivel avanzado", "#1e40af"), ("No se resta por error", GREEN)]))
+    + t(320, 268, "Cada sección vale de 5 a 495 puntos.", 14, 600, "#334155"), h=300)
+
+def banner(label, body, bg="#eef4fb"):
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" role="img" aria-label="{label}">\n<rect width="640" height="200" rx="16" fill="{bg}"/>\n{body}\n</svg>\n'
+def bubble(x, y, w, text, c):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="40" rx="20" fill="{c}"/><path d="M{x+24} {y+38} l-8 14 l18 -12z" fill="{c}"/>' + t(x + w / 2, y + 26, text, 14, 600, "#fff")
+
+scenes["banner-p1"] = banner("Part 1: photographs", '<rect x="40" y="30" width="200" height="140" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="3"/><path d="M60 150 L110 90 L150 130 L180 104 L222 150z" fill="#93c5fd"/><circle cx="196" cy="70" r="14" fill="#fbbf24"/>'
+    + "".join(pill(280, 32 + i * 36, 320, 28, c, s_, size=12) for i, (s_, c) in enumerate([("(A) She's pouring some coffee.", "#94a3b8"), ("(B) She's typing on a keyboard. ✓", GREEN), ("(C) She's closing a window.", "#94a3b8"), ("(D) She's hanging a picture.", "#94a3b8")])))
+scenes["banner-p2"] = banner("Part 2: question and response", bubble(40, 40, 260, "Where is the meeting?", BLUE) + bubble(340, 70, 260, "In Conference Room B.", GREEN) + bubble(200, 130, 240, "Yes, it is. ✗", "#94a3b8"))
+scenes["banner-p3"] = banner("Part 3: conversations", standing(110, 196, "#2e6da4", "#2c3e50", SKIN[0], HAIR[1], [(98, 130), (130, 120)]).replace("196", "196") + bubble(150, 30, 190, "Is the room free?", BLUE)
+    + standing(530, 196, "#c0392b", "#2c3e50", SKIN[2], HAIR[2], [(510, 120), (542, 130)], long_hair=True, skirt=True) + bubble(300, 90, 200, "Yes, after three.", RED))
+scenes["banner-p4"] = banner("Part 4: talks and announcements", '<rect x="60" y="60" width="90" height="80" rx="12" fill="' + BLUE + '"/><path d="M150 70 L230 30 L230 170 L150 130z" fill="' + BLUE + '"/>'
+    + '<path d="M260 70 q30 30 0 60 M290 50 q50 50 0 100 M320 30 q70 70 0 140" stroke="#93c5fd" stroke-width="8" fill="none" stroke-linecap="round"/>'
+    + t(500, 80, "Attention, passengers.", 18, 700, "#1f2a37") + t(500, 112, "Flight 320 will depart", 15, 500, "#475569") + t(500, 136, "from Gate 22.", 15, 500, "#475569"))
+scenes["banner-p5"] = banner("Part 5: incomplete sentences", t(320, 66, "The report was ______ reviewed.", 22, 700, "#1f2a37")
+    + "".join(pill(40 + i * 145, 110, 130, 40, c, w, size=15) for i, (w, c) in enumerate([("care", "#94a3b8"), ("careful", "#94a3b8"), ("carefully ✓", GREEN), ("carefulness", "#94a3b8")])))
+scenes["banner-p6"] = banner("Part 6: text completion", '<rect x="150" y="20" width="340" height="160" rx="10" fill="#fff" stroke="#cbd5e1" stroke-width="3"/>' + t(180, 50, "To: All staff", 13, 600, "#475569", "start")
+    + '<line x1="180" y1="62" x2="460" y2="62" stroke="#e2e8f0" stroke-width="2"/>' + "".join(f'<rect x="180" y="{78 + i * 22}" width="{[280, 120, 280, 200][i]}" height="8" rx="4" fill="#e2e8f0"/>' for i in range(4))
+    + '<rect x="306" y="96" width="90" height="22" rx="4" fill="#dbeafe" stroke="' + BLUE + '" stroke-width="2"/>' + t(351, 112, "131", 13, 700, BLUE)
+    + '<rect x="384" y="140" width="76" height="22" rx="4" fill="#fef3c7" stroke="' + ORANGE + '" stroke-width="2"/>' + t(422, 156, "132", 13, 700, ORANGE))
+scenes["banner-p7"] = banner("Part 7: reading comprehension", "".join(doc(140 + i * 130, 40, c).replace('width="54" height="70"', 'width="100" height="120"') for i, c in enumerate([BLUE, ORANGE, PURPLE]))
+    + '<circle cx="520" cy="130" r="30" fill="none" stroke="#1f2a37" stroke-width="8"/><line x1="542" y1="152" x2="580" y2="190" stroke="#1f2a37" stroke-width="10" stroke-linecap="round"/>')
+
+# ---------- Escenas para ejercicios de lecciones ----------
+scenes["ex-meeting-room"] = svg("An empty meeting room with chairs around a table",
+    '<rect width="480" height="320" fill="#eef1f4"/><rect y="250" width="480" height="70" fill="#c9ced6"/><rect x="300" y="40" width="140" height="90" fill="#d7e8f3" stroke="#7a8796" stroke-width="5"/>'
+    + "".join(f'<rect x="{x}" y="150" width="44" height="90" rx="6" fill="#3d4652"/>' for x in [90, 160, 230, 300])
+    + '<ellipse cx="240" cy="240" rx="200" ry="34" fill="#8a6a4f"/><ellipse cx="240" cy="234" rx="200" ry="32" fill="#a07c5a"/>'
+    + "".join(f'<rect x="{x}" y="250" width="40" height="60" rx="6" fill="#3d4652"/>' for x in [70, 150, 290, 370]))
+scenes["ex-watering"] = svg("A woman watering plants in an office",
+    office_bg + plant.replace("60 270", "300 270").replace("84 270", "324 270").replace("80 238", "320 238").replace("64 238", "304 238").replace('cx="66"', 'cx="306"').replace('cx="80"', 'cx="320"')
+    + standing(200, 276, "#16a085", "#2c3e50", SKIN[1], HAIR[0], [(190, 196), (248, 168)], long_hair=True, skirt=True)
+    + '<path d="M240 160 L270 160 L266 186 L244 186z" fill="#e67e22"/><path d="M270 166 L292 150" stroke="#e67e22" stroke-width="6"/><g fill="#5dade2"><circle cx="298" cy="166" r="3"/><circle cx="304" cy="182" r="3"/><circle cx="298" cy="196" r="3"/></g>')
+scenes["ex-painted"] = svg("An empty office with a freshly painted wall",
+    '<rect width="480" height="320" fill="#eceff3"/><rect x="0" y="0" width="240" height="270" fill="#a8d5ba"/><rect y="270" width="480" height="50" fill="#c9ced6"/>'
+    + '<rect x="60" y="200" width="110" height="60" rx="4" fill="#fff" stroke="#c0392b" stroke-width="4"/>' + t(115, 236, "WET PAINT", 16, 800, "#c0392b")
+    + '<rect x="290" y="200" width="150" height="12" fill="#8a6a4f"/><rect x="300" y="212" width="10" height="58" fill="#6f543e"/><rect x="420" y="212" width="10" height="58" fill="#6f543e"/>'
+    + '<path d="M330 200 L380 200 L374 176 L336 176z" fill="#4a5361"/><rect x="250" y="250" width="40" height="20" fill="#7f8c8d"/><rect x="254" y="240" width="32" height="12" fill="#a8d5ba"/>')
+
 for name, content in scenes.items():
     open(OUT + name + ".svg", "w").write(content)
 print(len(scenes), "scenes")

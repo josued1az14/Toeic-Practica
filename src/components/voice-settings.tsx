@@ -28,6 +28,16 @@ function qualityLabel(v: SpeechSynthesisVoice) {
   return { text: "Básica", variant: "outline" as const };
 }
 
+/** Nombre corto: "Microsoft Aria Online (Natural) - English (United States)" → "Aria (Natural)". */
+function shortName(name: string) {
+  return name
+    .replace(/^Microsoft\s+/i, "")
+    .replace(/\s+Online/i, "")
+    .replace(/\s+-\s+English.*$/i, "")
+    .replace(/^Google\s+/i, "Google ")
+    .trim();
+}
+
 const ACCENTS: Record<string, string> = { "en-us": "EE. UU.", "en-gb": "Reino Unido", "en-au": "Australia", "en-ca": "Canadá", "en-in": "India", "en-ie": "Irlanda", "en-za": "Sudáfrica", "en-nz": "Nueva Zelanda" };
 
 export function VoiceSettings() {
@@ -74,7 +84,7 @@ export function VoiceSettings() {
             audios sonarán mucho más naturales.
           </CardDescription>
         </CardHeader>
-        <CardContent className="space-y-4 text-sm leading-relaxed">
+        <CardContent className="space-y-4 text-sm leading-relaxed break-words">
           <div>
             <p className="font-semibold">iPhone / iPad</p>
             <p className="text-muted-foreground">
@@ -108,10 +118,14 @@ export function VoiceSettings() {
             <h2 className="text-xl font-semibold">Voces en inglés de este dispositivo</h2>
             <span className="text-sm text-muted-foreground">{voices.length} voces</span>
           </div>
+          <p className="text-sm text-muted-foreground">
+            Toca <strong>Probar</strong> para escucharla y <strong>Mujer</strong> u <strong>Hombre</strong> para usarla en esos
+            personajes.
+          </p>
           {best && (
             <p className="text-sm text-muted-foreground">
               Si no eliges ninguna, la web usa automáticamente las más naturales (ahora mismo empezaría con{" "}
-              <strong>{best.name}</strong>).
+              <strong>{shortName(best.name)}</strong>).
             </p>
           )}
           {voices.length === 0 && <p className="text-sm text-muted-foreground">Cargando voces…</p>}
@@ -123,24 +137,29 @@ export function VoiceSettings() {
               const isFemale = prefs.female === v.voiceURI;
               const isMale = prefs.male === v.voiceURI;
               return (
-                <div key={v.voiceURI} className={cn("flex flex-wrap items-center gap-3 rounded-xl border bg-card p-3", (isFemale || isMale) && "border-primary bg-primary/5")}>
+                <div
+                  key={v.voiceURI}
+                  className={cn("space-y-3 rounded-xl border bg-card p-3 sm:flex sm:items-center sm:gap-3 sm:space-y-0", (isFemale || isMale) && "border-primary bg-primary/5")}
+                >
                   <div className="min-w-0 flex-1">
-                    <p className="truncate font-medium">{v.name}</p>
+                    <p className="font-medium break-words" title={v.name}>
+                      {shortName(v.name)}
+                    </p>
                     <div className="mt-1 flex flex-wrap gap-1">
                       <Badge variant={label.variant}>{label.text}</Badge>
                       <Badge variant="outline">{accent}</Badge>
                       {gender !== "unknown" && <Badge variant="outline">{gender === "female" ? "Mujer" : "Hombre"}</Badge>}
                     </div>
                   </div>
-                  <div className="flex flex-wrap gap-2">
-                    <Button size="sm" variant="outline" onClick={() => test(v)}>
+                  <div className="grid grid-cols-3 gap-2 sm:flex sm:shrink-0">
+                    <Button size="sm" variant="outline" onClick={() => test(v)} className="w-full sm:w-auto">
                       <Play /> Probar
                     </Button>
-                    <Button size="sm" variant={isFemale ? "default" : "secondary"} onClick={() => choose(v, "female")}>
-                      {isFemale && <Check />} Voz de mujer
+                    <Button size="sm" variant={isFemale ? "default" : "secondary"} onClick={() => choose(v, "female")} className="w-full sm:w-auto" aria-pressed={isFemale}>
+                      {isFemale && <Check />} Mujer
                     </Button>
-                    <Button size="sm" variant={isMale ? "default" : "secondary"} onClick={() => choose(v, "male")}>
-                      {isMale && <Check />} Voz de hombre
+                    <Button size="sm" variant={isMale ? "default" : "secondary"} onClick={() => choose(v, "male")} className="w-full sm:w-auto" aria-pressed={isMale}>
+                      {isMale && <Check />} Hombre
                     </Button>
                   </div>
                 </div>

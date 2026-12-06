@@ -10,6 +10,7 @@ export interface PracticePart {
   summary: string;
   tip: string;
   lesson: string; // slug de la lección relacionada
+  banner: string; // ilustración de la parte
   exercises: Exercise[];
 }
 
@@ -36,6 +37,7 @@ const L3 = ["A", "B", "C"];
 export const practiceParts: PracticePart[] = [
   {
     part: 1,
+    banner: "/images/banner-p1.svg",
     title: "Part 1 · Photographs",
     summary: "Mira la foto, escucha las cuatro frases y elige la que la describe.",
     tip: "Si no hay personas, desconfía de cualquier frase con alguien haciendo algo. Busca 'has/have been + participio'.",
@@ -61,6 +63,7 @@ export const practiceParts: PracticePart[] = [
   },
   {
     part: 2,
+    banner: "/images/banner-p2.svg",
     title: "Part 2 · Question-Response",
     summary: "Escucha la pregunta y las tres respuestas. Nada está escrito.",
     tip: "Las tres primeras palabras deciden todo. Ante Where/When/Who/Why, descarta cualquier 'Yes/No'.",
@@ -90,6 +93,7 @@ export const practiceParts: PracticePart[] = [
   },
   {
     part: 3,
+    banner: "/images/banner-p3.svg",
     title: "Part 3 · Conversations",
     summary: "Diálogos cortos con una pregunta. Lee la pregunta antes de escuchar.",
     tip: "Tema y lugar: primeras líneas. ¿Qué hará después?: últimas líneas. La respuesta correcta suele usar sinónimos.",
@@ -111,6 +115,7 @@ export const practiceParts: PracticePart[] = [
   },
   {
     part: 4,
+    banner: "/images/banner-p4.svg",
     title: "Part 4 · Talks",
     summary: "Anuncios y mensajes de una sola persona, con una pregunta.",
     tip: "Identifica el tipo de mensaje (anuncio, buzón de voz, tour, noticia) en la primera frase: te dice qué preguntas esperar.",
@@ -132,6 +137,7 @@ export const practiceParts: PracticePart[] = [
   },
   {
     part: 5,
+    banner: "/images/banner-p5.svg",
     title: "Part 5 · Incomplete Sentences",
     summary: "Quince oraciones rápidas. Meta: menos de 20 segundos por pregunta.",
     tip: "Primero mira las opciones: si son la misma palabra con distinta terminación, solo necesitas las palabras alrededor del espacio.",
@@ -156,6 +162,7 @@ export const practiceParts: PracticePart[] = [
   },
   {
     part: 6,
+    banner: "/images/banner-p6.svg",
     title: "Part 6 · Text Completion",
     summary: "Fragmentos de correos y avisos con un espacio. Lee la oración anterior.",
     tip: "Revisa el tiempo verbal del resto del texto y la relación con la oración anterior (contraste, suma, resultado).",
@@ -175,6 +182,7 @@ export const practiceParts: PracticePart[] = [
   },
   {
     part: 7,
+    banner: "/images/banner-p7.svg",
     title: "Part 7 · Reading Comprehension",
     summary: "Textos cortos con una pregunta: propósito, detalle, inferencia, sinónimo y cruce de datos.",
     tip: "Lee la pregunta primero, busca la palabra clave en el texto y desconfía de la opción que copia palabras exactas.",

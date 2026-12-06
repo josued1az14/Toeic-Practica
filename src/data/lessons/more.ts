@@ -260,7 +260,9 @@ export const moreStrategyLessons: Lesson[] = [
       },
       {
         id: "tr-3",
-        prompt: "Foto: una oficina vacía con una pared recién pintada. ¿Cuál frase NO puede ser correcta?",
+        prompt: "Mira la foto: una oficina vacía con una pared recién pintada. ¿Cuál frase NO puede ser correcta?",
+        image: "/images/ex-painted.svg",
+        imageAlt: "Una oficina vacía con una pared recién pintada y un letrero de pintura fresca",
         options: ["The office is empty.", "The wall is being painted.", "Some desks are arranged in rows.", "The lights are on."],
         answer: 1,
         explanation: "'Is being painted' significa que alguien la está pintando ahora, y no hay personas.",

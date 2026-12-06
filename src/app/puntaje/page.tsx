@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScoreEstimator } from "@/components/score-estimator";
 import { levels } from "@/lib/scoring";
+import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = { title: "Puntaje · TOEIC Prep" };
 
@@ -40,6 +41,8 @@ export default function PuntajePage() {
 
       <section className="space-y-3">
         <h2 className="text-xl font-semibold">Rangos de referencia</h2>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset("/images/score-scale.svg")} alt="Escala del puntaje del TOEIC de 10 a 990 con los niveles A1 a C1" className="w-full rounded-xl border bg-white" />
         <div className="overflow-x-auto rounded-xl border">
           <table className="w-full min-w-[480px] text-sm">
             <thead className="bg-muted">

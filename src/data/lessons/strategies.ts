@@ -51,7 +51,9 @@ export const strategyLessons: Lesson[] = [
     exercises: [
       {
         id: "ex-p1-1",
-        prompt: "Foto: un salón de reuniones vacío con sillas alrededor de una mesa. ¿Cuál frase la describe?",
+        prompt: "Mira la foto (un salón de reuniones vacío). ¿Cuál frase la describe?",
+        image: "/images/ex-meeting-room.svg",
+        imageAlt: "Un salón de reuniones vacío con sillas alrededor de una mesa",
         audio: "A. Some people are sitting at a table. B. Chairs have been placed around a table. C. A table is being cleaned. D. A man is moving some chairs.",
         options: ["A", "B", "C", "D"],
         answer: 1,
@@ -59,7 +61,9 @@ export const strategyLessons: Lesson[] = [
       },
       {
         id: "ex-p1-2",
-        prompt: "Foto: una mujer regando plantas en una oficina.",
+        prompt: "Mira la foto y escucha las cuatro frases.",
+        image: "/images/ex-watering.svg",
+        imageAlt: "Una mujer regando plantas en una oficina",
         audio: "A. She's watering some plants. B. She's planting a tree. C. She's opening a window. D. She's washing a cup.",
         options: ["A", "B", "C", "D"],
         answer: 0,

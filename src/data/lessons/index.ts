@@ -20,6 +20,12 @@ const LESSON_IMAGES: Record<string, { src: string; alt: string; caption?: string
   conectores: { src: "/images/lesson-connectors.svg", alt: "Conectores con oración o con sustantivo" },
   "voz-pasiva": { src: "/images/lesson-passive.svg", alt: "De voz activa a voz pasiva" },
   "comparativos-superlativos": { src: "/images/lesson-comparatives.svg", alt: "Fast, faster, the fastest" },
+  pronombres: { src: "/images/lesson-pronouns.svg", alt: "Dónde va cada pronombre: sujeto, objeto, posesivo y reflexivo" },
+  "gerundio-infinitivo": { src: "/images/lesson-gerund.svg", alt: "Verbos que llevan -ing y verbos que llevan to + verbo" },
+  "pronombres-relativos": { src: "/images/lesson-relatives.svg", alt: "Who, which, whose y where" },
+  "concordancia-sujeto-verbo": { src: "/images/lesson-agreement.svg", alt: "Encontrar el sujeto real para elegir el verbo" },
+  condicionales: { src: "/images/lesson-conditionals.svg", alt: "Tipos de oraciones condicionales" },
+  "palabras-que-confunden": { src: "/images/lesson-confusing.svg", alt: "Parejas de palabras que se confunden" },
 };
 
 /** Inserta la ilustración después del primer párrafo de la lección. */
@@ -36,3 +42,6 @@ export const grammarLessons = [...baseGrammar, ...moreGrammarLessons].map(withIm
 export const lessons = [...strategyLessons, ...grammarLessons];
 
 export const getLesson = (slug: string) => lessons.find((l) => l.slug === slug);
+
+/** Imagen principal de una lección (para miniaturas). */
+export const lessonImage = (slug: string) => LESSON_IMAGES[slug];

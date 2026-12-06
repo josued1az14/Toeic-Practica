@@ -5,7 +5,8 @@ import { ArrowRight, Compass, PenLine } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { grammarLessons, strategyLessons } from "@/data/lessons";
+import { grammarLessons, lessonImage, strategyLessons } from "@/data/lessons";
+import { asset } from "@/lib/asset";
 import type { Lesson } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Aprender · TOEIC Prep" };
@@ -15,8 +16,12 @@ function LessonGrid({ lessons }: { lessons: Lesson[] }) {
     <div className="grid gap-4 sm:grid-cols-2">
       {lessons.map((l) => (
         <Link key={l.slug} href={`/aprender/${l.slug}/`} className="group">
-          <Card className="h-full transition-colors group-hover:border-primary/50">
-            <CardHeader>
+          <Card className="h-full overflow-hidden pt-0 transition-colors group-hover:border-primary/50">
+            {lessonImage(l.slug) && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={asset(lessonImage(l.slug)!.src)} alt="" className="aspect-[2/1] w-full border-b bg-white object-cover" />
+            )}
+            <CardHeader className={lessonImage(l.slug) ? "" : "pt-5"}>
               <div className="flex flex-wrap gap-1">
                 {l.parts?.map((p) => (
                   <Badge key={p} variant="secondary">

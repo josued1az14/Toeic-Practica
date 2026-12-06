@@ -9,6 +9,7 @@ import { ExerciseList } from "@/components/learn/exercise-list";
 import { practiceParts } from "@/data/practice";
 import { useProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
+import { asset } from "@/lib/asset";
 
 export function PracticeView() {
   const [part, setPart] = useState(practiceParts[0].part);
@@ -41,6 +42,8 @@ export function PracticeView() {
       </div>
 
       <div className="space-y-3">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={asset(current.banner)} alt={current.title} className="w-full rounded-2xl border" />
         <h2 className="text-2xl font-bold tracking-tight">{current.title}</h2>
         <p className="text-muted-foreground">{current.summary}</p>
         <div className="flex gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm">
