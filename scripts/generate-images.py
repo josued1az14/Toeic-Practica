@@ -538,6 +538,38 @@ grid = "".join(f'<line x1="90" y1="{260 - v * 1.2:.0f}" x2="600" y2="{260 - v * 
 scenes["l6-chart"] = diagram("Blender sales by region in thousands of units",
     t(320, 34, "Blender Sales by Region", 18, 700) + t(320, 54, "(thousands of units)", 12, 400, "#64748b") + grid + bars, h=310)
 
+# ---------- Práctica por niveles: gráficos de Part 3 y 4 ----------
+def gtable(label, title, headers, rows, widths):
+    W = sum(widths) + 40
+    h = 62 + 44 * (len(rows) + 1) + 20
+    x0, y = 20, 62
+    body = t(W / 2, 40, title, 19, 700)
+    body += f'<rect x="{x0}" y="{y}" width="{sum(widths)}" height="{44 * (len(rows) + 1)}" rx="10" fill="#fff" stroke="#cbd5e1"/>'
+    body += f'<rect x="{x0}" y="{y}" width="{sum(widths)}" height="44" rx="10" fill="#e2e8f0"/><rect x="{x0}" y="{y+30}" width="{sum(widths)}" height="14" fill="#e2e8f0"/>'
+    for r, row in enumerate([headers] + rows):
+        cx = x0
+        for cell, w in zip(row, widths):
+            body += t(cx + w / 2, y + 28 + r * 44, cell, 16, 700 if r == 0 else 500)
+            cx += w
+        if r > 0:
+            body += f'<line x1="{x0}" y1="{y + r * 44}" x2="{x0 + sum(widths)}" y2="{y + r * 44}" stroke="#e2e8f0"/>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {h}" role="img" aria-label="{label}">\n<rect width="{W}" height="{h}" rx="16" fill="#f6f8fb"/>\n{body}\n</svg>\n'
+
+scenes["pr-g-shuttle"] = gtable("Airport shuttle departures: 6:15, 7:00, 7:45 and 8:30 A.M.", "Hotel → Airport Shuttle",
+    ["Shuttle", "Departs"], [["1", "6:15 A.M."], ["2", "7:00 A.M."], ["3", "7:45 A.M."], ["4", "8:30 A.M."]], [200, 240])
+scenes["pr-g-catering"] = gtable("Lunch platter prices", "Lunch Platters",
+    ["Platter", "Serves", "Price"], [["Sandwich", "10", "$85"], ["Pasta", "12", "$120"], ["Salad", "8", "$70"], ["Sushi", "15", "$150"]], [200, 140, 140])
+scenes["pr-g-weather"] = gtable("Four-day weather forecast", "Weather Forecast",
+    ["Day", "Forecast", "High"], [["Monday", "Sunny", "24°C"], ["Tuesday", "Rain", "18°C"], ["Wednesday", "Showers", "17°C"], ["Thursday", "Sunny", "22°C"]], [180, 180, 120])
+
+def room(x, y, w, h, name, fill="#fff"):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="{fill}" stroke="#475569" stroke-width="3"/>' + t(x + w / 2, y + h / 2 + 6, name, 16, 700)
+scenes["pr-g-floor"] = diagram("Floor plan: Room 101, Room 102 and Kitchen on top; Elevator, Room 103 and Room 104 below",
+    t(320, 36, "Third Floor", 19, 700)
+    + room(80, 60, 160, 90, "Room 101") + room(240, 60, 160, 90, "Room 102") + room(400, 60, 160, 90, "Kitchen", "#fef3c7")
+    + '<rect x="80" y="150" width="480" height="50" fill="#f1f5f9"/>' + t(320, 181, "Hallway", 13, 500, "#64748b")
+    + room(80, 200, 160, 90, "Elevator", "#e2e8f0") + room(240, 200, 160, 90, "Room 103") + room(400, 200, 160, 90, "Room 104"), h=310)
+
 for name, content in scenes.items():
     open(OUT + name + ".svg", "w").write(content)
 print(len(scenes), "scenes")

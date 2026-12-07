@@ -1,4 +1,5 @@
 import type { Exercise, Part } from "@/lib/types";
+import { levelExercises } from "./practice-levels";
 
 /**
  * Práctica por parte: ejercicios cortos y propios para cada parte del examen.
@@ -34,7 +35,7 @@ const photoEx = (image: string, e: Exercise): Exercise => ({
 const L4 = ["A", "B", "C", "D"];
 const L3 = ["A", "B", "C"];
 
-export const practiceParts: PracticePart[] = [
+const baseParts: PracticePart[] = [
   {
     part: 1,
     banner: "/images/banner-p1.svg",
@@ -207,3 +208,15 @@ export const practiceParts: PracticePart[] = [
     ],
   },
 ];
+
+/** Los ejercicios originales son meta 600; se suman los de 785 y 900 de practice-levels.ts. */
+export const practiceParts: PracticePart[] = baseParts.map((p) => ({
+  ...p,
+  exercises: [...p.exercises.map((e) => ({ ...e, level: e.level ?? (600 as const) })), ...levelExercises[p.part]],
+}));
+
+export const LEVELS = [
+  { value: 600, label: "Meta 600", short: "600", description: "Preguntas TOEIC directas: detalle, vocabulario de oficina, tiempos verbales y tipo de palabra." },
+  { value: 785, label: "Meta 785", short: "785", description: "Paráfrasis, trampas de sonido parecido, colocaciones y datos que hay que cruzar entre textos." },
+  { value: 900, label: "Meta 900+", short: "900+", description: "Lo más difícil del examen: inferencias, intención del hablante, gráficos, inversiones y sinónimos poco obvios." },
+] as const;

@@ -76,7 +76,8 @@ for (const group of exerciseGroups) {
     if (exIds.has(ex.id)) fail(`Ejercicio con ID repetido: ${ex.id}`);
     exIds.add(ex.id);
     if (ex.answer < 0 || ex.answer >= ex.options.length) fail(`${ex.id}: índice de respuesta inválido`);
-    if (allPrompts.has(ex.prompt.trim().toLowerCase())) fail(`${ex.id}: repite una pregunta de los simulacros`);
+    // Las preguntas de listening ("Why is the speaker calling?") son genéricas; lo que importa es el audio.
+    if (!ex.audio && allPrompts.has(ex.prompt.trim().toLowerCase())) fail(`${ex.id}: repite una pregunta de los simulacros`);
     if (ex.image && !existsSync(join(process.cwd(), "public", ex.image))) fail(`${ex.id}: no existe public${ex.image}`);
   }
 }

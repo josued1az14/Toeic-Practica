@@ -6,7 +6,7 @@ import { ArrowRight, Headphones, BookOpenText, Lightbulb } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { ExerciseList } from "@/components/learn/exercise-list";
-import { practiceParts } from "@/data/practice";
+import { LEVELS, practiceParts } from "@/data/practice";
 import { useProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 import { asset } from "@/lib/asset";
@@ -14,7 +14,10 @@ import { asset } from "@/lib/asset";
 export function PracticeView() {
   const [part, setPart] = useState(practiceParts[0].part);
   const state = useProgress();
+  const [level, setLevel] = useState<"all" | 600 | 785 | 900>("all");
   const current = practiceParts.find((p) => p.part === part) ?? practiceParts[0];
+  const visible = current.exercises.filter((e) => level === "all" || e.level === level);
+  const levelInfo = LEVELS.find((l) => l.value === level);
 
   return (
     <div className="space-y-6">
@@ -59,7 +62,44 @@ export function PracticeView() {
         </div>
       </div>
 
-      <ExerciseList key={current.part} exercises={current.exercises} title={`${current.exercises.length} ejercicios`} />
+      <div className="space-y-3">
+        <p className="text-sm font-semibold">Elige tu puntaje meta</p>
+        <div className="grid grid-cols-4 gap-2">
+          {([{ value: "all", short: "Todos" }, ...LEVELS] as const).map((l) => {
+            const count = current.exercises.filter((e) => l.value === "all" || e.level === l.value).length;
+            return (
+              <button
+                key={l.value}
+                onClick={() => setLevel(l.value)}
+                className={cn(
+                  "flex flex-col items-center rounded-xl border px-1 py-2 text-sm font-semibold transition-colors hover:bg-accent",
+                  level === l.value && "border-primary bg-primary text-primary-foreground hover:bg-primary"
+                )}
+              >
+                {l.short}
+                <span className={cn("text-[11px] font-normal", level === l.value ? "text-primary-foreground/80" : "text-muted-foreground")}>
+                  {count} ej.
+                </span>
+              </button>
+            );
+          })}
+        </div>
+        <p className="rounded-xl bg-muted/60 p-3 text-sm leading-relaxed text-muted-foreground">
+          {levelInfo ? (
+            <>
+              <strong className="text-foreground">{levelInfo.label}:</strong> {levelInfo.description}
+            </>
+          ) : (
+            <>
+              Todo es nivel TOEIC real. El examen mezcla preguntas directas y difíciles: <strong className="text-foreground">600</strong>{" "}
+              son las directas, <strong className="text-foreground">785</strong> traen paráfrasis y trampas, y{" "}
+              <strong className="text-foreground">900+</strong> son las que separan a los puntajes más altos.
+            </>
+          )}
+        </p>
+      </div>
+
+      <ExerciseList key={`${current.part}-${level}`} exercises={visible} title={`${visible.length} ejercicios`} />
     </div>
   );
 }

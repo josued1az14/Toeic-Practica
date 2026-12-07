@@ -106,6 +106,8 @@ export interface Exercise {
   options: string[];
   answer: number; // índice en options
   explanation: string;
+  /** Puntaje meta en Práctica (todo es nivel TOEIC): 600 directas, 785 paráfrasis y trampas, 900 inferencias y gráficos. */
+  level?: 600 | 785 | 900;
 }
 
 export interface Lesson {

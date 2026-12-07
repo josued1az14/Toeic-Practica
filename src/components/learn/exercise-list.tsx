@@ -43,9 +43,21 @@ function ExerciseItem({ ex, index }: { ex: Exercise; index: number }) {
       <CardContent className="space-y-3">
         <div className="flex gap-2">
           <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">{index + 1}</span>
-          <p className="font-medium">
-            <RichText text={ex.prompt} />
-          </p>
+          <div className="min-w-0 space-y-1">
+            {ex.level && ex.level > 600 && (
+              <span
+                className={cn(
+                  "inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold",
+                  ex.level === 900 ? "bg-orange-500/15 text-orange-700 dark:text-orange-300" : "bg-primary/10 text-primary"
+                )}
+              >
+                Meta {ex.level === 900 ? "900+" : ex.level}
+              </span>
+            )}
+            <p className="font-medium">
+              <RichText text={ex.prompt} />
+            </p>
+          </div>
         </div>
         {ex.image && (
           // eslint-disable-next-line @next/next/no-img-element
