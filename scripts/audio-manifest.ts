@@ -1,0 +1,50 @@
+/**
+ * Lista todas las frases que se pueden escuchar en la web (simulacros, exámenes completos,
+ * ejercicios y vocabulario) con la voz de Piper que les toca.
+ * Uso: npx tsx scripts/audio-manifest.ts > audio-jobs.json
+ * Después: python3 scripts/generate-audio.py audio-jobs.json (lo hace GitHub Actions).
+ */
+import { allTests } from "../src/data/tests";
+import { lessons } from "../src/data/lessons";
+import { practiceParts } from "../src/data/practice";
+import { vocabTopics } from "../src/data/vocabulary";
+import { buildPages } from "../src/lib/exam";
+import { exerciseLines } from "../src/lib/exercise-audio";
+import { clipKey, piperVoiceFor } from "../src/lib/piper-voices";
+import type { AudioLine, Speaker } from "../src/lib/types";
+
+// Copias de NARRATOR y ALT_VOICE (speech.ts es solo para el navegador).
+const NARRATOR: Speaker = { id: "narrator", label: "Narrator", accent: "US", gender: "female" };
+const ALT_VOICE: Speaker = { id: "alt", label: "Speaker", accent: "GB", gender: "male" };
+
+const jobs = new Map<string, { key: string; voice: string; text: string }>();
+let missing = 0;
+
+function add(lines: AudioLine[], speakers: Speaker[]) {
+  for (const line of lines) {
+    const speaker = speakers.find((s) => s.id === line.speaker);
+    if (!speaker) {
+      missing++;
+      continue;
+    }
+    const voice = piperVoiceFor(speaker);
+    const key = clipKey(voice, line.text);
+    jobs.set(key, { key, voice, text: line.text.trim() });
+  }
+}
+
+for (const test of allTests) {
+  if (test.section !== "listening") continue;
+  for (const page of buildPages(test)) if (page.audio) add(page.audio, [NARRATOR, ...(page.speakers ?? [])]);
+}
+for (const ex of [...lessons.flatMap((l) => l.exercises), ...practiceParts.flatMap((p) => p.exercises)]) {
+  if (ex.audio) add(exerciseLines(ex.audio), [NARRATOR, ALT_VOICE]);
+}
+for (const topic of vocabTopics) {
+  for (const w of topic.words) add([{ speaker: NARRATOR.id, text: `${w.term}. ${w.example}` }], [NARRATOR]);
+}
+
+const list = [...jobs.values()].sort((a, b) => a.voice.localeCompare(b.voice) || a.key.localeCompare(b.key));
+process.stdout.write(JSON.stringify(list, null, 1));
+const chars = list.reduce((n, j) => n + j.text.length, 0);
+console.error(`${list.length} frases · ${chars} caracteres · ${new Set(list.map((j) => j.voice)).size} voces${missing ? ` · ${missing} sin hablante` : ""}`);

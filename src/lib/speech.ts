@@ -1,5 +1,6 @@
 "use client";
 
+import { clipUrls } from "./audio-clips";
 import type { Accent, AudioLine, Speaker } from "./types";
 
 /**
@@ -182,9 +183,15 @@ let session = 0;
 export function stopSpeech() {
   session++;
   if (isSpeechSupported()) window.speechSynthesis.cancel();
+  if (audioEl) {
+    audioEl.onended = null;
+    audioEl.pause();
+  }
 }
 
 export interface PlayOptions {
+  /** Usar siempre la voz del dispositivo (para probar voces en /voces). */
+  deviceVoice?: boolean;
   rate?: number;
   pauseMs?: number;
   onLine?: (index: number) => void;
@@ -196,7 +203,52 @@ export interface PlayOptions {
  * Reproduce un guion completo, línea por línea, con pausas naturales.
  * IMPORTANTE: llámala directamente desde el clic, sin "await" antes.
  */
+let audioEl: HTMLAudioElement | null = null;
+
+/** Reproduce los MP3 uno tras otro en un solo elemento <audio> (así el iPhone lo permite tras el primer toque). */
+function playClips(urls: string[], opts: PlayOptions): Promise<void> {
+  const my = ++session;
+  if (isSpeechSupported()) window.speechSynthesis.cancel();
+  audioEl ??= new Audio();
+  const el = audioEl;
+  // La velocidad "normal" (0.95) equivale a la grabación original.
+  const speed = Math.min(1.2, Math.max(0.8, (opts.rate ?? 0.95) / 0.95));
+  const pause = opts.pauseMs ?? 450;
+  return new Promise<void>((resolve) => {
+    let i = 0;
+    let started = false;
+    const next = () => {
+      if (my !== session) return resolve();
+      if (i >= urls.length) {
+        opts.onLine?.(-1);
+        return resolve();
+      }
+      const idx = i++;
+      opts.onLine?.(idx);
+      el.src = urls[idx];
+      el.playbackRate = speed;
+      el.onended = () => setTimeout(next, pause);
+      el.onerror = () => setTimeout(next, 0);
+      el.play()
+        .then(() => {
+          started = true;
+        })
+        .catch((err: DOMException) => {
+          if (my !== session) return resolve();
+          if (err.name === "NotAllowedError" && !started) {
+            opts.onBlocked?.();
+            return resolve();
+          }
+          if (err.name !== "AbortError") setTimeout(next, 0);
+        });
+    };
+    next(); // dentro del toque
+  });
+}
+
 export function playScript(lines: AudioLine[], speakers: Speaker[], opts: PlayOptions = {}): Promise<void> {
+  const urls = opts.deviceVoice ? null : clipUrls(lines, speakers);
+  if (urls) return playClips(urls, opts);
   if (!isSpeechSupported()) {
     opts.onBlocked?.();
     return Promise.resolve();

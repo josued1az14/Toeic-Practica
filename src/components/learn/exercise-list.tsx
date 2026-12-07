@@ -9,28 +9,17 @@ import { AudioPlayer } from "@/components/audio-player";
 import { RichText } from "@/components/rich-text";
 import { progress, useProgress } from "@/lib/progress";
 import { ALT_VOICE } from "@/lib/speech";
-import type { AudioLine, Exercise } from "@/lib/types";
+import type { Exercise } from "@/lib/types";
+import { exerciseLines } from "@/lib/exercise-audio";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
 
-/** Convierte "Woman: ... Man: ..." o "A. ... B. ..." en líneas con voces distintas. */
-function toLines(audio: string): AudioLine[] {
-  const parts = audio.split(/(?=\b(?:Woman|Man):)|(?=\s[A-D]\.\s)/g).map((s) => s.trim()).filter(Boolean);
-  return parts.map((p) => {
-    const isWoman = p.startsWith("Woman:");
-    const isMan = p.startsWith("Man:");
-    const text = p.replace(/^(Woman|Man):\s*/, "");
-    // Mujer y preguntas → narradora; hombre y opciones (A. B. C.) → segunda voz
-    const speaker = isWoman ? "narrator" : isMan ? "alt" : /^[A-D]\.\s/.test(text) ? "alt" : "narrator";
-    return { speaker, text };
-  });
-}
 
 function ExerciseItem({ ex, index }: { ex: Exercise; index: number }) {
   const [chosen, setChosen] = useState<number | null>(null);
   const done = chosen !== null;
   const correct = chosen === ex.answer;
-  const lines = useMemo(() => (ex.audio ? toLines(ex.audio) : null), [ex.audio]);
+  const lines = useMemo(() => (ex.audio ? exerciseLines(ex.audio) : null), [ex.audio]);
 
   function choose(i: number) {
     if (done) return;

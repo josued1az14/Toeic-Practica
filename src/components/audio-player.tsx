@@ -26,7 +26,7 @@ export function AudioPlayer({ lines, speakers = [], rate = 0.95, maxPlays, plays
   const [blocked, setBlocked] = useState(false);
 
   useEffect(() => {
-    setSupported(isSpeechSupported());
+    setSupported(isSpeechSupported() || typeof window.Audio === "function");
     return () => stopSpeech();
   }, []);
 
@@ -91,9 +91,9 @@ export function AudioPlayer({ lines, speakers = [], rate = 0.95, maxPlays, plays
       ) : (
         !compact && (
           <p className="w-full text-xs text-muted-foreground">
-            ¿No se escucha? Quita el modo silencio y sube el volumen. ¿Suena robótica?{" "}
+            ¿No se escucha? Quita el modo silencio y sube el volumen.{" "}
             <Link href="/voces/" className="underline">
-              Mejora las voces
+              Ajustes de voz
             </Link>
             .
           </p>

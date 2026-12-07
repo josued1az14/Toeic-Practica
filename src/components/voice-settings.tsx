@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Check, Play, Sparkles } from "lucide-react";
+import { AudioLines, Check, Play, Sparkles } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -17,7 +17,69 @@ import {
   voiceQuality,
   type VoicePrefs,
 } from "@/lib/speech";
+import { Switch } from "@/components/ui/switch";
+import { clipsAvailable, clipsEnabled, loadClipManifest, setClipsEnabled } from "@/lib/audio-clips";
+import { NARRATOR } from "@/lib/speech";
 import { cn } from "@/lib/utils";
+
+/** Frase de muestra que también existe como MP3 (es la tarjeta "agenda" del vocabulario). */
+const CLIP_SAMPLE = "agenda. The first item on the agenda is the budget.";
+
+function NaturalVoicesCard() {
+  const [available, setAvailable] = useState<boolean | null>(null);
+  const [on, setOn] = useState(true);
+
+  useEffect(() => {
+    setOn(clipsEnabled());
+    loadClipManifest().then(() => setAvailable(clipsAvailable()));
+  }, []);
+
+  return (
+    <Card className="border-primary/40">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <AudioLines className="size-5 text-primary" /> Voces naturales (MP3)
+        </CardTitle>
+        <CardDescription>
+          Los audios de los simulacros, la práctica y el vocabulario vienen grabados con voces neuronales (Piper), con
+          acentos de EE. UU. y Reino Unido. Suenan igual en cualquier celular, también en iPhone, y no dependen de las voces
+          que tengas instaladas.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="flex items-center justify-between gap-4 rounded-xl border p-4">
+          <div className="space-y-1">
+            <p className="font-semibold">Usar voces naturales</p>
+            <p className="text-sm text-muted-foreground">
+              {available === null
+                ? "Revisando…"
+                : available
+                  ? "Disponibles. Si las apagas, se usa la voz de tu dispositivo."
+                  : "Todavía no están disponibles en esta versión; mientras tanto se usa la voz de tu dispositivo."}
+            </p>
+          </div>
+          <Switch
+            checked={on && available !== false}
+            disabled={!available}
+            onCheckedChange={(v) => {
+              setOn(v);
+              setClipsEnabled(v);
+            }}
+          />
+        </div>
+        {available && on && (
+          <Button variant="outline" onClick={() => playScript([{ speaker: NARRATOR.id, text: CLIP_SAMPLE }], [NARRATOR], { rate: 0.95 })}>
+            <Play /> Escuchar ejemplo
+          </Button>
+        )}
+        <p className="text-xs text-muted-foreground">
+          Las frases que no tienen MP3 (por ejemplo, el conjugador de verbos) siguen usando la voz del dispositivo, que puedes
+          elegir abajo.
+        </p>
+      </CardContent>
+    </Card>
+  );
+}
 
 const SAMPLE = "Good morning. The meeting has been moved to three o'clock in Conference Room B.";
 
@@ -61,7 +123,7 @@ export function VoiceSettings() {
     const prev = getVoicePrefs();
     // Se prueba exactamente esa voz, sin cambiar la preferencia guardada.
     setVoicePrefs({ ...prev, [gender]: v.voiceURI });
-    playScript([{ speaker: "t", text: SAMPLE }], [{ id: "t", label: "Test", accent: "US", gender }], { rate: 0.95 });
+    playScript([{ speaker: "t", text: SAMPLE }], [{ id: "t", label: "Test", accent: "US", gender }], { rate: 0.95, deviceVoice: true });
     setVoicePrefs(prev);
   }
 
@@ -75,10 +137,11 @@ export function VoiceSettings() {
 
   return (
     <div className="space-y-6">
+      <NaturalVoicesCard />
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Sparkles className="size-5 text-primary" /> Cómo conseguir voces más naturales
+            <Sparkles className="size-5 text-primary" /> Voces del dispositivo: cómo mejorarlas
           </CardTitle>
           <CardDescription>
             La web usa las voces instaladas en tu dispositivo. Descarga una voz de mejor calidad una sola vez y todos los
