@@ -46,7 +46,7 @@ export function AudioPlayer({ lines, speakers = [], rate = 0.95, maxPlays, plays
       return;
     }
     setBlocked(false);
-    const done = playScript(lines, [NARRATOR, ...speakers], { rate, onLine, onBlocked: () => setBlocked(true) });
+    const done = playScript(lines, [...speakers, NARRATOR], { rate, onLine, onBlocked: () => setBlocked(true) });
     onPlay?.();
     setPlaying(true);
     await done;

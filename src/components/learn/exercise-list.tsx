@@ -8,9 +8,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { AudioPlayer } from "@/components/audio-player";
 import { RichText } from "@/components/rich-text";
 import { progress, useProgress } from "@/lib/progress";
-import { ALT_VOICE } from "@/lib/speech";
 import type { Exercise } from "@/lib/types";
-import { exerciseLines } from "@/lib/exercise-audio";
+import { exerciseLines, exerciseSpeakers } from "@/lib/exercise-audio";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
 
@@ -52,7 +51,7 @@ function ExerciseItem({ ex, index }: { ex: Exercise; index: number }) {
           // eslint-disable-next-line @next/next/no-img-element
           <img src={asset(ex.image)} alt={ex.imageAlt ?? ""} className="mx-auto w-full max-w-md rounded-xl border" />
         )}
-        {lines && <AudioPlayer lines={lines} speakers={[ALT_VOICE]} compact />}
+        {lines && <AudioPlayer lines={lines} speakers={exerciseSpeakers(ex.id)} compact />}
         <div className={cn("grid gap-2", ex.options.every((o) => o.length <= 2) ? "grid-cols-4" : "sm:grid-cols-2")}>
           {ex.options.map((o, i) => (
             <button

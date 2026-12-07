@@ -1,6 +1,6 @@
 /**
  * Lista todas las frases que se pueden escuchar en la web (simulacros, exámenes completos,
- * ejercicios y vocabulario) con la voz de Piper que les toca.
+ * ejercicios y vocabulario) con la voz de Kokoro que les toca.
  * Uso: npx tsx scripts/audio-manifest.ts > audio-jobs.json
  * Después: python3 scripts/generate-audio.py audio-jobs.json (lo hace GitHub Actions).
  */
@@ -9,13 +9,12 @@ import { lessons } from "../src/data/lessons";
 import { practiceParts } from "../src/data/practice";
 import { vocabTopics } from "../src/data/vocabulary";
 import { buildPages } from "../src/lib/exam";
-import { exerciseLines } from "../src/lib/exercise-audio";
-import { clipKey, piperVoiceFor } from "../src/lib/piper-voices";
+import { exerciseLines, exerciseSpeakers } from "../src/lib/exercise-audio";
+import { clipKey, voiceFor } from "../src/lib/tts-voices";
 import type { AudioLine, Speaker } from "../src/lib/types";
 
-// Copias de NARRATOR y ALT_VOICE (speech.ts es solo para el navegador).
+// Copia de NARRATOR (speech.ts es solo para el navegador).
 const NARRATOR: Speaker = { id: "narrator", label: "Narrator", accent: "US", gender: "female" };
-const ALT_VOICE: Speaker = { id: "alt", label: "Speaker", accent: "GB", gender: "male" };
 
 const jobs = new Map<string, { key: string; voice: string; text: string }>();
 let missing = 0;
@@ -27,7 +26,7 @@ function add(lines: AudioLine[], speakers: Speaker[]) {
       missing++;
       continue;
     }
-    const voice = piperVoiceFor(speaker);
+    const voice = voiceFor(speaker);
     const key = clipKey(voice, line.text);
     jobs.set(key, { key, voice, text: line.text.trim() });
   }
@@ -35,10 +34,10 @@ function add(lines: AudioLine[], speakers: Speaker[]) {
 
 for (const test of allTests) {
   if (test.section !== "listening") continue;
-  for (const page of buildPages(test)) if (page.audio) add(page.audio, [NARRATOR, ...(page.speakers ?? [])]);
+  for (const page of buildPages(test)) if (page.audio) add(page.audio, [...(page.speakers ?? []), NARRATOR]);
 }
 for (const ex of [...lessons.flatMap((l) => l.exercises), ...practiceParts.flatMap((p) => p.exercises)]) {
-  if (ex.audio) add(exerciseLines(ex.audio), [NARRATOR, ALT_VOICE]);
+  if (ex.audio) add(exerciseLines(ex.audio), [...exerciseSpeakers(ex.id), NARRATOR]);
 }
 for (const topic of vocabTopics) {
   for (const w of topic.words) add([{ speaker: NARRATOR.id, text: `${w.term}. ${w.example}` }], [NARRATOR]);

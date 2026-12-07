@@ -1,3 +1,4 @@
+import { assignVoices } from "./tts-voices";
 import type { AudioLine, Part, Question, QuestionSet, Speaker, Test } from "./types";
 
 export const PART_NAMES: Record<Part, string> = {
@@ -42,7 +43,8 @@ export function buildPages(test: Test): ExamPage[] {
         questions,
         numbers,
         audio: buildAudio(set, questions, numbers, gi),
-        speakers: set.speakers,
+        // cada página (conversación o pregunta de Part 2) suena con otras voces
+        speakers: set.speakers ? assignVoices(set.speakers, `${set.id}-${gi}`) : undefined,
       });
     });
   });

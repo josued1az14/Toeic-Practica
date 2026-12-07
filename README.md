@@ -7,7 +7,7 @@ Web para aprender y practicar el **TOEIC Listening & Reading**, con explicacione
 - **Vocabulario**: 320 palabras en 12 temas con repaso espaciado (cajas de Leitner guardadas en el navegador, `src/lib/srs.ts`) y tarjetas por tema.
 - **Simulacros**: 6 de Listening y 6 de Reading (50 preguntas cada uno, 600 en total). El 6 es el **Desafío 900** (nivel alto, con preguntas de gráfico en Part 3 y 4).
 - **Examen completo de 200 preguntas** (A y B): Listening 1–100 y Reading 101–200 con 75 minutos reales; al hacer las dos partes se muestra el puntaje total sobre 990 (`src/data/tests/full.ts`).
-- Los simulacros: Listening con voces naturales en MP3 (Piper, generadas en GitHub Actions con `scripts/generate-audio.py`; si falta un MP3 se usa la voz del navegador) y varios acentos y Reading con cronómetro. Modo examen (audio una sola vez) y modo práctica (repetir, comprobar y transcripción).
+- Los simulacros: Listening con voces naturales en MP3 (Kokoro, con voces que cambian en cada conversación; generadas en GitHub Actions con `scripts/generate-audio.py`; si falta un MP3 se usa la voz del navegador) y varios acentos y Reading con cronómetro. Modo examen (audio una sola vez) y modo práctica (repetir, comprobar y transcripción).
 - **Errores**: repaso de lo que fallaste, agrupado por habilidad.
 - **Puntaje**: cómo se califica, niveles MCER y calculadora estimada.
 - **Voces**: elige y prueba las voces de tu dispositivo; la web prioriza automáticamente las más naturales ("Natural", "Premium", "Enhanced", Google) y descarta las voces robóticas.

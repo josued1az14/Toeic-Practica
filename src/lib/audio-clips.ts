@@ -1,5 +1,5 @@
 import { asset } from "./asset";
-import { clipKey, piperVoiceFor } from "./piper-voices";
+import { clipKey, voiceFor } from "./tts-voices";
 import type { AudioLine, Speaker } from "./types";
 
 /**
@@ -53,7 +53,7 @@ export function clipUrls(lines: AudioLine[], speakers: Speaker[]): string[] | nu
   for (const line of lines) {
     const speaker = speakers.find((s) => s.id === line.speaker);
     if (!speaker) return null;
-    const key = clipKey(piperVoiceFor(speaker), line.text);
+    const key = clipKey(voiceFor(speaker), line.text);
     if (!manifest.has(key)) return null;
     urls.push(asset(`/audio/${key}.mp3`));
   }

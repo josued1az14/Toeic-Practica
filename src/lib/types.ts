@@ -28,6 +28,8 @@ export interface Speaker {
   label: string; // "Man", "Woman", "Man 2"
   accent: Accent;
   gender: "male" | "female";
+  /** Voz de Kokoro asignada (la pone assignVoices); sin ella se usa la predeterminada. */
+  voice?: string;
 }
 
 export interface AudioLine {

@@ -29,7 +29,7 @@ jobs:
       - run: npm install
       - run: npm run check:content
 
-      # Voces naturales: genera un MP3 por frase con Piper. Si algo falla, la web sigue
+      # Voces naturales: genera un MP3 por frase con Kokoro. Si algo falla, la web sigue
       # funcionando con la voz del navegador.
       - name: Lista de frases para el audio
         run: npx tsx scripts/audio-manifest.ts > audio-jobs.json
@@ -39,14 +39,14 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .audio-cache
-          key: piper-audio-${{ hashFiles('audio-jobs.json', 'scripts/generate-audio.py') }}
-          restore-keys: piper-audio-
-      - name: Generar MP3 con Piper
+          key: kokoro-audio-${{ hashFiles('audio-jobs.json', 'scripts/generate-audio.py') }}
+          restore-keys: kokoro-audio-
+      - name: Generar MP3 con Kokoro
         continue-on-error: true
-        timeout-minutes: 40
+        timeout-minutes: 75
         run: |
           sudo apt-get install -y -qq ffmpeg > /dev/null || true
-          pip install --quiet "piper-tts>=1.2,<2"
+          pip install --quiet kokoro-onnx soundfile
           python scripts/generate-audio.py audio-jobs.json
 
       - run: npm run build
