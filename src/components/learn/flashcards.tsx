@@ -9,7 +9,7 @@ import { NARRATOR, playScript } from "@/lib/speech";
 import type { VocabTopic, VocabWord } from "@/lib/types";
 import { VocabIcon } from "@/components/learn/vocab-icons";
 
-const POS_ES: Record<VocabWord["pos"], string> = {
+export const POS_ES: Record<VocabWord["pos"], string> = {
   noun: "sustantivo",
   verb: "verbo",
   adjective: "adjetivo",

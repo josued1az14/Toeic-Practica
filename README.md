@@ -4,7 +4,7 @@ Web para aprender y practicar el **TOEIC Listening & Reading**, con explicacione
 
 - **Aprender**: 21 lecciones — estrategias para cada parte (1–7), trampas comunes, plan de estudio de 4 semanas, manejo del tiempo y 12 temas de gramática de Part 5/6. Cada lección trae ejemplo resuelto y ejercicios propios.
 - **Práctica por parte y puntaje meta** (600 · 785 · 900+, todo nivel TOEIC): 61 ejercicios cortos para entrenar Part 1 a Part 7 por separado, con explicación al instante.
-- **Vocabulario**: 70 palabras en 7 temas, con tarjetas y pronunciación.
+- **Vocabulario**: 320 palabras en 12 temas con repaso espaciado (cajas de Leitner guardadas en el navegador, `src/lib/srs.ts`) y tarjetas por tema.
 - **Simulacros**: 6 de Listening y 6 de Reading (50 preguntas cada uno, 600 en total). El 6 es el **Desafío 900** (nivel alto, con preguntas de gráfico en Part 3 y 4).
 - **Examen completo de 200 preguntas** (A y B): Listening 1–100 y Reading 101–200 con 75 minutos reales; al hacer las dos partes se muestra el puntaje total sobre 990 (`src/data/tests/full.ts`).
 - Los simulacros: Listening con voces de varios acentos (EE. UU., Reino Unido, Australia, Canadá) y Reading con cronómetro. Modo examen (audio una sola vez) y modo práctica (repetir, comprobar y transcripción).

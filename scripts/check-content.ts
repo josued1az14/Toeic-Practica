@@ -82,6 +82,14 @@ for (const group of exerciseGroups) {
   }
 }
 const words = vocabTopics.reduce((n, t) => n + t.words.length, 0);
+for (const t of vocabTopics) {
+  const seen = new Set<string>();
+  for (const w of t.words) {
+    if (!w.term || !w.pos || !w.es || !w.example) fail(`Vocabulario ${t.slug}: palabra incompleta "${w.term}"`);
+    if (seen.has(w.term)) fail(`Vocabulario ${t.slug}: "${w.term}" está repetida`);
+    seen.add(w.term);
+  }
+}
 for (const l of lessons)
   for (const b of l.blocks)
     if (b.type === "image" && !existsSync(join(process.cwd(), "public", b.src))) fail(`${l.slug}: no existe public${b.src}`);

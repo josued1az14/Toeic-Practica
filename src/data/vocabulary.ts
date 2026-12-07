@@ -1,6 +1,7 @@
 import type { VocabTopic } from "@/lib/types";
+import { extraTopics, extraWords, parseWords } from "./vocabulary-extra";
 
-export const vocabTopics: VocabTopic[] = [
+const baseTopics: VocabTopic[] = [
   {
     slug: "oficina",
     title: "Oficina y reuniones",
@@ -114,3 +115,12 @@ export const vocabTopics: VocabTopic[] = [
     ],
   },
 ];
+
+/** Temas originales + palabras extra + temas nuevos. */
+export const vocabTopics: VocabTopic[] = [
+  ...baseTopics.map((t) => ({ ...t, words: [...t.words, ...parseWords(extraWords[t.slug] ?? "")] })),
+  ...extraTopics.map((t) => ({ slug: t.slug, title: t.title, words: parseWords(t.words) })),
+];
+
+/** Id estable de cada tarjeta para el repaso espaciado. */
+export const cardId = (topic: string, term: string) => `${topic}:${term}`;
