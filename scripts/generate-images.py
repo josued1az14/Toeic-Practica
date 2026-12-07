@@ -503,6 +503,41 @@ scenes["lesson-parts"] = diagram("Noun, verb, adjective and adverb in a sentence
               for i, (n, c, a, b, e) in enumerate([("Sustantivo", BLUE, "-tion -ment", "-ness -ity -er", "the ___ of"), ("Verbo", GREEN, "-ize -ify", "-en -ate", "will ___ / to ___"),
                                                     ("Adjetivo", ORANGE, "-ful -ive -able", "-al -ous -ent", "a ___ + sustantivo"), ("Adverbio", PURPLE, "-ly", "", "verbo + ___")])), h=310)
 
+# ---------- Simulacro 6 (Desafío 900) ----------
+def stacked_chair(x, y, color):
+    return (f'<rect x="{x}" y="{y}" width="56" height="8" rx="3" fill="{color}"/>'
+            f'<rect x="{x+46}" y="{y-44}" width="9" height="48" rx="3" fill="{color}"/>')
+stack = "".join(stacked_chair(70 + c * 92, 250 - i * 12, ["#2e6da4", "#c0392b", "#27ae60", "#7f8c8d"][c]) for c in range(4) for i in range(7))
+legs = "".join(f'<rect x="{70 + c * 92 + d}" y="258" width="6" height="34" fill="#3d4652"/>' for c in range(4) for d in (4, 46))
+scenes["ch-chairs"] = svg("Chairs stacked against a wall in an empty room",
+    '<rect width="480" height="320" fill="#ece7df"/><rect y="292" width="480" height="28" fill="#b8a48c"/><rect y="150" width="480" height="6" fill="#d8cfc2"/>'
+    '<rect x="410" y="60" width="50" height="232" fill="#a0846a"/><circle cx="418" cy="180" r="4" fill="#d4ac0d"/>' + legs + stack)
+
+empty_rows = "".join(chair(x, 268, "#5b6573", -1) for x in (300, 370, 440))
+podium = ('<path d="M120 300 L200 300 L192 196 L128 196z" fill="#6f543e"/><rect x="116" y="188" width="88" height="12" rx="3" fill="#8a6a4f"/>'
+          '<path d="M186 188 L214 150" stroke="#2c2c2c" stroke-width="4"/><rect x="208" y="138" width="12" height="18" rx="5" fill="#2c2c2c"/>')
+scenes["ch-podium"] = svg("A man at a podium adjusting a microphone in front of empty chairs",
+    '<rect width="480" height="320" fill="#e6ebf1"/><rect y="296" width="480" height="24" fill="#a9b3bf"/><rect x="40" y="30" width="200" height="110" fill="#fdfdfd" stroke="#7a8796" stroke-width="4"/>'
+    + standing(160, 296, "#34495e", "#2c3e50", SKIN[1], HAIR[1], [(140, 188), (212, 146)]) + podium + empty_rows)
+
+light = ('<rect x="398" y="40" width="10" height="150" fill="#4a4a4a"/><rect x="384" y="30" width="38" height="92" rx="8" fill="#2c2c2c"/>'
+         '<circle cx="403" cy="52" r="11" fill="#e74c3c"/><circle cx="403" cy="78" r="11" fill="#5d4d1f"/><circle cx="403" cy="104" r="11" fill="#1e4d2b"/>')
+crosswalk = "".join(f'<rect x="{30 + i * 34}" y="270" width="20" height="40" fill="#f4f4f4"/>' for i in range(10))
+scenes["ch-traffic"] = svg("Cars stopped at a red traffic light at an intersection",
+    '<rect width="480" height="320" fill="#dbe7f0"/><rect y="150" width="480" height="170" fill="#8e959c"/><rect y="150" width="480" height="8" fill="#c9ced6"/>'
+    '<rect x="0" y="40" width="120" height="110" fill="#c9b79c"/><rect x="250" y="60" width="110" height="90" fill="#b7a58b"/>'
+    + crosswalk + car(40, 200, "#c0392b") + car(150, 200, "#2e86c1") + car(260, 200, "#f39c12") + light)
+
+regions = [("North", 120, BLUE), ("South", 90, BLUE), ("East", 150, BLUE), ("West", 60, BLUE)]
+bars = ""
+for i, (name, v, c) in enumerate(regions):
+    x = 120 + i * 120
+    h = v * 1.2
+    bars += f'<rect x="{x}" y="{260 - h:.0f}" width="70" height="{h:.0f}" rx="6" fill="{c}"/>' + t(x + 35, 252 - h, str(v), 15, 700) + t(x + 35, 284, name, 15, 600)
+grid = "".join(f'<line x1="90" y1="{260 - v * 1.2:.0f}" x2="600" y2="{260 - v * 1.2:.0f}" stroke="#dbe3ec"/>' + t(80, 265 - v * 1.2, str(v), 12, 400, "#64748b", "end") for v in (0, 50, 100, 150))
+scenes["l6-chart"] = diagram("Blender sales by region in thousands of units",
+    t(320, 34, "Blender Sales by Region", 18, 700) + t(320, 54, "(thousands of units)", 12, 400, "#64748b") + grid + bars, h=310)
+
 for name, content in scenes.items():
     open(OUT + name + ".svg", "w").write(content)
 print(len(scenes), "scenes")

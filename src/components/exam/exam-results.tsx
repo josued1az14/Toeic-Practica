@@ -11,9 +11,9 @@ import { PassageView } from "@/components/passage-view";
 import { QuestionBlock } from "@/components/exam/question-block";
 import { Transcript } from "@/components/exam/transcript";
 import { PART_NAMES, type ExamPage } from "@/lib/exam";
-import { progress, type Attempt, type Mistake } from "@/lib/progress";
+import { progress, useProgress, type Attempt, type Mistake } from "@/lib/progress";
 import { asset } from "@/lib/asset";
-import { estimateSectionScore } from "@/lib/scoring";
+import { estimateSectionScore, levelFor } from "@/lib/scoring";
 import type { Choice, Part, Test } from "@/lib/types";
 
 interface Props {
@@ -84,6 +84,14 @@ export function ExamResults({ test, pages, answers, mode, onExit }: Props) {
   }, [summary, test, mode]);
 
   const pct = Math.round((summary.correct / summary.total) * 100);
+  const { attempts } = useProgress();
+  // Examen completo: si ya hiciste la otra sección, se suman las dos para el total sobre 990.
+  const partnerId =
+    test.variant === "full"
+      ? test.id.replace(test.section === "listening" ? "listening" : "reading", test.section === "listening" ? "reading" : "listening")
+      : null;
+  const partner = partnerId ? attempts.find((a) => a.testId === partnerId) : undefined;
+  const totalScore = partner ? partner.estimated + summary.estimated : null;
   const visiblePages = pages
     .map((p) => ({ ...p, questions: p.questions.filter((q) => filter === "todas" || answers[q.id] !== q.answer) }))
     .filter((p) => p.questions.length > 0);
@@ -113,6 +121,30 @@ export function ExamResults({ test, pages, answers, mode, onExit }: Props) {
               </Link>
             </p>
           </div>
+
+          {test.variant === "full" && (
+            <div className="rounded-xl border-2 border-primary/30 p-4">
+              {totalScore !== null ? (
+                <>
+                  <p className="text-sm text-muted-foreground">Puntaje total del examen completo (Listening + Reading)</p>
+                  <p className="text-4xl font-bold tabular-nums">
+                    {totalScore}
+                    <span className="text-lg font-medium text-muted-foreground"> / 990</span>
+                  </p>
+                  <p className="mt-1 text-sm">
+                    {test.section === "listening" ? summary.estimated : partner!.estimated} (Listening) +{" "}
+                    {test.section === "reading" ? summary.estimated : partner!.estimated} (Reading) · Nivel{" "}
+                    <strong>{levelFor(totalScore).name}</strong> ({levelFor(totalScore).cefr})
+                  </p>
+                </>
+              ) : (
+                <p className="text-sm">
+                  <strong>Te falta la otra mitad.</strong> Haz el {test.section === "listening" ? "Reading" : "Listening"} de este mismo
+                  examen completo y aquí verás tu puntaje total sobre 990.
+                </p>
+              )}
+            </div>
+          )}
 
           <div className="space-y-3">
             {(Object.entries(summary.byPart) as [string, { correct: number; total: number }][]).map(([part, s]) => (

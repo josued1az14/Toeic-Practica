@@ -71,6 +71,8 @@ export interface Test {
   description: string;
   /** Minutos (solo Reading tiene cronómetro). */
   minutes: number;
+  /** "challenge" = Desafío 900, "full" = examen completo de 100 preguntas por sección. */
+  variant?: "standard" | "challenge" | "full";
   sets: QuestionSet[];
 }
 
