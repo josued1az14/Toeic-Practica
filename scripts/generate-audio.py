@@ -49,6 +49,9 @@ def voice_path(voice: str) -> str | None:
 
 def synth_voice(voice: str, model: str, jobs: list[dict]) -> list[str]:
     """Genera todas las frases de una voz (la voz se carga una sola vez)."""
+    import warnings
+
+    warnings.filterwarnings("ignore", category=DeprecationWarning)
     from piper import PiperVoice  # importado aquí para que cada proceso cargue su propia copia
 
     pv = PiperVoice.load(model)

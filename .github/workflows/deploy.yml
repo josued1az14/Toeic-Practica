@@ -46,7 +46,7 @@ jobs:
         timeout-minutes: 40
         run: |
           sudo apt-get install -y -qq ffmpeg > /dev/null || true
-          pip install --quiet piper-tts
+          pip install --quiet "piper-tts>=1.2,<2"
           python scripts/generate-audio.py audio-jobs.json
 
       - run: npm run build
