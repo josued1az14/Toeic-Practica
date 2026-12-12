@@ -5,6 +5,7 @@
  * - Hablantes del guion definidos · imágenes existentes
  * - Ejercicios de Aprender con respuesta válida y sin repetir preguntas de los simulacros
  */
+import { wordLists } from "../src/data/word-lists";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { tests } from "../src/data/tests";
@@ -82,6 +83,15 @@ for (const group of exerciseGroups) {
   }
 }
 const words = vocabTopics.reduce((n, t) => n + t.words.length, 0);
+for (const l of wordLists) {
+  const seen = new Set<string>();
+  for (const w of l.words) {
+    if (!w.term || !w.es || !w.example) fail(`Lista ${l.slug}: palabra incompleta "${w.term}"`);
+    if (seen.has(w.term)) fail(`Lista ${l.slug}: "${w.term}" está repetida`);
+    seen.add(w.term);
+  }
+}
+if (new Set(wordLists.map((l) => l.slug)).size !== wordLists.length) fail("Listas con slug repetido");
 for (const t of vocabTopics) {
   const seen = new Set<string>();
   for (const w of t.words) {

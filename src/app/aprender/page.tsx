@@ -1,10 +1,14 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, Compass, PenLine } from "lucide-react";
+import { ArrowRight, BookA, Compass, Layers, PenLine, SpellCheck } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { HashTabs } from "@/components/hash-tabs";
+import { HubCard } from "@/components/hub-card";
+import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { vocabTopics } from "@/data/vocabulary";
+import { wordLists } from "@/data/word-lists";
 import { grammarLessons, lessonImage, strategyLessons } from "@/data/lessons";
 import { asset } from "@/lib/asset";
 import type { Lesson } from "@/lib/types";
@@ -44,32 +48,74 @@ function LessonGrid({ lessons }: { lessons: Lesson[] }) {
 }
 
 export default function AprenderPage() {
+  const listWords = wordLists.reduce((n, l) => n + l.words.length, 0);
+  const topicWords = vocabTopics.reduce((n, t) => n + t.words.length, 0);
   return (
     <div className="space-y-6">
       <div className="space-y-2">
         <h1 className="text-3xl font-bold tracking-tight">Aprender</h1>
         <p className="max-w-2xl text-muted-foreground">
-          Cada lección explica el tema, muestra un ejemplo resuelto paso a paso y termina con ejercicios propios. Estos
-          ejercicios <strong>no</strong> salen en los simulacros, así que cuando hagas un examen vas a medir lo que
-          aprendiste, no lo que memorizaste.
+          Aquí está la <strong>teoría</strong>: cómo funciona cada parte del examen, la gramática y el vocabulario, con
+          explicaciones en español y ejemplos. Cuando quieras ponerte a prueba, ve a{" "}
+          <Link href="/practica/" className="font-medium text-primary underline-offset-4 hover:underline">
+            Practicar
+          </Link>
+          .
         </p>
       </div>
-      <Tabs defaultValue="estrategias">
-        <TabsList className="max-w-md">
-          <TabsTrigger value="estrategias">
+      <HashTabs defaultValue="estrategias" values={["estrategias", "gramatica", "vocabulario"]} className="gap-5">
+        <TabsList className="grid h-auto w-full max-w-lg grid-cols-3">
+          <TabsTrigger value="estrategias" className="px-1 text-xs sm:text-sm">
             <Compass className="size-4" /> Estrategias
           </TabsTrigger>
-          <TabsTrigger value="gramatica">
+          <TabsTrigger value="gramatica" className="px-1 text-xs sm:text-sm">
             <PenLine className="size-4" /> Gramática
           </TabsTrigger>
+          <TabsTrigger value="vocabulario" className="px-1 text-xs sm:text-sm">
+            <BookA className="size-4" /> Vocabulario
+          </TabsTrigger>
         </TabsList>
-        <TabsContent value="estrategias">
+        <TabsContent value="estrategias" className="space-y-4">
+          <p className="text-sm text-muted-foreground">Qué evalúa cada parte del examen, cómo resolverla y las trampas más comunes.</p>
           <LessonGrid lessons={strategyLessons} />
         </TabsContent>
-        <TabsContent value="gramatica">
+        <TabsContent value="gramatica" className="space-y-4">
+          <HubCard
+            href="/verbos/"
+            icon={SpellCheck}
+            tone="sky"
+            title="Conjugador y familias de palabras"
+            description="Los 12 tiempos de cualquier verbo en afirmativo, negativo y pregunta, más familias como decide → decision → decisive."
+          />
           <LessonGrid lessons={grammarLessons} />
         </TabsContent>
-      </Tabs>
+        <TabsContent value="vocabulario" className="space-y-3">
+          <HubCard
+            href="/aprender/listas/"
+            icon={BookA}
+            tone="violet"
+            badge="Nuevo"
+            title="Listas del curso"
+            description="Las listas de tu profesor: verbos, sustantivos, adjetivos y sufijos (-y, -ness, -ly), con significado, ejemplo, sinónimos, audio y grabadora."
+            meta={`${wordLists.length} listas · ${listWords} palabras`}
+          />
+          <HubCard
+            href="/vocabulario/"
+            icon={Layers}
+            tone="amber"
+            title="Palabras de negocios por tema"
+            description="Oficina, finanzas, viajes, contratos, salud y más: el vocabulario que más sale en el TOEIC, en tarjetas."
+            meta={`${vocabTopics.length} temas · ${topicWords} palabras`}
+          />
+          <HubCard
+            href="/verbos/"
+            icon={SpellCheck}
+            tone="sky"
+            title="Verbos irregulares y familias"
+            description="Pasado y participio de los verbos más usados, y cómo cambia una palabra de verbo a sustantivo, adjetivo o adverbio."
+          />
+        </TabsContent>
+      </HashTabs>
     </div>
   );
 }

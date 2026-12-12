@@ -11,26 +11,26 @@ const sections = [
   {
     href: "/aprender/",
     icon: GraduationCap,
-    title: "Aprender",
-    text: "Estrategias para cada parte del examen y la gramática que más sale, con ejemplos resueltos y ejercicios propios.",
+    title: "1. Aprender",
+    text: "La teoría: estrategias para cada parte, gramática con los 12 tiempos, y vocabulario (listas del curso y palabras de negocios).",
   },
   {
     href: "/practica/",
     icon: Dumbbell,
-    title: "Práctica por parte",
-    text: "Ejercicios cortos para entrenar una parte específica (Part 1 a Part 7) con la explicación al instante.",
-  },
-  {
-    href: "/vocabulario/",
-    icon: Layers,
-    title: "Vocabulario",
-    text: "Tarjetas con las palabras de trabajo que más aparecen: oficina, finanzas, recursos humanos y viajes.",
+    title: "2. Practicar",
+    text: "Ejercicios por parte y puntaje meta, repaso diario de vocabulario y práctica de las listas del curso.",
   },
   {
     href: "/examen/",
     icon: BookOpen,
-    title: "Simulacros",
-    text: "5 simulacros de Listening y 5 de Reading: voces de varios acentos y cronómetro. Modo examen o modo práctica.",
+    title: "3. Simulacros",
+    text: "Simulacros de 50 preguntas, examen completo de 200 con tiempo real y el Desafío 900.",
+  },
+  {
+    href: "/aprender/listas/",
+    icon: Layers,
+    title: "Listas del curso",
+    text: "Los verbos, sustantivos, adjetivos y sufijos de tu profesor, con audio, ejemplos, sinónimos y grabadora.",
   },
   {
     href: "/puntaje/",

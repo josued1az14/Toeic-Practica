@@ -8,6 +8,7 @@ import { allTests } from "../src/data/tests";
 import { lessons } from "../src/data/lessons";
 import { practiceParts } from "../src/data/practice";
 import { vocabTopics } from "../src/data/vocabulary";
+import { wordLists } from "../src/data/word-lists";
 import { buildPages } from "../src/lib/exam";
 import { exerciseLines, exerciseSpeakers } from "../src/lib/exercise-audio";
 import { clipKey, voiceFor } from "../src/lib/tts-voices";
@@ -41,6 +42,13 @@ for (const ex of [...lessons.flatMap((l) => l.exercises), ...practiceParts.flatM
 }
 for (const topic of vocabTopics) {
   for (const w of topic.words) add([{ speaker: NARRATOR.id, text: `${w.term}. ${w.example}` }], [NARRATOR]);
+}
+// Listas del curso: palabra + ejemplo (estudiar) y palabra sola (dictado y botón de escuchar en la práctica).
+for (const list of wordLists) {
+  for (const w of list.words) {
+    add([{ speaker: NARRATOR.id, text: `${w.term}. ${w.example}` }], [NARRATOR]);
+    add([{ speaker: NARRATOR.id, text: w.term }], [NARRATOR]);
+  }
 }
 
 const list = [...jobs.values()].sort((a, b) => a.voice.localeCompare(b.voice) || a.key.localeCompare(b.key));

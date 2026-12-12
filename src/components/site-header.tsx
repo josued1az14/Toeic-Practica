@@ -5,14 +5,14 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   AudioLines,
+  BookA,
   BookOpen,
   ChevronRight,
   Dumbbell,
   Ellipsis,
   GraduationCap,
   House,
-  Layers,
-  SpellCheck,
+  RotateCcw,
   Target,
   TriangleAlert,
   X,
@@ -31,27 +31,36 @@ interface NavItem {
 /** Secciones principales: van en la barra de abajo en el celular. */
 const MAIN: NavItem[] = [
   { href: "/", label: "Inicio", icon: House, description: "Tu meta y tu progreso" },
-  { href: "/aprender/", label: "Aprender", icon: GraduationCap, description: "Estrategias y gramática" },
-  { href: "/practica/", label: "Práctica", icon: Dumbbell, description: "Ejercicios por parte" },
+  { href: "/aprender/", label: "Aprender", icon: GraduationCap, description: "Estrategias, gramática y vocabulario" },
+  { href: "/practica/", label: "Practicar", icon: Dumbbell, description: "Ejercicios, repaso y listas" },
   { href: "/examen/", label: "Simulacros", icon: BookOpen, description: "Exámenes completos" },
 ];
 
 /** Secciones secundarias: van en "Más" en el celular. */
 const MORE: NavItem[] = [
-  { href: "/vocabulario/", label: "Vocabulario", icon: Layers, description: "Palabras de negocios con tarjetas" },
-  { href: "/verbos/", label: "Verbos", icon: SpellCheck, description: "Conjugador de los 12 tiempos y familias de palabras" },
+  { href: "/aprender/listas/", label: "Listas", icon: BookA, description: "Las listas de vocabulario de tu curso" },
+  { href: "/practica/repaso/", label: "Repaso", icon: RotateCcw, description: "Repaso diario de vocabulario" },
   { href: "/errores/", label: "Mis errores", icon: TriangleAlert, description: "Repasa lo que fallaste" },
   { href: "/puntaje/", label: "Puntaje", icon: Target, description: "Cómo se califica y calculadora" },
   { href: "/voces/", label: "Voces", icon: AudioLines, description: "Elige y prueba las voces" },
 ];
 
+/** Páginas que pertenecen a cada sección principal (para marcarla como activa). */
+const BELONGS: Record<string, string[]> = {
+  "/aprender/": ["/vocabulario", "/verbos"],
+  "/practica/": ["/errores"],
+};
+
 const isActive = (pathname: string, href: string) =>
-  href === "/" ? pathname === "/" : pathname.startsWith(href.replace(/\/$/, ""));
+  href === "/"
+    ? pathname === "/"
+    : pathname.startsWith(href.replace(/\/$/, "")) || (BELONGS[href] ?? []).some((p) => pathname.startsWith(p));
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [moreOpen, setMoreOpen] = useState(false);
-  const moreActive = MORE.some((i) => isActive(pathname, i.href));
+  // "Más" solo se marca si la página no pertenece ya a una sección principal
+  const moreActive = MORE.some((i) => isActive(pathname, i.href)) && !MAIN.some((i) => i.href !== "/" && isActive(pathname, i.href));
 
   // Cerrar el menú "Más" al cambiar de página
   useEffect(() => setMoreOpen(false), [pathname]);
