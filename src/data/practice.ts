@@ -24,6 +24,9 @@ const ex = (id: string, prompt: string, options: string[], answer: number, expla
   ...(audio ? { audio } : {}),
 });
 
+/** Imagen de contexto para algunos ejercicios (no reemplaza al texto ni da la respuesta). */
+const withImage = (image: string, alt: string, e: Exercise): Exercise => ({ ...e, image: `/images/${image}.svg`, imageAlt: alt });
+
 /** Part 1: la descripción se vuelve el texto alternativo de la imagen. */
 const photoEx = (image: string, e: Exercise): Exercise => ({
   ...e,
@@ -108,8 +111,8 @@ const baseParts: PracticePart[] = [
         "Woman: Excuse me, does this bus go to the city library? Man: No, you need the number twelve. It stops right across the street. Woman: Thank you so much."),
       ex("pr3-4", "¿Qué le piden al hombre?", ["Come for an interview", "Call back on Friday", "Visit the office", "Send samples of his work"], 3, "Portfolio = muestras de su trabajo.",
         "Man: I'm calling about the job advertisement for a graphic designer. Is the position still open? Woman: Yes, it is. Please send your portfolio to our e-mail address by Friday."),
-      ex("pr3-5", "¿Qué sugiere el hombre?", ["Buying a new printer", "Calling the manufacturer", "Extending a warranty", "Using another office's printer"], 0, "'Maybe it's time to buy a new one.'",
-        "Woman: Our printer keeps jamming. Man: I'll call the repair service. Woman: Actually, the warranty expired last month. Man: Then maybe it's time to buy a new one."),
+      withImage("pr-x-printer", "Una impresora de oficina con una hoja atascada y una luz roja de aviso.", ex("pr3-5", "¿Qué sugiere el hombre?", ["Buying a new printer", "Calling the manufacturer", "Extending a warranty", "Using another office's printer"], 0, "'Maybe it's time to buy a new one.'",
+        "Woman: Our printer keeps jamming. Man: I'll call the repair service. Woman: Actually, the warranty expired last month. Man: Then maybe it's time to buy a new one.")),
       ex("pr3-6", "¿Qué hará probablemente el hombre?", ["Finish the report himself", "Call Tom", "Send the woman some figures", "Visit Tom"], 2, "'I can send them to you' = le enviará las cifras.",
         "Man: Have you finished the budget report? Woman: Almost. I'm just waiting for the sales figures from Tom. Man: He's out sick today, but I can send them to you."),
     ],
@@ -130,8 +133,8 @@ const baseParts: PracticePart[] = [
         "Welcome to the City Art Museum. Our guided tour begins in five minutes at the main staircase. Photography is not allowed in the special exhibition."),
       ex("pr4-4", "¿Cuál es el propósito de la charla?", ["To announce a promotion", "To explain a sales goal", "To introduce a new colleague", "To describe Chicago"], 2, "Da la bienvenida a una persona que se une al equipo.",
         "Good morning, everyone. Before we start, I'd like to welcome Jessica Ford, who joins our sales team today from our Chicago office."),
-      ex("pr4-5", "¿Por qué está cerrada Main Street?", ["Road repairs", "An accident", "A parade", "Flooding"], 2, "'Closed… for a parade until noon.'",
-        "This is a traffic update. Main Street is closed between First and Fifth Avenue for a parade until noon. Drivers should use Oak Street instead."),
+      withImage("pr-x-streetmap", "Mapa: Main Street cerrada entre 1st y 5th Avenue; Oak Street, paralela, está abierta.", ex("pr4-5", "¿Por qué está cerrada Main Street?", ["Road repairs", "An accident", "A parade", "Flooding"], 2, "'Closed… for a parade until noon.'",
+        "This is a traffic update. Main Street is closed between First and Fifth Avenue for a parade until noon. Drivers should use Oak Street instead.")),
       ex("pr4-6", "¿Para qué debe presionar uno quien llama?", ["To open an account", "To report a lost card", "To hear the hours", "To speak to a manager"], 1, "'To report a lost card, press one.'",
         "Thank you for calling Westside Bank. Our offices are currently closed. Our regular hours are Monday through Friday, nine to five. To report a lost card, press one."),
     ],
@@ -203,8 +206,8 @@ const baseParts: PracticePart[] = [
         ["It is full-time.", "Experience is necessary.", "Applicants must visit the café.", "Applications are online only."], 2, "'Apply in person' = ir al café en persona."),
       ex("pr7-7", "**Invoice #881** — Office chairs (5): $750 · Delivery: $50 · Total: $800\n\n¿Cuánto costó cada silla?", ["$50", "$160", "$750", "$150"], 3,
         "$750 ÷ 5 sillas = $150. El envío no cuenta en el precio de cada silla."),
-      ex("pr7-8", "**Ad:** Conference rooms — Small room (10 people): $100/day · Large room (40 people): $300/day\n**E-mail:** We need a room for 25 people for one day.\n\n¿Cuánto pagará probablemente?",
-        ["$100", "$200", "$300", "$400"], 2, "Para 25 personas no alcanza el salón pequeño (10); necesita el grande: $300. Hay que cruzar los dos textos."),
+      withImage("pr-x-rooms", "Plano de dos salas: una pequeña para 10 personas ($100 al día) y una grande para 40 ($300 al día).", ex("pr7-8", "**Ad:** Conference rooms — Small room (10 people): $100/day · Large room (40 people): $300/day\n**E-mail:** We need a room for 25 people for one day.\n\n¿Cuánto pagará probablemente?",
+        ["$100", "$200", "$300", "$400"], 2, "Para 25 personas no alcanza el salón pequeño (10); necesita el grande: $300. Hay que cruzar los dos textos.")),
     ],
   },
 ];

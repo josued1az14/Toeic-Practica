@@ -6,10 +6,10 @@ import { ArrowRight, Headphones, BookOpenText, Lightbulb } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { ExerciseList } from "@/components/learn/exercise-list";
+import { PartGuide } from "@/components/learn/part-guide";
 import { LEVELS, practiceParts } from "@/data/practice";
 import { useProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
-import { asset } from "@/lib/asset";
 
 export function PracticeView() {
   const [part, setPart] = useState(practiceParts[0].part);
@@ -35,8 +35,8 @@ export function PracticeView() {
               key={p.part}
               onClick={() => setPart(p.part)}
               className={cn(
-                "flex flex-col items-center gap-1 rounded-xl border p-2 text-sm transition-colors hover:bg-accent",
-                part === p.part && "border-primary bg-primary/5 font-semibold"
+                "flex flex-col items-center gap-1 rounded-lg border bg-card p-2 text-sm transition-colors hover:border-foreground/40",
+                part === p.part && "border-primary bg-primary text-primary-foreground hover:border-primary [&_svg]:text-primary-foreground [&_span]:text-primary-foreground/80"
               )}
             >
               <Icon className="size-4 text-primary" />
@@ -50,10 +50,9 @@ export function PracticeView() {
       </div>
 
       <div className="space-y-3">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset(current.banner)} alt={current.title} className="w-full rounded-xl border" />
-        <h2 className="text-2xl font-bold tracking-tight">{current.title}</h2>
+        <h2 className="text-2xl font-bold">{current.title}</h2>
         <p className="text-muted-foreground">{current.summary}</p>
+        <PartGuide part={current.part} />
         <div className="flex gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm">
           <Lightbulb className="mt-0.5 size-5 shrink-0 text-primary" />
           <div className="space-y-2">

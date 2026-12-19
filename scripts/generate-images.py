@@ -570,6 +570,74 @@ scenes["pr-g-floor"] = diagram("Floor plan: Room 101, Room 102 and Kitchen on to
     + '<rect x="80" y="150" width="480" height="50" fill="#f1f5f9"/>' + t(320, 181, "Hallway", 13, 500, "#64748b")
     + room(80, 200, 160, 90, "Elevator", "#e2e8f0") + room(240, 200, 160, 90, "Room 103") + room(400, 200, 160, 90, "Room 104"), h=310)
 
+# ---------- Práctica: imágenes de contexto (solo en algunos ejercicios) ----------
+INK, PINE, BRICK, SLATE, PAPER, RULE, MUTED = "#22302a", "#1e5b4f", "#9b3b2f", "#2f5d73", "#f5f6f3", "#d9ded8", "#5b6a62"
+
+# Impresora atascada
+paper_jam = '<path d="M196 128 L246 96 L286 118 L268 132 L300 140 L262 150z" fill="#fff" stroke="#b9c1bb" stroke-width="2"/>'
+scenes["pr-x-printer"] = svg("An office printer with a paper jam and a red warning light",
+    '<rect width="480" height="320" fill="#eceee9"/><rect y="250" width="480" height="70" fill="#cfd6d1"/>'
+    '<rect x="140" y="230" width="200" height="22" fill="#8a6a4f"/><rect x="150" y="252" width="12" height="40" fill="#6f543e"/><rect x="318" y="252" width="12" height="40" fill="#6f543e"/>'
+    '<rect x="160" y="140" width="160" height="90" rx="10" fill="#4d5a53"/><rect x="170" y="120" width="140" height="30" rx="6" fill="#5b665f"/>'
+    '<rect x="180" y="200" width="120" height="16" rx="3" fill="#37443e"/>'
+    + paper_jam +
+    '<rect x="268" y="160" width="40" height="24" rx="4" fill="#22302a"/>' + t(288, 177, "JAM", 13, 700, "#f3d250") +
+    '<circle cx="180" cy="172" r="7" fill="#d9534f"/><circle cx="180" cy="172" r="12" fill="none" stroke="#d9534f" stroke-width="2" opacity=".5"/>')
+
+# Proyector que no conecta con la laptop
+scenes["pr-x-projector"] = svg("A new projector on a meeting table next to a laptop; the laptop cable does not fit the projector",
+    '<rect width="480" height="320" fill="#eceee9"/><rect x="36" y="24" width="238" height="8" rx="3" fill="#4d5a53"/><rect x="44" y="32" width="222" height="120" fill="#fff" stroke="#cfd6d1" stroke-width="2"/>'
+    '<rect y="230" width="480" height="90" fill="#cfd6d1"/><rect x="40" y="205" width="400" height="18" rx="4" fill="#8a6a4f"/>'
+    '<path d="M70 205 L110 205 L120 160 L80 160z" fill="#37443e"/><rect x="60" y="200" width="70" height="8" rx="2" fill="#4d5a53"/><rect x="85" y="166" width="28" height="30" fill="#a9c2cc"/>'
+    '<rect x="300" y="170" width="110" height="36" rx="8" fill="#e9ece7" stroke="#67756d" stroke-width="3"/><circle cx="330" cy="188" r="11" fill="#37443e"/><circle cx="330" cy="188" r="5" fill="#a9c2cc"/>'
+    '<rect x="380" y="183" width="16" height="10" rx="2" fill="#22302a"/>'
+    '<path d="M130 202 C190 240 240 236 300 196" fill="none" stroke="#22302a" stroke-width="4"/><rect x="292" y="186" width="18" height="12" rx="2" fill="#22302a"/>'
+    + t(360, 150, "✗", 34, 700, "#9b3b2f"))
+
+# Tablero de salidas del aeropuerto
+rows = [("208", "DENVER", "4:40", "9"), ("315", "CHICAGO", "5:05", "11"), ("122", "BOSTON", "5:20", "4"), ("417", "SEATTLE", "5:45", "16")]
+board = '<rect x="40" y="40" width="400" height="240" rx="10" fill="#22302a"/>' + t(240, 74, "DEPARTURES", 20, 700, "#f3d250")
+board += "".join(t(x, 104, h, 13, 700, "#9aa59f", "start") for x, h in [(64, "FLIGHT"), (150, "TO"), (290, "TIME"), (370, "GATE")])
+for i, (f, d, tm, g) in enumerate(rows):
+    y = 138 + i * 36
+    board += f'<line x1="56" y1="{y - 22}" x2="424" y2="{y - 22}" stroke="#37443e"/>'
+    board += t(64, y, f, 17, 600, "#fff", "start") + t(150, y, d, 17, 600, "#fff", "start") + t(290, y, tm, 17, 600, "#fff", "start") + t(370, y, g, 17, 700, "#fff", "start")
+scenes["pr-x-departures"] = svg("Airport departures board: flight 208 to Denver at 4:40 from gate 9, and three other flights", board, bg="#e3e6e2")
+
+# Mapa de tráfico: Main Street cerrada entre 1st y 5th Avenue; Oak Street abierta
+avenues = "".join(f'<rect x="{50 + i * 85}" y="20" width="22" height="280" fill="#fff"/>' + t(61 + i * 85, 312, f"{n} Ave", 13, 700, INK) for i, n in enumerate(["1st", "2nd", "3rd", "4th", "5th"]))
+blocks = "".join(f'<rect x="{78 + i * 85}" y="{y}" width="56" height="{h}" rx="4" fill="#dde3de"/>' for i in range(4) for y, h in [(30, 70), (140, 70), (250, 40)])
+main_closed = '<rect x="20" y="105" width="440" height="30" fill="#fff"/>' + '<line x1="58" y1="120" x2="412" y2="120" stroke="#9b3b2f" stroke-width="6" stroke-dasharray="14 9"/>'
+barrier = lambda x: f'<rect x="{x - 14}" y="110" width="28" height="20" rx="2" fill="#f3d250" stroke="#22302a" stroke-width="2"/><line x1="{x - 12}" y1="128" x2="{x + 4}" y2="112" stroke="#22302a" stroke-width="3"/>'
+oak = '<rect x="20" y="215" width="440" height="30" fill="#fff"/>' + '<line x1="30" y1="230" x2="450" y2="230" stroke="#1e5b4f" stroke-width="5"/>'
+scenes["pr-x-streetmap"] = svg("City map: Main Street is closed between 1st and 5th Avenue; Oak Street, parallel to it, is open",
+    '<rect width="480" height="320" fill="#eceee9"/>' + blocks + avenues + main_closed + barrier(61) + barrier(401) + oak
+    + f'<rect x="196" y="108" width="88" height="24" rx="4" fill="#fff" stroke="{BRICK}" stroke-width="2"/>' + t(240, 125, "Main St", 15, 700, BRICK)
+    + f'<rect x="196" y="218" width="88" height="24" rx="4" fill="#fff" stroke="{PINE}" stroke-width="2"/>' + t(240, 235, "Oak St", 15, 700, PINE), bg="#eceee9")
+
+# Mapa de estacionamientos: A junto al edificio, B a 5 minutos caminando, C con shuttle
+lot = lambda x, y, w, name, price, sub: (f'<rect x="{x}" y="{y}" width="{w}" height="86" rx="8" fill="#fff" stroke="{RULE}" stroke-width="2"/>'
+    + "".join(f'<line x1="{x + 14 + k * 22}" y1="{y + 50}" x2="{x + 14 + k * 22}" y2="{y + 78}" stroke="#b9c1bb" stroke-width="2"/>' for k in range(int((w - 20) / 22) + 1))
+    + t(x + 14, y + 26, name, 17, 700, INK, "start") + t(x + w - 12, y + 26, price, 15, 700, PINE, "end") + t(x + 14, y + 44, sub, 12, 400, MUTED, "start"))
+scenes["pr-x-parking"] = svg("Parking map: Lot A next to the office building ($60 a month), Lot B a 5-minute walk away ($35), Lot C with a shuttle bus ($20)",
+    '<rect width="480" height="320" fill="#eceee9"/>'
+    '<rect x="28" y="28" width="130" height="120" rx="8" fill="#4d5a53"/>' + "".join(f'<rect x="{44 + c * 34}" y="{44 + r * 28}" width="20" height="16" fill="#a9c2cc"/>' for c in range(3) for r in range(3)) + t(93, 140, "OFFICE", 13, 700, "#fff")
+    + lot(170, 50, 120, "Lot A", "$60", "Next to the building")
+    + '<path d="M240 160 L240 196" stroke="#67756d" stroke-width="3" stroke-dasharray="5 6"/>' + t(250, 184, "5 min walk", 12, 600, MUTED, "start")
+    + lot(170, 200, 120, "Lot B", "$35", "Walk to the office")
+    + '<path d="M300 92 L330 92" stroke="#67756d" stroke-width="3" stroke-dasharray="5 6"/>'
+    + lot(334, 50, 124, "Lot C", "$20", "Shuttle bus only")
+    + car(350, 160, SLATE).replace('width="96"', 'width="96"') + t(398, 236, "SHUTTLE", 12, 700, SLATE))
+
+# Dos salas de conferencias: pequeña (10) y grande (40)
+seat = lambda cx, cy: f'<circle cx="{cx}" cy="{cy}" r="5" fill="#67756d"/>'
+small = '<rect x="30" y="60" width="150" height="190" rx="8" fill="#fff" stroke="#9aa59f" stroke-width="3"/><rect x="80" y="110" width="50" height="90" rx="6" fill="#c9a27a"/>' + "".join(seat(68, 118 + k * 19) + seat(142, 118 + k * 19) for k in range(5))
+big = '<rect x="200" y="40" width="250" height="230" rx="8" fill="#fff" stroke="#9aa59f" stroke-width="3"/>' + "".join(seat(222 + c * 23, 74 + r * 24) for c in range(10) for r in range(4)) + '<rect x="280" y="190" width="90" height="12" rx="3" fill="#c9a27a"/>'
+scenes["pr-x-rooms"] = svg("Floor plan of two conference rooms: a small room for 10 people ($100 a day) and a large room for 40 people ($300 a day)",
+    '<rect width="480" height="320" fill="#eceee9"/>' + small + big
+    + t(105, 280, "Small room · 10", 14, 700, INK) + t(105, 300, "$100 / day", 13, 600, PINE)
+    + t(325, 290, "Large room · 40", 14, 700, INK) + t(325, 310, "$300 / day", 13, 600, PINE))
+
 # Paleta editorial de la web (tinta, pino, salvia, ocre, ladrillo): los colores planos y chillones
 # de los dibujos se pasan a tonos sobrios para que todo combine con la interfaz.
 import re as _re
