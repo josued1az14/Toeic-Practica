@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, CheckCheck, Clock, Eye, Flag, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, BookmarkCheck, CheckCheck, Clock, Eye, Flag, Gauge, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -37,6 +37,8 @@ export function ExamRunner({ test, config, onExit }: Props) {
   const [finished, setFinished] = useState(false);
   const [secondsLeft, setSecondsLeft] = useState(test.minutes * 60);
   const [showPalette, setShowPalette] = useState(false);
+  // "Regla de oro": no atorarse. Se marca la pregunta y se regresa después.
+  const [flagged, setFlagged] = useState<Record<string, boolean>>({});
 
   const page = pages[index];
   const total = pages.reduce((n, p) => n + p.questions.length, 0);
@@ -81,6 +83,25 @@ export function ExamRunner({ test, config, onExit }: Props) {
   const isLast = index === pages.length - 1;
   const hideText = (page.set.part === 1 || page.set.part === 2) && !revealed;
 
+  // Ritmo de Reading: Part 5 ≈ 20 s, Part 6 ≈ 30 s y Part 7 ≈ 1 min por pregunta, escalado al tiempo del examen
+  // (dejando 2 minutos para revisar). Dice en qué pregunta deberías ir a estas alturas.
+  const pace = (() => {
+    if (!useTimer) return null;
+    const weights = pages.flatMap((p) => p.questions.map(() => (p.set.part === 5 ? 20 : p.set.part === 6 ? 30 : 61)));
+    const budget = Math.max(60, test.minutes * 60 - 120);
+    const scale = budget / weights.reduce((a, b) => a + b, 0);
+    const elapsed = test.minutes * 60 - secondsLeft;
+    let acc = 0;
+    let expected = 0;
+    for (const w of weights) {
+      acc += w * scale;
+      if (acc > elapsed) break;
+      expected++;
+    }
+    const current = pages.slice(0, index).reduce((n, p) => n + p.questions.length, 0);
+    return { expected: Math.min(expected + 1, weights.length), behind: current + 3 < expected, firstNumber: pages[0]?.numbers[0] ?? 1 };
+  })();
+
   function select(qid: string, c: Choice) {
     setAnswers((a) => ({ ...a, [qid]: c }));
   }
@@ -94,7 +115,7 @@ export function ExamRunner({ test, config, onExit }: Props) {
   return (
     <div className="space-y-5">
       {/* Barra superior */}
-      <div className="sticky top-14 z-20 -mx-4 space-y-2 border-b bg-background/95 px-4 py-3 backdrop-blur">
+      <div className="sticky top-14 z-20 -mx-4 space-y-2 border-b bg-background/95 px-4 py-3 backdrop-blur sm:-mx-6 sm:px-6 lg:top-16">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold">{test.title}</p>
@@ -113,6 +134,14 @@ export function ExamRunner({ test, config, onExit }: Props) {
             </Button>
           </div>
         </div>
+        {pace && (
+          <p className={cn("flex items-center gap-1.5 text-xs", pace.behind ? "font-semibold text-destructive" : "text-muted-foreground")}>
+            <Gauge className="size-3.5" />
+            {pace.behind
+              ? `Vas atrasado: a estas alturas deberías ir por la pregunta ${pace.firstNumber + pace.expected - 1}. Marca la difícil y sigue.`
+              : `Buen ritmo. Meta: ir por la pregunta ${pace.firstNumber + pace.expected - 1}.`}
+          </p>
+        )}
         <div className="flex items-center gap-3">
           <Progress value={(answered / total) * 100} />
           <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
@@ -184,6 +213,16 @@ export function ExamRunner({ test, config, onExit }: Props) {
             <Eye /> Comprobar
           </Button>
         )}
+        {!isListening && (
+          <Button
+            variant="ghost"
+            onClick={() => setFlagged((f) => ({ ...f, [page.key]: !f[page.key] }))}
+            className={cn(flagged[page.key] && "bg-highlight/40 hover:bg-highlight/50")}
+            aria-pressed={!!flagged[page.key]}
+          >
+            {flagged[page.key] ? <BookmarkCheck /> : <Bookmark />} {flagged[page.key] ? "Marcada" : "Revisar después"}
+          </Button>
+        )}
         <div className="ml-auto flex gap-2">
           {!(isListening && isExam) && (
             <Button variant="ghost" onClick={() => setShowPalette((s) => !s)}>
@@ -205,7 +244,10 @@ export function ExamRunner({ test, config, onExit }: Props) {
       {/* Mapa de preguntas */}
       {showPalette && (
         <div className="rounded-xl border bg-card p-4">
-          <p className="mb-3 text-sm font-medium">Ir a la pregunta</p>
+          <p className="mb-1 text-sm font-medium">Ir a la pregunta</p>
+          <p className="mb-3 text-xs text-muted-foreground">
+            Verde: respondida. Amarillo: marcada para revisar. No te atores en una: márcala, sigue y regresa al final.
+          </p>
           <div className="grid grid-cols-8 gap-1.5 sm:grid-cols-12">
             {pages.flatMap((p, pi) =>
               p.questions.map((q, qi) => (
@@ -218,6 +260,7 @@ export function ExamRunner({ test, config, onExit }: Props) {
                   className={cn(
                     "rounded-md border py-1 text-xs tabular-nums",
                     answers[q.id] && "border-primary bg-primary/10 font-semibold",
+                    flagged[p.key] && "border-[#c9a53a] bg-highlight/50 font-semibold",
                     pi === index && "ring-2 ring-primary"
                   )}
                 >

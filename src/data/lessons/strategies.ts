@@ -154,6 +154,7 @@ export const strategyLessons: Lesson[] = [
         ordered: true,
         items: [
           "Mientras el narrador lee las instrucciones o las preguntas anteriores, **lee rápido las 3 preguntas siguientes** (no las opciones).",
+          "**No intentes entender cada palabra.** Escucha para responder tres cosas: **quién habla, dónde están y cuál es el problema o la acción**. Con eso respondes la mayoría de las preguntas.",
           "Subraya mentalmente la palabra clave: *Where… / What problem… / What will the man do next…*",
           "Las respuestas aparecen **en orden**: pregunta 1 al inicio, pregunta 3 casi al final.",
           "Marca en cuanto escuches la respuesta y pasa a leer las siguientes 3 preguntas.",

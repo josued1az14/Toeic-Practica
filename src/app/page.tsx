@@ -38,6 +38,7 @@ const STEPS = [
       { href: "/examen/", label: "Simulacros de 50 preguntas" },
       { href: "/examen/", label: "Examen completo de 200" },
       { href: "/errores/", label: "Repasar mis errores" },
+      { href: "/aprender/plan-7-dias/", label: "Plan de 7 días antes del examen" },
     ],
   },
 ];

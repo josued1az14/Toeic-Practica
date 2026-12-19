@@ -1,11 +1,14 @@
 import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 
-/** Convierte **negritas** y saltos de línea en elementos. Sin dependencias de markdown. */
+/** Convierte **negritas**, *cursivas*, [enlaces](/ruta) y saltos de línea en elementos. Sin dependencias de markdown. */
 export function renderInline(text: string, extra?: (chunk: string, key: string) => ReactNode): ReactNode[] {
-  return text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((chunk, i) => {
+  return text.split(/(\*\*[^*]+\*\*|\*[^*\s][^*]*?\*|\[[^\]]+\]\([^)]+\))/g).map((chunk, i) => {
     if (chunk.startsWith("**") && chunk.endsWith("**")) {
       return <strong key={i}>{chunk.slice(2, -2)}</strong>;
+    }
+    if (chunk.length > 2 && chunk.startsWith("*") && chunk.endsWith("*")) {
+      return <em key={i}>{chunk.slice(1, -1)}</em>;
     }
     const link = chunk.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link) {

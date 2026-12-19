@@ -73,8 +73,8 @@ const GUIDES: Record<number, { steps: Step[]; example: ReactNode }> = {
   },
   3: {
     steps: [
-      { icon: ListChecks, title: "Lee las 3 preguntas", text: "Hazlo antes de que empiece el audio y subraya qué te preguntan." },
-      { icon: MessagesSquare, title: "Escucha la conversación", text: "Son 2 o 3 personas. Las respuestas suelen ir en orden." },
+      { icon: ListChecks, title: "Lee las 3 preguntas", text: "Antes del audio lee solo las preguntas, no todas las opciones: así sabes qué buscar." },
+      { icon: MessagesSquare, title: "Escucha la idea, no cada palabra", text: "No intentes entenderlo todo: quién habla, dónde están y cuál es el problema o la acción." },
       { icon: CircleDot, title: "Responde y pasa", text: "Marca mientras escuchas y ve a leer el siguiente grupo." },
     ],
     example: (
@@ -95,7 +95,7 @@ const GUIDES: Record<number, { steps: Step[]; example: ReactNode }> = {
   4: {
     steps: [
       { icon: ListChecks, title: "Lee las 3 preguntas", text: "Fíjate si piden el propósito, un detalle o lo que pasará después." },
-      { icon: Megaphone, title: "Escucha a una persona", text: "Anuncios, mensajes de voz, tours, noticias o reuniones." },
+      { icon: Megaphone, title: "Escucha la idea, no cada palabra", text: "Una persona habla: quién es, a quién le habla y qué anuncia o pide." },
       { icon: CircleDot, title: "Responde en orden", text: "Si hay un gráfico, míralo antes: la respuesta suele cruzar audio y gráfico." },
     ],
     example: (
@@ -114,7 +114,7 @@ const GUIDES: Record<number, { steps: Step[]; example: ReactNode }> = {
   },
   5: {
     steps: [
-      { icon: TextCursorInput, title: "Lee la oración", text: "Una oración con un espacio. Tienes unos 20 segundos." },
+      { icon: TextCursorInput, title: "Lee la oración rápido", text: "Unos 20 segundos. Part 5 y 6 son de gramática: hazlas rápido y guarda tiempo para la Part 7." },
       { icon: Search, title: "Mira qué cambia", text: "¿Las opciones son la misma palabra con otra terminación? Es gramática." },
       { icon: CircleDot, title: "Decide y avanza", text: "Si las opciones son palabras distintas, es vocabulario: lee todo." },
     ],
@@ -154,7 +154,7 @@ const GUIDES: Record<number, { steps: Step[]; example: ReactNode }> = {
     steps: [
       { icon: ListChecks, title: "Lee primero las preguntas", text: "Así sabes qué buscar antes de leer el texto." },
       { icon: Search, title: "Busca palabras clave", text: "Nombres, fechas, cifras: localízalas y lee alrededor." },
-      { icon: BookOpenCheck, title: "Confirma en el texto", text: "La correcta dice lo mismo con otras palabras; no elijas por intuición." },
+      { icon: BookOpenCheck, title: "No te atores", text: "Si una pregunta se complica, márcala, sigue y regresa al final. Confirma siempre en el texto." },
     ],
     example: (
       <ul className="space-y-2 text-[15px]">

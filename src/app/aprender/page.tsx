@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, BookA, Compass, Layers, PenLine, SpellCheck } from "lucide-react";
+import { ArrowRight, BookA, CalendarCheck, Compass, Layers, PenLine, SpellCheck } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -76,6 +76,13 @@ export default function AprenderPage() {
           </TabsTrigger>
         </TabsList>
         <TabsContent value="estrategias" className="space-y-4">
+          <HubCard
+            href="/aprender/plan-7-dias/"
+            icon={CalendarCheck}
+            title="Plan de 7 días antes del examen"
+            description="Qué hacer cada día de la última semana: Listening completo, vocabulario, gramática, Part 7, Reading con cronómetro, examen completo y descanso."
+            badge="Nuevo"
+          />
           <p className="text-sm text-muted-foreground">Qué evalúa cada parte del examen, cómo resolverla y las trampas más comunes.</p>
           <LessonGrid lessons={strategyLessons} />
         </TabsContent>

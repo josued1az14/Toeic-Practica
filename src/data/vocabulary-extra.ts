@@ -21,6 +21,9 @@ export function parseWords(block: string): VocabWord[] {
 export const extraWords: Record<string, string> = {
   oficina: `
 memo|n|memorándum, comunicado interno|Please read the memo about the new parking rules.
+schedule|n|horario, calendario, agenda|The project is ahead of schedule.
+proposal|n|propuesta|The board approved the marketing proposal.
+department|n|departamento, área|Please send your request to the human resources department.
 conference call|n|llamada en conferencia|The conference call with the Tokyo team starts at 8 A.M.
 reschedule|v|reprogramar|Can we reschedule the interview for Thursday?
 delegate|v|delegar|A good manager knows how to delegate tasks.
