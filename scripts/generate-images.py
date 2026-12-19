@@ -570,6 +570,31 @@ scenes["pr-g-floor"] = diagram("Floor plan: Room 101, Room 102 and Kitchen on to
     + '<rect x="80" y="150" width="480" height="50" fill="#f1f5f9"/>' + t(320, 181, "Hallway", 13, 500, "#64748b")
     + room(80, 200, 160, 90, "Elevator", "#e2e8f0") + room(240, 200, 160, 90, "Room 103") + room(400, 200, 160, 90, "Room 104"), h=310)
 
+# Paleta editorial de la web (tinta, pino, salvia, ocre, ladrillo): los colores planos y chillones
+# de los dibujos se pasan a tonos sobrios para que todo combine con la interfaz.
+import re as _re
+
+PALETTE = {
+    "#2e6da4": "#2f5d73", "#27ae60": "#1e5b4f", "#c0392b": "#9b3b2f", "#e67e22": "#c0853a",
+    "#8e44ad": "#5b5a7a", "#9b59b6": "#6d6b8a", "#16a085": "#3f7f6f", "#f39c12": "#d1a640",
+    "#f1c40f": "#e0bd4a", "#e74c3c": "#a8473b", "#2e86c1": "#3b6c86", "#2980b9": "#3b6c86",
+    "#5dade2": "#8fb0c2", "#d35400": "#a8642a", "#d6eaf8": "#e3eae6", "#eef4fb": "#eef1ed",
+    "#d7e8f3": "#dde6e1", "#dfe9f1": "#e2e9e4", "#94a3b8": "#9aa59f", "#cbd5e1": "#cfd6d1",
+    "#e2e8f0": "#e4e8e3", "#475569": "#4d5a53", "#334155": "#37443e", "#64748b": "#67756d",
+    "#1f2a37": "#22302a", "#f6f8fb": "#f5f6f3", "#e9edf2": "#e9ece7", "#c9d3db": "#ccd3cd",
+    "#2c3e50": "#2c3b34", "#34495e": "#34453c", "#8fc0e0": "#a8c3cf", "#93c5fd": "#a9c2cc",
+    "#1e4e8c": "#1e4a5e", "#eceff3": "#eceee9", "#dbe3ec": "#dde3de", "#7a8796": "#76837c",
+    "#5b6573": "#5b665f", "#1e40af": "#1e5b4f", "#1e3a8a": "#22302a", "#d9534f": "#a8473b",
+    "#fbbf24": "#e0bd4a", "#f4d03f": "#e0bd4a", "#d4ac0d": "#c9a53a", "#b9770e": "#a8642a",
+    "#1b4f72": "#1e4a5e", "#2a5f90": "#2f5d73", "#5d9cc7": "#6f97ab", "#9fc2dd": "#b2c8d2", "#3d4652": "#3d4842", "#c9ced6": "#cdd2cc", "#9aa4ae": "#9da69f",
+    "#2f3640": "#2f3833", "#4a5361": "#4a554e", "#7f8c8d": "#7f8a83",
+}
+
+
+def recolor(svg: str) -> str:
+    return _re.sub(r"#[0-9a-fA-F]{6}\b", lambda m: PALETTE.get(m.group(0).lower(), m.group(0)), svg)
+
+
 for name, content in scenes.items():
-    open(OUT + name + ".svg", "w").write(content)
+    open(OUT + name + ".svg", "w").write(recolor(content))
 print(len(scenes), "scenes")

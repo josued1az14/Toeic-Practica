@@ -9,12 +9,12 @@ export const metadata: Metadata = { title: "Practicar listas · TOEIC Prep" };
 export default function PracticarListasPage() {
   const total = wordLists.reduce((n, l) => n + l.words.length, 0);
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="max-w-3xl space-y-6">
       <div className="space-y-3">
         <Link href="/practica/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-4" /> Practicar
         </Link>
-        <h1 className="text-3xl font-bold tracking-tight">Practicar las listas del curso</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Practicar las listas del curso</h1>
         <p className="text-muted-foreground">
           Cuatro tipos de práctica para cada lista: significado, completar oraciones, dictado y sinónimos. Si todavía no la estudias,
           empieza en{" "}
@@ -27,7 +27,7 @@ export default function PracticarListasPage() {
 
       <Link
         href="/practica/listas/todas/"
-        className="flex items-center gap-4 rounded-2xl bg-primary p-4 text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
+        className="flex items-center gap-4 rounded-xl bg-primary p-4 text-primary-foreground transition-opacity hover:opacity-90"
       >
         <Shuffle className="size-6 shrink-0" />
         <span className="flex-1">
@@ -40,7 +40,7 @@ export default function PracticarListasPage() {
       {LIST_CATEGORIES.map((cat) => (
         <section key={cat.id} className="space-y-2">
           <h2 className="font-semibold">{cat.title}</h2>
-          <div className="divide-y rounded-2xl border bg-card">
+          <div className="divide-y rounded-xl border bg-card">
             {wordLists
               .filter((l) => l.category === cat.id)
               .map((l) => (

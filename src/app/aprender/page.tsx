@@ -53,7 +53,7 @@ export default function AprenderPage() {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Aprender</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Aprender</h1>
         <p className="max-w-2xl text-muted-foreground">
           Aquí está la <strong>teoría</strong>: cómo funciona cada parte del examen, la gramática y el vocabulario, con
           explicaciones en español y ejemplos. Cuando quieras ponerte a prueba, ve a{" "}
@@ -89,7 +89,7 @@ export default function AprenderPage() {
           />
           <LessonGrid lessons={grammarLessons} />
         </TabsContent>
-        <TabsContent value="vocabulario" className="space-y-3">
+        <TabsContent value="vocabulario" className="grid gap-3 lg:grid-cols-2">
           <HubCard
             href="/aprender/listas/"
             icon={BookA}

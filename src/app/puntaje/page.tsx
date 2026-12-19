@@ -9,9 +9,9 @@ export const metadata: Metadata = { title: "Puntaje · TOEIC Prep" };
 
 export default function PuntajePage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
+    <div className="max-w-3xl space-y-8">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">¿Cómo se califica el TOEIC?</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">¿Cómo se califica el TOEIC?</h1>
         <p className="text-muted-foreground">
           Entender el puntaje te ayuda a decidir dónde invertir tu tiempo de estudio.
         </p>

@@ -1,101 +1,142 @@
 import Link from "next/link";
-import { ArrowRight, BookOpen, Dumbbell, GraduationCap, Layers, Target } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { AnswerSheet, type SheetRow } from "@/components/answer-sheet";
 import { GoalCard } from "@/components/goal-card";
 import { RecentActivity } from "@/components/recent-activity";
-import { asset } from "@/lib/asset";
+import { Button } from "@/components/ui/button";
+import { practiceParts } from "@/data/practice";
+import { vocabTopics } from "@/data/vocabulary";
+import { wordLists } from "@/data/word-lists";
+import { PART_NAMES } from "@/lib/exam";
 
-const sections = [
+const STEPS = [
   {
+    title: "Aprender",
     href: "/aprender/",
-    icon: GraduationCap,
-    title: "1. Aprender",
-    text: "La teoría: estrategias para cada parte, gramática con los 12 tiempos, y vocabulario (listas del curso y palabras de negocios).",
+    text: "Entiende qué evalúa cada parte, repasa la gramática que más sale y estudia el vocabulario con audio.",
+    links: [
+      { href: "/aprender/#estrategias", label: "Estrategias por parte" },
+      { href: "/aprender/#gramatica", label: "Gramática y 12 tiempos" },
+      { href: "/aprender/listas/", label: "Listas del curso" },
+    ],
   },
   {
+    title: "Practicar",
     href: "/practica/",
-    icon: Dumbbell,
-    title: "2. Practicar",
-    text: "Ejercicios por parte y puntaje meta, repaso diario de vocabulario y práctica de las listas del curso.",
+    text: "Resuelve ejercicios por parte y por puntaje meta. Cada respuesta trae su explicación al momento.",
+    links: [
+      { href: "/practica/", label: "Ejercicios por parte" },
+      { href: "/practica/repaso/", label: "Repaso diario de vocabulario" },
+      { href: "/practica/listas/", label: "Practicar las listas" },
+    ],
   },
   {
+    title: "Simulacros",
     href: "/examen/",
-    icon: BookOpen,
-    title: "3. Simulacros",
-    text: "Simulacros de 50 preguntas, examen completo de 200 con tiempo real y el Desafío 900.",
-  },
-  {
-    href: "/aprender/listas/",
-    icon: Layers,
-    title: "Listas del curso",
-    text: "Los verbos, sustantivos, adjetivos y sufijos de tu profesor, con audio, ejemplos, sinónimos y grabadora.",
-  },
-  {
-    href: "/puntaje/",
-    icon: Target,
-    title: "Puntaje",
-    text: "Cómo se califica el TOEIC, qué significa cada rango y calculadora de puntaje estimado.",
+    text: "Mide tu nivel con exámenes que siguen el formato real y te dan un puntaje estimado.",
+    links: [
+      { href: "/examen/", label: "Simulacros de 50 preguntas" },
+      { href: "/examen/", label: "Examen completo de 200" },
+      { href: "/errores/", label: "Repasar mis errores" },
+    ],
   },
 ];
 
+const EXAM = [
+  { section: "Listening", parts: "1 a 4", questions: "100", time: "45 min aprox.", score: "5 a 495" },
+  { section: "Reading", parts: "5 a 7", questions: "100", time: "75 min", score: "5 a 495" },
+  { section: "Total", parts: "7 partes", questions: "200", time: "2 horas", score: "10 a 990" },
+];
+
 export default function HomePage() {
+  const rows: SheetRow[] = practiceParts.map((p) => ({ part: p.part, name: PART_NAMES[p.part], ids: p.exercises.map((e) => e.id) }));
+  const words = wordLists.reduce((n, l) => n + l.words.length, 0) + vocabTopics.reduce((n, t) => n + t.words.length, 0);
+
   return (
-    <div className="space-y-10">
-      <section className="grid items-center gap-6 md:grid-cols-[1.1fr_1fr]">
-        <div className="space-y-4">
-        <p className="text-sm font-semibold text-primary">TOEIC® Listening & Reading</p>
-        <h1 className="max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
-          Aprende cómo funciona el examen, no solo memorices respuestas.
-        </h1>
-        <p className="max-w-2xl text-muted-foreground">
-          Primero entiende cada parte y practica con ejercicios guiados. Después mide tu nivel con simulacros que se
-          sienten como el real. Todo con explicaciones en español.
-        </p>
-        <div className="flex flex-wrap gap-2">
-          <Button asChild size="lg">
-            <Link href="/aprender/">
-              Empezar a aprender <ArrowRight />
-            </Link>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <Link href="/examen/">Hacer un simulacro</Link>
-          </Button>
+    <div className="space-y-16 sm:space-y-20">
+      <section className="grid gap-10 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:gap-14">
+        <div className="space-y-6">
+          <p className="text-[15px] font-semibold text-primary">TOEIC® Listening &amp; Reading</p>
+          <h1 className="max-w-[16ch] text-[2.5rem] font-extrabold sm:text-[3.25rem]">Prepárate para el TOEIC entendiendo cada respuesta.</h1>
+          <p className="max-w-[52ch] text-lg leading-relaxed text-muted-foreground">
+            Estrategias, gramática, {words} palabras de vocabulario con audio y simulacros con el formato real. Todo
+            explicado en español, para que sepas por qué una opción es la correcta.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild size="lg">
+              <Link href="/aprender/">Empezar por Aprender</Link>
+            </Button>
+            <Button asChild size="lg" variant="outline">
+              <Link href="/examen/">Hacer un simulacro</Link>
+            </Button>
+          </div>
         </div>
-        </div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset("/images/hero.svg")} alt="Estudiante con audífonos practicando para el TOEIC" className="w-full rounded-2xl" />
+        <AnswerSheet rows={rows} />
       </section>
 
-      <div className="grid gap-4 lg:grid-cols-2">
+      <section className="space-y-6">
+        <h2 className="text-2xl font-bold sm:text-3xl">Cómo estudiar aquí</h2>
+        <ol className="grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x">
+          {STEPS.map((s, i) => (
+            <li key={s.title} className="space-y-3 md:px-8 md:first:pl-0 md:last:pr-0">
+              <p className="flex items-baseline gap-3">
+                <span className="font-display text-4xl font-extrabold text-primary/30 tabular-nums">{i + 1}</span>
+                <Link href={s.href} className="font-display text-xl font-bold tracking-tight hover:text-primary">
+                  {s.title}
+                </Link>
+              </p>
+              <p className="text-[15px] leading-relaxed text-muted-foreground">{s.text}</p>
+              <ul className="space-y-1.5 text-[15px]">
+                {s.links.map((l) => (
+                  <li key={l.label}>
+                    <Link href={l.href} className="font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className="grid gap-4 lg:grid-cols-2">
         <GoalCard />
         <RecentActivity />
-      </div>
-
-      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {sections.map(({ href, icon: Icon, title, text }) => (
-          <Link key={href} href={href} className="group">
-            <Card className="h-full transition-colors group-hover:border-primary/50">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Icon className="size-5 text-primary" /> {title}
-                </CardTitle>
-                <CardDescription className="leading-relaxed">{text}</CardDescription>
-              </CardHeader>
-            </Card>
-          </Link>
-        ))}
       </section>
 
-      <section className="rounded-xl border bg-card p-5 text-sm">
-        <h2 className="mb-2 font-semibold">El examen en 30 segundos</h2>
-        <ul className="grid gap-1 text-muted-foreground sm:grid-cols-2">
-          <li>• 200 preguntas de opción múltiple, unas 2 horas</li>
-          <li>• Listening: 100 preguntas, ~45 min (Parts 1–4)</li>
-          <li>• Reading: 100 preguntas, 75 min (Parts 5–7)</li>
-          <li>• Puntaje de 10 a 990 (5–495 por sección)</li>
-        </ul>
+      <section className="space-y-4">
+        <h2 className="text-2xl font-bold sm:text-3xl">El examen, en una tabla</h2>
+        <div className="overflow-x-auto rounded-xl border bg-card">
+          <table className="w-full min-w-[34rem] text-left text-[15px]">
+            <thead className="border-b bg-muted/60 text-sm text-muted-foreground">
+              <tr>
+                <th className="px-4 py-3 font-semibold">Sección</th>
+                <th className="px-4 py-3 font-semibold">Partes</th>
+                <th className="px-4 py-3 font-semibold">Preguntas</th>
+                <th className="px-4 py-3 font-semibold">Tiempo</th>
+                <th className="px-4 py-3 font-semibold">Puntaje</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y tabular-nums">
+              {EXAM.map((r) => (
+                <tr key={r.section} className={r.section === "Total" ? "font-semibold" : ""}>
+                  <td className="px-4 py-3 font-semibold">{r.section}</td>
+                  <td className="px-4 py-3">{r.parts}</td>
+                  <td className="px-4 py-3">{r.questions}</td>
+                  <td className="px-4 py-3">{r.time}</td>
+                  <td className="px-4 py-3">{r.score}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-sm text-muted-foreground">
+          Todas las preguntas son de opción múltiple. ¿Qué significa cada rango de puntaje?{" "}
+          <Link href="/puntaje/" className="font-semibold text-primary underline decoration-primary/30 underline-offset-4">
+            Ver la guía de puntaje
+          </Link>
+        </p>
       </section>
     </div>
   );

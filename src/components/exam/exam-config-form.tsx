@@ -66,7 +66,7 @@ function TestOption({ test: t, selected, step }: { test: Test; selected: boolean
       <span className="min-w-0 space-y-1">
         <span className="flex flex-wrap items-center gap-2 font-semibold">
           {step && <Badge variant="secondary">Paso {step}</Badge>}
-          {t.variant === "challenge" && <Badge className="bg-orange-500 text-white hover:bg-orange-500">Difícil</Badge>}
+          {t.variant === "challenge" && <Badge className="bg-foreground text-background">Difícil</Badge>}
           {step ? (t.section === "listening" ? "Listening" : "Reading") : t.title}
         </span>
         <span className="block text-sm leading-relaxed text-muted-foreground">{t.description}</span>

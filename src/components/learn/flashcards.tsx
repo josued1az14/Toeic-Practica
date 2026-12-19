@@ -37,7 +37,7 @@ function Deck({ topic }: { topic: VocabTopic }) {
     <div className="space-y-4">
       <button
         onClick={() => setFlipped((f) => !f)}
-        className="relative grid min-h-60 w-full place-items-center rounded-2xl border bg-card p-6 text-center shadow-sm transition-colors hover:bg-accent/40"
+        className="relative grid min-h-60 w-full place-items-center rounded-xl border bg-card p-6 text-center transition-colors hover:bg-accent/40"
         aria-label="Voltear tarjeta"
       >
         <span className="absolute top-3 left-4 text-xs text-muted-foreground tabular-nums">
@@ -48,7 +48,7 @@ function Deck({ topic }: { topic: VocabTopic }) {
         </span>
         {!flipped ? (
           <div className="space-y-2">
-            <span className="mx-auto grid size-20 place-items-center rounded-2xl bg-primary/10 text-primary">
+            <span className="mx-auto grid size-20 place-items-center rounded-xl bg-primary/10 text-primary">
               <VocabIcon term={word.term} topic={topic.slug} className="size-10" />
             </span>
             <p className="text-3xl font-bold">{word.term}</p>

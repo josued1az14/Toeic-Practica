@@ -18,7 +18,7 @@ export default function ExamenPage() {
   return (
     <div className="space-y-6">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Simulacros</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Simulacros</h1>
         <p className="max-w-2xl text-muted-foreground">
           Preguntas nuevas, distintas a las de Aprender. Al terminar verás tu puntaje estimado, qué partes te costaron
           más y la explicación de cada pregunta. Empieza por un simulacro corto, pasa al examen completo de 200 preguntas y,

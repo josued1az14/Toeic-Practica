@@ -14,10 +14,10 @@ export const metadata: Metadata = { title: "Practicar · TOEIC Prep" };
 export default function PracticaPage() {
   const reviewWords = reviewTopics.reduce((n, t) => n + t.words.length, 0);
   return (
-    <div className="mx-auto max-w-3xl space-y-6">
+    <div className="space-y-6">
       <div className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">Practicar</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Practicar</h1>
+        <p className="max-w-2xl text-muted-foreground">
           Aquí <strong>respondes y te corriges</strong>: cada pregunta trae su explicación al instante. Si un tema te cuesta,
           repasa la teoría en{" "}
           <Link href="/aprender/" className="font-medium text-primary underline-offset-4 hover:underline">
@@ -47,7 +47,7 @@ export default function PracticaPage() {
           <PracticeView />
         </TabsContent>
 
-        <TabsContent value="vocabulario" className="space-y-3">
+        <TabsContent value="vocabulario" className="grid gap-3 lg:grid-cols-2">
           <HubCard
             href="/practica/repaso/"
             icon={RotateCcw}
@@ -74,7 +74,7 @@ export default function PracticaPage() {
           />
         </TabsContent>
 
-        <TabsContent value="examenes" className="space-y-3">
+        <TabsContent value="examenes" className="grid gap-3 lg:grid-cols-2">
           <HubCard
             href="/examen/"
             icon={BookOpen}

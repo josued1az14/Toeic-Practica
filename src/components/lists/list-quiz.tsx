@@ -2,8 +2,9 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Ear, Languages, PenLine, RotateCcw, Shuffle, Volume2, X } from "lucide-react";
+import { ArrowRight, Ear, Languages, PenLine, RotateCcw, Shuffle, Volume2 } from "lucide-react";
 
+import { Bubble, LETTERS } from "@/components/bubble";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Progress } from "@/components/ui/progress";
@@ -152,7 +153,7 @@ export function ListQuiz({ lists, title }: { lists: WordList[]; title: string })
                   disabled={n === 0}
                   onClick={() => setMode(m.id)}
                   className={cn(
-                    "flex items-start gap-3 rounded-2xl border p-4 text-left transition-colors hover:bg-accent disabled:opacity-50",
+                    "flex items-start gap-3 rounded-xl border p-4 text-left transition-colors hover:bg-accent disabled:opacity-50",
                     mode === m.id && "border-primary bg-primary/5 ring-2 ring-primary/30"
                   )}
                 >
@@ -200,7 +201,7 @@ export function ListQuiz({ lists, title }: { lists: WordList[]; title: string })
     const ok = total - missed.length;
     return (
       <div className="space-y-5">
-        <div className="rounded-2xl border bg-card p-6 text-center shadow-sm">
+        <div className="rounded-xl border bg-card p-6 text-center">
           <p className="text-sm text-muted-foreground">Resultado</p>
           <p className="text-5xl font-bold tabular-nums">
             {ok}
@@ -213,7 +214,7 @@ export function ListQuiz({ lists, title }: { lists: WordList[]; title: string })
         {missed.length > 0 && (
           <div className="space-y-2">
             <p className="text-sm font-semibold">Para repasar ({missed.length})</p>
-            <ul className="divide-y rounded-2xl border bg-card">
+            <ul className="divide-y rounded-xl border bg-card">
               {missed.map((m) => (
                 <li key={m.list + m.word.term} className="flex items-center gap-3 p-3 text-sm">
                   <button onClick={() => say(`${m.word.term}. ${m.word.example}`)} className="rounded-md p-1.5 text-muted-foreground hover:bg-accent" aria-label="Escuchar">
@@ -255,16 +256,16 @@ export function ListQuiz({ lists, title }: { lists: WordList[]; title: string })
       </div>
       <Progress value={(i / questions.length) * 100} />
 
-      <div className="space-y-3 rounded-2xl border bg-card p-5 shadow-sm">
+      <div className="space-y-3 rounded-xl border bg-card p-5">
         {mode === "completar" ? (
           <>
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Elige la palabra que falta</p>
+            <p className="text-sm font-semibold text-muted-foreground">Elige la palabra que falta</p>
             <p className="text-lg leading-relaxed">{answered ? q.reveal : q.prompt}</p>
             <p className="text-xs text-muted-foreground">La palabra puede ir conjugada o con otra terminación en la oración.</p>
           </>
         ) : mode === "dictado" ? (
           <>
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">Escucha y escribe la palabra</p>
+            <p className="text-sm font-semibold text-muted-foreground">Escucha y escribe la palabra</p>
             <div className="flex flex-wrap gap-2">
               <Button variant="secondary" onClick={() => say(q.answer, 0.85)}>
                 <Volume2 /> Escuchar
@@ -283,7 +284,7 @@ export function ListQuiz({ lists, title }: { lists: WordList[]; title: string })
           </>
         ) : (
           <>
-            <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+            <p className="text-sm font-semibold text-muted-foreground">
               {mode === "significado" ? "¿Qué significa?" : "¿Cuál es un sinónimo?"}
             </p>
             <div className="flex items-center gap-3">
@@ -323,22 +324,22 @@ export function ListQuiz({ lists, title }: { lists: WordList[]; title: string })
         </form>
       ) : (
         <div className="grid gap-2">
-          {q.options.map((o) => {
+          {q.options.map((o, idx) => {
             const isAnswer = normalize(o) === normalize(q.answer);
+            const state = answered && isAnswer ? (picked === o ? "correct" : "answer") : answered && picked === o ? "wrong" : "empty";
             return (
               <button
                 key={o}
                 disabled={answered}
                 onClick={() => answer(o)}
                 className={cn(
-                  "flex items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition-colors enabled:hover:bg-accent",
-                  answered && isAnswer && "border-success bg-success/10",
-                  answered && picked === o && !isAnswer && "border-destructive bg-destructive/10"
+                  "flex items-center gap-3 rounded-lg border bg-card px-3 py-3 text-left text-[15px] transition-colors enabled:hover:border-foreground/40",
+                  (state === "correct" || state === "answer") && "border-success bg-success/8",
+                  state === "wrong" && "border-destructive bg-destructive/8"
                 )}
               >
+                <Bubble letter={LETTERS[idx]} state={state} />
                 <span>{o}</span>
-                {answered && isAnswer && <Check className="size-4 shrink-0 text-success" />}
-                {answered && picked === o && !isAnswer && <X className="size-4 shrink-0 text-destructive" />}
               </button>
             );
           })}

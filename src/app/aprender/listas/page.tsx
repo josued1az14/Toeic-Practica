@@ -7,22 +7,16 @@ import { LIST_CATEGORIES, wordLists } from "@/data/word-lists";
 
 export const metadata: Metadata = { title: "Listas del curso · TOEIC Prep" };
 
-const CATEGORY_STYLE: Record<string, string> = {
-  verbos: "bg-sky-500/10 text-sky-700 dark:text-sky-300",
-  sustantivos: "bg-violet-500/10 text-violet-700 dark:text-violet-300",
-  adjetivos: "bg-amber-500/10 text-amber-700 dark:text-amber-300",
-  sufijos: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-};
 
 export default function ListasPage() {
   const total = wordLists.reduce((n, l) => n + l.words.length, 0);
   return (
-    <div className="mx-auto max-w-4xl space-y-8">
+    <div className="max-w-4xl space-y-8">
       <div className="space-y-3">
         <Link href="/aprender/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-4" /> Aprender
         </Link>
-        <h1 className="text-3xl font-bold tracking-tight">Listas del curso</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Listas del curso</h1>
         <p className="max-w-2xl text-muted-foreground">
           Las {wordLists.length} listas de tu profesor ({total} palabras), cada una con su significado en español, una oración de
           ejemplo, sinónimo, antónimo y audio. Aquí <strong>estudias</strong>; cuando quieras medirte, ve a{" "}
@@ -46,9 +40,9 @@ export default function ListasPage() {
               {lists.map((l) => {
                 const letters = [...new Set(l.words.map((w) => w.letter).filter(Boolean))];
                 return (
-                  <div key={l.slug} className="flex flex-col gap-3 rounded-2xl border bg-card p-4 shadow-sm">
+                  <div key={l.slug} className="flex flex-col gap-3 rounded-xl border bg-card p-4">
                     <Link href={`/aprender/listas/${l.slug}/`} className="group flex items-start gap-3">
-                      <span className={`grid size-12 shrink-0 place-items-center rounded-xl text-lg font-bold ${CATEGORY_STYLE[l.category]}`}>
+                      <span className="grid h-12 min-w-12 shrink-0 place-items-center rounded-lg border-2 border-primary/25 px-2 font-display text-lg font-bold tracking-tight text-primary">
                         {letters.length ? letters.join("") : <BookA className="size-6" />}
                       </span>
                       <span className="min-w-0 flex-1">

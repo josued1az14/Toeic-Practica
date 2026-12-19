@@ -10,6 +10,7 @@ import { RichText } from "@/components/rich-text";
 import { progress, useProgress } from "@/lib/progress";
 import type { Exercise } from "@/lib/types";
 import { exerciseLines, exerciseSpeakers } from "@/lib/exercise-audio";
+import { Bubble, LETTERS } from "@/components/bubble";
 import { asset } from "@/lib/asset";
 import { cn } from "@/lib/utils";
 
@@ -30,13 +31,13 @@ function ExerciseItem({ ex, index }: { ex: Exercise; index: number }) {
     <Card>
       <CardContent className="space-y-3">
         <div className="flex gap-2">
-          <span className="grid size-6 shrink-0 place-items-center rounded-full bg-primary/10 text-xs font-bold text-primary">{index + 1}</span>
+          <span className="min-w-6 font-display font-bold tabular-nums text-primary">{index + 1}</span>
           <div className="min-w-0 space-y-1">
             {ex.level && ex.level > 600 && (
               <span
                 className={cn(
                   "inline-block rounded-full px-2 py-0.5 text-[11px] font-semibold",
-                  ex.level === 900 ? "bg-orange-500/15 text-orange-700 dark:text-orange-300" : "bg-primary/10 text-primary"
+                  ex.level === 900 ? "bg-foreground text-background" : "bg-secondary text-foreground"
                 )}
               >
                 Meta {ex.level === 900 ? "900+" : ex.level}
@@ -52,22 +53,33 @@ function ExerciseItem({ ex, index }: { ex: Exercise; index: number }) {
           <img src={asset(ex.image)} alt={ex.imageAlt ?? ""} className="mx-auto w-full max-w-md rounded-xl border" />
         )}
         {lines && <AudioPlayer lines={lines} speakers={exerciseSpeakers(ex.id)} compact />}
-        <div className={cn("grid gap-2", ex.options.every((o) => o.length <= 2) ? "grid-cols-4" : "sm:grid-cols-2")}>
-          {ex.options.map((o, i) => (
-            <button
-              key={i}
-              onClick={() => choose(i)}
-              disabled={done}
-              className={cn(
-                "rounded-lg border px-3 py-2 text-left text-sm transition-colors enabled:hover:bg-accent",
-                done && i === ex.answer && "border-success bg-success/10 font-medium",
-                done && i === chosen && !correct && "border-destructive bg-destructive/10"
-              )}
-            >
-              {o}
-            </button>
-          ))}
-        </div>
+        {(() => {
+          // Opciones que solo son una letra (A, B, C…): se muestran solo como burbujas, como en la hoja de respuestas.
+          const lettersOnly = ex.options.every((o) => /^[A-D]$/.test(o));
+          return (
+            <div className={cn("grid gap-2", lettersOnly ? "grid-cols-4" : ex.options.every((o) => o.length <= 4) ? "grid-cols-2 sm:grid-cols-4" : "sm:grid-cols-2")}>
+              {ex.options.map((o, i) => {
+                const state = done && i === ex.answer ? (i === chosen ? "correct" : "answer") : done && i === chosen ? "wrong" : "empty";
+                return (
+                  <button
+                    key={i}
+                    onClick={() => choose(i)}
+                    disabled={done}
+                    aria-label={lettersOnly ? `Opción ${o}` : undefined}
+                    className={cn(
+                      "flex items-center gap-3 rounded-lg border bg-card px-3 py-2.5 text-left text-[15px] leading-snug transition-colors enabled:hover:border-foreground/40",
+                      lettersOnly && "justify-center",
+                      state === "correct" || state === "answer" ? "border-success bg-success/8" : state === "wrong" ? "border-destructive bg-destructive/8" : ""
+                    )}
+                  >
+                    <Bubble letter={lettersOnly ? o : LETTERS[i]} state={state} />
+                    {!lettersOnly && <span className="flex-1">{o}</span>}
+                  </button>
+                );
+              })}
+            </div>
+          );
+        })()}
         {done && (
           <div className={cn("flex gap-2 rounded-lg p-3 text-sm", correct ? "bg-success/10" : "bg-destructive/10")}>
             {correct ? <CircleCheck className="size-4 shrink-0 text-success" /> : <CircleX className="size-4 shrink-0 text-destructive" />}

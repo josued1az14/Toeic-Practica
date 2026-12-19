@@ -72,7 +72,7 @@ export function PassageView({ passage, blankNumbers }: Props) {
   const blocks = passage.body.split(/\n\s*\n/);
   return (
     <article className="min-w-0 rounded-lg border bg-card p-4 font-serif text-[15px] leading-relaxed break-words shadow-xs">
-      <p className="mb-2 font-sans text-xs font-semibold tracking-wide text-muted-foreground uppercase">{passage.kind}</p>
+      <p className="mb-2 font-sans text-sm font-semibold text-muted-foreground">{passage.kind}</p>
       {passage.header && (
         <div className="mb-3 border-b pb-2 font-sans text-sm">
           {passage.header.map((h, i) => (

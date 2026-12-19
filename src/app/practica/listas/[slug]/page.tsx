@@ -27,12 +27,12 @@ export default async function PracticarListaPage({ params }: Params) {
   const title = list ? list.title : "Todas las listas";
 
   return (
-    <div className="mx-auto max-w-2xl space-y-6">
+    <div className="max-w-2xl space-y-6">
       <div className="space-y-3">
         <Link href="/practica/listas/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-4" /> Practicar listas
         </Link>
-        <h1 className="text-3xl font-bold tracking-tight">Practicar: {title}</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Practicar: {title}</h1>
         {list && (
           <Link href={`/aprender/listas/${list.slug}/`} className="inline-flex items-center gap-2 text-sm text-primary underline-offset-4 hover:underline">
             <BookOpen className="size-4" /> Estudiar la lista antes

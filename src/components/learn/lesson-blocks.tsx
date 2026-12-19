@@ -87,7 +87,7 @@ export function LessonBlocks({ blocks }: { blocks: LessonBlock[] }) {
           case "example":
             return (
               <div key={i} className="rounded-xl border bg-card p-4 shadow-xs">
-                <p className="mb-2 text-xs font-semibold tracking-wide text-primary uppercase">{b.title ?? "Ejemplo resuelto"}</p>
+                <p className="mb-2 text-sm font-semibold text-primary">{b.title ?? "Ejemplo resuelto"}</p>
                 <p className="font-medium">{b.sentence}</p>
                 {b.options && (
                   <div className="mt-3 grid gap-1.5 sm:grid-cols-2">

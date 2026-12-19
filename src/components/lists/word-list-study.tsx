@@ -23,7 +23,7 @@ function Example({ word }: { word: ListWord }) {
   return (
     <>
       {word.example.slice(0, i)}
-      <strong className="font-semibold text-foreground">{hit}</strong>
+      <strong className="marker font-semibold text-foreground">{hit}</strong>
       {word.example.slice(i + hit.length)}
     </>
   );
@@ -38,7 +38,7 @@ function WordCard({ word, listSlug, hideMeaning }: { word: ListWord; listSlug: s
   const showMeaning = !hideMeaning || revealed;
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border bg-card p-4 shadow-sm">
+    <div className="flex flex-col gap-3 rounded-xl border bg-card p-4">
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <p className="text-xl font-bold break-words">{word.term}</p>
@@ -80,7 +80,7 @@ function WordCard({ word, listSlug, hideMeaning }: { word: ListWord; listSlug: s
       )}
 
       {word.note && (
-        <p className="flex gap-2 rounded-lg bg-orange-500/10 p-2.5 text-xs leading-relaxed text-orange-800 dark:text-orange-200">
+        <p className="flex gap-2 rounded-md border-l-[3px] border-highlight bg-highlight/15 p-2.5 text-[13px] leading-relaxed">
           <TriangleAlert className="mt-0.5 size-3.5 shrink-0" /> {word.note}
         </p>
       )}
@@ -127,7 +127,7 @@ export function WordListStudy({ list }: { list: WordList }) {
   return (
     <div className="space-y-6">
       {/* Método del profe */}
-      <div className="rounded-2xl border border-primary/30 bg-primary/5 p-4">
+      <div className="rounded-xl border border-primary/30 bg-primary/5 p-4">
         <p className="flex items-center gap-2 font-semibold">
           <Sparkles className="size-4 text-primary" /> Cómo estudiar esta lista
         </p>
@@ -185,7 +185,7 @@ export function WordListStudy({ list }: { list: WordList }) {
 
       <Link
         href={`/practica/listas/${list.slug}/`}
-        className="flex items-center justify-between gap-3 rounded-2xl bg-primary p-4 text-primary-foreground shadow-sm transition-opacity hover:opacity-90"
+        className="flex items-center justify-between gap-3 rounded-xl bg-primary p-4 text-primary-foreground transition-opacity hover:opacity-90"
       >
         <span>
           <span className="block font-semibold">¿Ya la estudiaste? Ponte a prueba</span>

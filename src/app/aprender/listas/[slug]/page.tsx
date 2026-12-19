@@ -30,7 +30,7 @@ export default async function ListaPage({ params }: Params) {
   const next = wordLists[idx + 1];
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="max-w-4xl space-y-6">
       <div className="space-y-3">
         <Link href="/aprender/listas/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-4" /> Listas del curso
@@ -39,7 +39,7 @@ export default async function ListaPage({ params }: Params) {
           <Badge variant="secondary">Documento {list.number}</Badge>
           <Badge variant="outline">{list.words.length} palabras</Badge>
         </div>
-        <h1 className="text-3xl font-bold tracking-tight">{list.title}</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">{list.title}</h1>
         <p className="max-w-2xl text-muted-foreground">{list.intro}</p>
         <Link
           href={`/practica/listas/${list.slug}/`}
@@ -52,7 +52,7 @@ export default async function ListaPage({ params }: Params) {
       <WordListStudy list={list} />
 
       {next && (
-        <Link href={`/aprender/listas/${next.slug}/`} className="block rounded-2xl border p-4 text-sm hover:bg-accent">
+        <Link href={`/aprender/listas/${next.slug}/`} className="block rounded-xl border p-4 text-sm hover:bg-accent">
           <span className="text-muted-foreground">Siguiente lista:</span> <strong>{next.title}</strong>
         </Link>
       )}

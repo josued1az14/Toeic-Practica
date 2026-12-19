@@ -33,7 +33,7 @@ export default async function LessonPage({ params }: Params) {
   const next = sameCategory[idx + 1];
 
   return (
-    <div className="mx-auto max-w-3xl space-y-8">
+    <div className="max-w-3xl space-y-8">
       <div className="space-y-3">
         <Link href="/aprender/" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft className="size-4" /> Aprender
@@ -46,7 +46,7 @@ export default async function LessonPage({ params }: Params) {
             </Badge>
           ))}
         </div>
-        <h1 className="text-3xl font-bold tracking-tight">{lesson.title}</h1>
+        <h1 className="text-3xl font-extrabold sm:text-4xl">{lesson.title}</h1>
         <p className="text-muted-foreground">{lesson.summary}</p>
       </div>
 

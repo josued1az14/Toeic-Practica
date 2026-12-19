@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Headphones, BookOpenText, Lightbulb } from "lucide-react";
 
@@ -15,6 +15,11 @@ export function PracticeView() {
   const [part, setPart] = useState(practiceParts[0].part);
   const state = useProgress();
   const [level, setLevel] = useState<"all" | 600 | 785 | 900>("all");
+  // Enlace directo a una parte: /practica/?parte=5 (lo usa la hoja de respuestas del inicio)
+  useEffect(() => {
+    const n = Number(new URLSearchParams(window.location.search).get("parte"));
+    if (practiceParts.some((p) => p.part === n)) setPart(n as typeof part);
+  }, []);
   const current = practiceParts.find((p) => p.part === part) ?? practiceParts[0];
   const visible = current.exercises.filter((e) => level === "all" || e.level === level);
   const levelInfo = LEVELS.find((l) => l.value === level);
@@ -46,7 +51,7 @@ export function PracticeView() {
 
       <div className="space-y-3">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={asset(current.banner)} alt={current.title} className="w-full rounded-2xl border" />
+        <img src={asset(current.banner)} alt={current.title} className="w-full rounded-xl border" />
         <h2 className="text-2xl font-bold tracking-tight">{current.title}</h2>
         <p className="text-muted-foreground">{current.summary}</p>
         <div className="flex gap-3 rounded-xl border border-primary/30 bg-primary/5 p-4 text-sm">

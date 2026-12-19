@@ -18,9 +18,9 @@ const FORMS: { id: Form; label: string }[] = [
   { id: "question", label: "Pregunta" },
 ];
 const GROUPS: { id: TenseGroup; label: string; color: string; ring: string }[] = [
-  { id: "present", label: "Presente", color: "text-blue-700 dark:text-blue-300", ring: "border-blue-200 dark:border-blue-900" },
-  { id: "past", label: "Pasado", color: "text-orange-700 dark:text-orange-300", ring: "border-orange-200 dark:border-orange-900" },
-  { id: "future", label: "Futuro", color: "text-green-700 dark:text-green-300", ring: "border-green-200 dark:border-green-900" },
+  { id: "present", label: "Presente", color: "text-primary", ring: "border-t-[3px] border-t-primary" },
+  { id: "past", label: "Pasado", color: "text-[#9b3b2f] dark:text-[#e59a8f]", ring: "border-t-[3px] border-t-[#9b3b2f]" },
+  { id: "future", label: "Futuro", color: "text-[#2f5d73] dark:text-[#9cc3d6]", ring: "border-t-[3px] border-t-[#2f5d73]" },
 ];
 
 const say = (text: string) => playScript([{ speaker: NARRATOR.id, text }], [NARRATOR], { rate: 0.9 });
@@ -53,7 +53,7 @@ function Conjugator() {
 
   return (
     <div className="space-y-5">
-      <div className="space-y-4 rounded-2xl border bg-card p-4">
+      <div className="space-y-4 rounded-xl border bg-card p-4">
         <label className="block space-y-1.5">
           <span className="text-sm font-medium">Verbo</span>
           <select
@@ -104,7 +104,7 @@ function Conjugator() {
             {TENSES.filter((t) => t.group === g.id).map((t) => {
               const sentence = conjugate(verb, t.id, subject, form);
               return (
-                <div key={t.id} className={cn("rounded-xl border-2 bg-card p-3", g.ring)}>
+                <div key={t.id} className={cn("rounded-lg border bg-card p-3", g.ring)}>
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <p className={cn("text-sm font-semibold", g.color)}>{t.name}</p>
@@ -187,10 +187,10 @@ function VerbTable() {
 }
 
 const FAMILY_COLS = [
-  { key: "noun", label: "Sustantivo", cls: "bg-blue-50 text-blue-800 dark:bg-blue-950 dark:text-blue-200" },
-  { key: "verb", label: "Verbo", cls: "bg-green-50 text-green-800 dark:bg-green-950 dark:text-green-200" },
-  { key: "adjective", label: "Adjetivo", cls: "bg-orange-50 text-orange-800 dark:bg-orange-950 dark:text-orange-200" },
-  { key: "adverb", label: "Adverbio", cls: "bg-purple-50 text-purple-800 dark:bg-purple-950 dark:text-purple-200" },
+  { key: "noun", label: "Sustantivo", cls: "bg-[#e3ebef] text-[#1e4a5e] dark:bg-[#1e2b31] dark:text-[#b7d0dc]" },
+  { key: "verb", label: "Verbo", cls: "bg-[#e2ede9] text-[#1e5b4f] dark:bg-[#1c2a25] dark:text-[#a9d6c8]" },
+  { key: "adjective", label: "Adjetivo", cls: "bg-[#f5ecdc] text-[#7d5418] dark:bg-[#2d2618] dark:text-[#e5c38b]" },
+  { key: "adverb", label: "Adverbio", cls: "bg-[#f3e3e0] text-[#7b2d26] dark:bg-[#2e1d1b] dark:text-[#e5aaa2]" },
 ] as const;
 
 function Families() {

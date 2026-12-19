@@ -68,24 +68,43 @@ export function SiteHeader() {
   return (
     <>
       {/* Barra superior */}
-      <header className="sticky top-0 z-40 h-14 border-b bg-background/90 backdrop-blur">
-        <div className="mx-auto flex h-full max-w-5xl items-center gap-4 px-4">
-          <Link href="/" className="flex shrink-0 items-center gap-2 font-bold">
-            <span className="grid size-8 place-items-center rounded-lg bg-primary text-sm text-primary-foreground">T</span>
-            <span>TOEIC Prep</span>
+      <header className="sticky top-0 z-40 border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/85">
+        <div className="mx-auto flex h-14 max-w-6xl items-center gap-8 px-4 sm:px-6 lg:h-16">
+          <Link href="/" className="flex shrink-0 items-center gap-2.5" aria-label="TOEIC Prep, inicio">
+            <BrandMark />
+            <span className="font-display text-[17px] font-bold tracking-tight">
+              TOEIC <span className="font-medium text-muted-foreground">Prep</span>
+            </span>
           </Link>
-          {/* Computadora: todas las secciones arriba */}
-          <nav className="ml-auto hidden items-center gap-1 lg:flex">
-            {[...MAIN, ...MORE].map(({ href, label, icon: Icon }) => (
+          {/* Computadora: secciones principales a la izquierda, herramientas a la derecha */}
+          <nav className="hidden h-full items-stretch gap-6 lg:flex" aria-label="Secciones">
+            {MAIN.filter((i) => i.href !== "/").map(({ href, label }) => {
+              const active = isActive(pathname, href);
+              return (
+                <Link
+                  key={href}
+                  href={href}
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "relative flex items-center text-[15px] font-semibold text-muted-foreground transition-colors hover:text-foreground",
+                    active && "text-foreground after:absolute after:inset-x-0 after:bottom-0 after:h-[3px] after:bg-highlight"
+                  )}
+                >
+                  {label}
+                </Link>
+              );
+            })}
+          </nav>
+          <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="Herramientas">
+            {MORE.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
                 className={cn(
-                  "flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
+                  "rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
                   isActive(pathname, href) && "bg-accent text-foreground"
                 )}
               >
-                <Icon className="size-4" />
                 {label}
               </Link>
             ))}
@@ -96,7 +115,7 @@ export function SiteHeader() {
       {/* Celular y tablet: barra fija abajo */}
       <nav
         data-bottom-nav
-        className="fixed inset-x-0 bottom-0 z-40 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-40 border-t bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
         aria-label="Navegación principal"
       >
         <div className="mx-auto grid h-16 max-w-xl grid-cols-5">
@@ -106,12 +125,13 @@ export function SiteHeader() {
               <Link
                 key={href}
                 href={href}
-                className={cn("flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground", active && "text-primary")}
+                className={cn(
+                  "relative flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-muted-foreground",
+                  active && "text-primary before:absolute before:inset-x-4 before:top-0 before:h-[3px] before:rounded-b before:bg-primary"
+                )}
                 aria-current={active ? "page" : undefined}
               >
-                <span className={cn("grid h-7 w-12 place-items-center rounded-full transition-colors", active && "bg-primary/12")}>
-                  <Icon className="size-5" />
-                </span>
+                <Icon className="size-[22px]" strokeWidth={active ? 2.2 : 1.8} />
                 {label}
               </Link>
             );
@@ -120,14 +140,12 @@ export function SiteHeader() {
             type="button"
             onClick={() => setMoreOpen((o) => !o)}
             className={cn(
-              "flex flex-col items-center justify-center gap-1 text-[11px] font-medium text-muted-foreground",
-              (moreOpen || moreActive) && "text-primary"
+              "relative flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-muted-foreground",
+              (moreOpen || moreActive) && "text-primary before:absolute before:inset-x-4 before:top-0 before:h-[3px] before:rounded-b before:bg-primary"
             )}
             aria-expanded={moreOpen}
           >
-            <span className={cn("grid h-7 w-12 place-items-center rounded-full transition-colors", (moreOpen || moreActive) && "bg-primary/12")}>
-              {moreOpen ? <X className="size-5" /> : <Ellipsis className="size-5" />}
-            </span>
+            {moreOpen ? <X className="size-[22px]" /> : <Ellipsis className="size-[22px]" />}
             Más
           </button>
         </div>
@@ -136,21 +154,18 @@ export function SiteHeader() {
       {/* Menú "Más" (celular) */}
       {moreOpen && (
         <div className="fixed inset-0 z-30 lg:hidden" role="dialog" aria-label="Más secciones">
-          <button type="button" className="absolute inset-0 bg-black/30" onClick={() => setMoreOpen(false)} aria-label="Cerrar" />
-          <div className="absolute inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] mx-auto max-w-xl rounded-t-2xl border-t bg-background p-3 shadow-xl">
-            <p className="px-2 pb-2 text-xs font-semibold tracking-wide text-muted-foreground uppercase">Más secciones</p>
-            <ul className="space-y-1">
+          <button type="button" className="absolute inset-0 bg-foreground/25" onClick={() => setMoreOpen(false)} aria-label="Cerrar" />
+          <div className="absolute inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] mx-auto max-w-xl rounded-t-xl border-t bg-card px-2 pt-2 pb-3">
+            <ul className="divide-y">
               {MORE.map(({ href, label, icon: Icon, description }) => (
                 <li key={href}>
                   <Link
                     href={href}
-                    className={cn("flex items-center gap-3 rounded-xl p-3 hover:bg-accent", isActive(pathname, href) && "bg-accent")}
+                    className={cn("flex items-center gap-3.5 rounded-md px-3 py-3 hover:bg-accent", isActive(pathname, href) && "text-primary")}
                   >
-                    <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
-                      <Icon className="size-5" />
-                    </span>
+                    <Icon className="size-5 shrink-0 text-primary" strokeWidth={1.8} />
                     <span className="min-w-0 flex-1">
-                      <span className="block font-medium">{label}</span>
+                      <span className="block font-semibold">{label}</span>
                       <span className="block text-sm text-muted-foreground">{description}</span>
                     </span>
                     <ChevronRight className="size-4 text-muted-foreground" />
@@ -162,5 +177,18 @@ export function SiteHeader() {
         </div>
       )}
     </>
+  );
+}
+
+/** Logo: una fila de la hoja de respuestas con la burbuja correcta rellena. */
+export function BrandMark({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 28 28" className={cn("size-7", className)} aria-hidden>
+      <rect x="1" y="1" width="26" height="26" rx="6" fill="var(--primary)" />
+      <circle cx="9" cy="10" r="3.2" fill="none" stroke="#fff" strokeWidth="1.6" opacity=".7" />
+      <circle cx="19" cy="10" r="3.6" fill="var(--highlight)" />
+      <circle cx="9" cy="19" r="3.2" fill="none" stroke="#fff" strokeWidth="1.6" opacity=".7" />
+      <circle cx="19" cy="19" r="3.2" fill="none" stroke="#fff" strokeWidth="1.6" opacity=".7" />
+    </svg>
   );
 }

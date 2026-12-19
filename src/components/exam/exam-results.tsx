@@ -198,7 +198,7 @@ export function ExamResults({ test, pages, answers, mode, onExit }: Props) {
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`rounded-md px-3 py-1 ${filter === f ? "bg-background font-medium shadow-sm" : "text-muted-foreground"}`}
+              className={`rounded-md px-3 py-1 ${filter === f ? "bg-background font-medium" : "text-muted-foreground"}`}
             >
               {f === "errores" ? "Solo errores" : "Todas"}
             </button>
@@ -212,7 +212,7 @@ export function ExamResults({ test, pages, answers, mode, onExit }: Props) {
         {visiblePages.map((page) => (
           <Card key={page.key}>
             <CardContent className="space-y-4">
-              <p className="text-xs font-semibold tracking-wide text-muted-foreground uppercase">
+              <p className="text-sm font-semibold text-muted-foreground">
                 Part {page.set.part} · {PART_NAMES[page.set.part]}
               </p>
               {page.audio && <Transcript lines={page.audio} speakers={page.speakers} />}

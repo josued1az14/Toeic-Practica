@@ -23,7 +23,7 @@ const NEW_PER_SESSION = 10;
 
 const STATUS: { key: CardStatus; label: string; color: string }[] = [
   { key: "nueva", label: "Nuevas", color: "bg-muted-foreground/40" },
-  { key: "aprendiendo", label: "Aprendiendo", color: "bg-orange-500" },
+  { key: "aprendiendo", label: "Aprendiendo", color: "bg-highlight" },
   { key: "repasando", label: "Repasando", color: "bg-primary" },
   { key: "dominada", label: "Dominadas", color: "bg-success" },
 ];
@@ -85,7 +85,7 @@ export function VocabReview({ topics }: { topics: VocabTopic[] }) {
         <Progress value={(session.i / session.queue.length) * 100} />
         <button
           onClick={() => setFlipped((f) => !f)}
-          className="relative grid min-h-72 w-full place-items-center rounded-2xl border bg-card p-6 text-center shadow-sm"
+          className="relative grid min-h-72 w-full place-items-center rounded-xl border bg-card p-6 text-center"
           aria-label="Voltear tarjeta"
         >
           <span className="absolute top-3 left-4 max-w-[60%] truncate text-xs text-muted-foreground">{it.topic.title}</span>
@@ -93,7 +93,7 @@ export function VocabReview({ topics }: { topics: VocabTopic[] }) {
             <Volume2 className="size-5" />
           </span>
           <div className="space-y-2">
-            <span className="mx-auto grid size-16 place-items-center rounded-2xl bg-primary/10 text-primary">
+            <span className="mx-auto grid size-16 place-items-center rounded-xl bg-primary/10 text-primary">
               <VocabIcon term={it.word.term} topic={it.topic.slug} className="size-8" />
             </span>
             <p className="text-3xl font-bold break-words">{it.word.term}</p>
@@ -129,7 +129,7 @@ export function VocabReview({ topics }: { topics: VocabTopic[] }) {
   return (
     <div className="space-y-5">
       {session && (
-        <div className="rounded-2xl border border-success/40 bg-success/10 p-4 text-sm">
+        <div className="rounded-xl border border-success/40 bg-success/10 p-4 text-sm">
           <p className="flex items-center gap-2 font-semibold">
             <Sparkles className="size-4 text-success" /> ¡Sesión terminada!
           </p>
@@ -155,7 +155,7 @@ export function VocabReview({ topics }: { topics: VocabTopic[] }) {
         ))}
       </div>
 
-      <div className="rounded-2xl border bg-card p-4 shadow-sm">
+      <div className="rounded-xl border bg-card p-4">
         <div className="flex h-3 overflow-hidden rounded-full bg-muted">
           {STATUS.map((s) => (
             <div key={s.key} className={s.color} style={{ width: `${(counts[s.key] / Math.max(items.length, 1)) * 100}%` }} />
