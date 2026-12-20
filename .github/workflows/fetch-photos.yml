@@ -1,0 +1,54 @@
+# Descarga las fotos de Part 1 generadas en Canva (enlaces de exportación temporales),
+# las pasa a escala de grises, las reduce a 960 px y las guarda en public/photos/.
+name: Traer fotos de Part 1
+
+on:
+  workflow_dispatch:
+    inputs:
+      pairs:
+        description: "Una por línea: nombre URL"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pillow
+      - name: Descargar y convertir
+        env:
+          PAIRS: ${{ inputs.pairs }}
+        run: |
+          mkdir -p public/photos /tmp/raw
+          cat > /tmp/convert.py <<'PY'
+          import sys
+          from PIL import Image, ImageOps
+          n = sys.argv[1]
+          im = Image.open(f"/tmp/raw/{n}").convert("L")
+          im = ImageOps.autocontrast(im, cutoff=0.5)
+          w = 960
+          im = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+          im.save(f"public/photos/{n}.jpg", quality=82, optimize=True, progressive=True)
+          print(n, im.size)
+          PY
+          printf '%s\n' "$PAIRS" | tr ' ' '\n' | paste - - | while read -r name url; do
+            [ -z "$name" ] && continue
+            case "$name" in *[!a-z0-9-]*) echo "nombre inválido: $name"; exit 1;; esac
+            case "$url" in https://export-download.canva.com/*) ;; *) echo "URL no permitida: $name"; exit 1;; esac
+            curl -fsSL "$url" -o "/tmp/raw/$name"
+            python /tmp/convert.py "$name"
+          done
+      - name: Guardar en el repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/photos
+          git commit -m "Fotos de Part 1 desde Canva" || exit 0
+          git pull --rebase -q
+          git push
