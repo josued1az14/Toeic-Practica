@@ -1,4 +1,4 @@
-# Descarga las fotos de Part 1 generadas en Canva (enlaces de exportación temporales),
+# Descarga las fotos de Part 1 generadas en Canva o Figma (enlaces de exportación temporales),
 # las pasa a escala de grises, las reduce a 960 px y las guarda en public/photos/.
 name: Traer fotos de Part 1
 
@@ -40,7 +40,7 @@ jobs:
           printf '%s\n' "$PAIRS" | tr ' ' '\n' | paste - - | while read -r name url; do
             [ -z "$name" ] && continue
             case "$name" in *[!a-z0-9-]*) echo "nombre inválido: $name"; exit 1;; esac
-            case "$url" in https://export-download.canva.com/*) ;; *) echo "URL no permitida: $name"; exit 1;; esac
+            case "$url" in https://export-download.canva.com/*|https://www.figma.com/api/mcp/asset/*) ;; *) echo "URL no permitida: $name"; exit 1;; esac
             curl -fsSL "$url" -o "/tmp/raw/$name"
             python /tmp/convert.py "$name"
           done
