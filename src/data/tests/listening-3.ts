@@ -117,7 +117,7 @@ export const listening3: Test = {
       [
         q("l3-39", "What is the announcement mainly about?", ["A new menu", "The temporary closure of a dining area", "A change in working hours", "A company picnic"], "B", "tema", "La cafetería cerrará tres semanas por remodelación."),
         q("l3-40", "Where will the food truck be parked?", ["Outside the main entrance", "In the parking garage", "Next to the break room", "Across the street"], "A", "detalle", "'Parked outside the main entrance.'"),
-        q("l3-41", "What will be new when the cafeteria reopens?", ["Longer hours", "Lower prices", "A salad bar", "A coffee shop"], "C", "detalle", "'More seating and a new salad bar.'"),
+        q("l3-41", "What will be new when the cafeteria reopens?", ["A salad bar", "Lower prices", "Longer hours", "A coffee shop"], "A", "detalle", "'More seating and a new salad bar.'"),
       ]),
     talk("l3-p4-3", V.W_AU,
       "Welcome aboard the Harbor City sightseeing tour. I'm Emma, and I'll be your guide this afternoon. Our tour will last about two hours, and we'll make three stops: the Old Lighthouse, the Maritime Museum, and the fish market. At each stop, you'll have twenty minutes to look around and take pictures. Please make sure you're back on the bus on time, as we have a tight schedule. Bottled water is available at the front of the bus, free of charge. Now, if you look to your left, you'll see City Hall, which was built in eighteen ninety.",

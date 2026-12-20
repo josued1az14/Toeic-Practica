@@ -23,6 +23,12 @@ export function loadClipManifest(): Promise<void> {
   return loading;
 }
 
+/** Vuelve a pedir la lista de audios (botón "Reintentar" antes del Listening). */
+export function reloadClipManifest(): Promise<void> {
+  loading = null;
+  return loadClipManifest();
+}
+
 // Se carga apenas se abre la página, para que esté listo antes del primer toque.
 if (typeof window !== "undefined") void loadClipManifest();
 

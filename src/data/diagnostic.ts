@@ -1,0 +1,141 @@
+import type { Test } from "@/lib/types";
+import { convo, INTRO, photo, POSITIONS, psg, q, questionResponse, reading, sentences, talk, textCompletion, V } from "./tests/helpers";
+
+/**
+ * AP-01 · Diagnóstico inicial: 50 preguntas nuevas (25 por sección) de las 7 partes.
+ * No comparte material con simulacros, exámenes ni Aprender (lo verifica check-content).
+ */
+export const diagnosticListening: Test = {
+  id: "diag-listening",
+  title: "Diagnóstico · Listening",
+  section: "listening",
+  variant: "standard",
+  description: "25 preguntas: 2 fotografías, 8 de pregunta-respuesta, 3 conversaciones y 2 charlas.",
+  minutes: 12,
+  sets: [
+    photo("dg-p1-1", "/images/diag-photo-1.svg", "Un hombre sentado en un escritorio escribe en un teclado mientras mira la pantalla.", V.M_US,
+      q("dg-l-1", undefined, ["He's moving a monitor.", "He's leaving the office.", "He's answering the door.", "He's typing on a keyboard."], "D", "fotografía: acción",
+        "Tiene las manos sobre el teclado y mira la pantalla."), true),
+    photo("dg-p1-2", "/images/diag-photo-2.svg", "Varias sillas acomodadas en filas frente a un podio vacío.", V.W_GB,
+      q("dg-l-2", undefined, ["Chairs have been arranged in rows.", "A speaker is addressing an audience.", "Some people are taking their seats.", "A podium is being carried out."], "A", "fotografía: estado",
+        "No hay personas: las sillas ya están en filas (have been arranged).")),
+
+    questionResponse("dg-p2", [
+      q("dg-l-3", "Where's the nearest pharmacy?", ["It opens at nine.", "Two blocks down on the right.", "I need some medicine."], "B", "WH: where", "Where pide un lugar: dos cuadras a la derecha."),
+      q("dg-l-4", "Who approved the new vacation policy?", ["The board of directors.", "Last Tuesday.", "To the beach."], "A", "WH: who", "Responde quién."),
+      q("dg-l-5", "Why are the lights still on in the lab?", ["Turn left at the lab.", "They're very bright.", "Dr. Moss is working late."], "C", "WH: why", "Why pide una razón: la Dra. Moss trabaja hasta tarde."),
+      q("dg-l-6", "Do you want to share a taxi to the airport?", ["Thanks, but my manager is driving me.", "The airport is huge.", "It was a short flight."], "A", "respuesta indirecta", "Rechaza con una razón."),
+      q("dg-l-7", "When does the warranty expire?", ["It's very expensive.", "In March of next year.", "At the service center."], "B", "WH: when", "When pide un momento: en marzo del próximo año."),
+      q("dg-l-8", "Should we hire a photographer for the launch?", ["I took several photos.", "The launch went well.", "Let's check the budget first."], "C", "respuesta indirecta", "No dice sí ni no: primero revisar el presupuesto."),
+      q("dg-l-9", "The new interns start on Monday, right?", ["No, they start on Wednesday.", "They're very interesting.", "Start the engine."], "A", "tag question", "Corrige el dato."),
+      q("dg-l-10", "How about meeting in the lobby at noon?", ["About an hour.", "That works for me.", "It's a big lobby."], "B", "sugerencia", "Acepta la propuesta."),
+    ]),
+
+    convo("dg-p3-1", [V.W_US, V.M_GB], [
+      ["w", "Hi, I'd like to book a table for eight people on Saturday evening, around seven."],
+      ["m", "I'm sorry, we're fully booked at seven. We do have a table available at eight-thirty."],
+      ["w", "That's a bit late for us. Do you have anything earlier?"],
+      ["m", "There's a table at five-thirty, if that's not too early."],
+    ], [
+      q("dg-l-11", "What does the woman want to do?", ["Cancel a reservation", "Order food for delivery", "Reserve a table", "Change a menu"], "C", "propósito", "Quiere reservar una mesa."),
+      q("dg-l-12", "What problem does the man mention?", ["The restaurant is closed on Saturday.", "No tables are available at the requested time.", "The group is too large.", "The kitchen closes early."], "B", "problema", "A las siete está todo reservado."),
+      q("dg-l-13", "What does the man offer?", ["A discount", "A private room", "A different date", "An earlier time"], "D", "ofrecimiento", "Una mesa a las 5:30."),
+    ], INTRO.p3),
+    convo("dg-p3-2", [V.M_AU, V.W_CA], [
+      ["m", "Did you finish the slides for Thursday's client presentation?"],
+      ["w", "Almost. I'm still waiting for the sales figures from the finance team."],
+      ["m", "I saw Jin from finance at lunch. He said he'd send them this afternoon."],
+      ["w", "Good. Then I'll have everything ready by tomorrow morning."],
+    ], [
+      q("dg-l-14", "What are the speakers preparing for?", ["A client presentation", "A job interview", "A sales trip", "A team lunch"], "A", "tema", "La presentación del jueves."),
+      q("dg-l-15", "What is the woman waiting for?", ["A projector", "Some figures", "A client's approval", "A new laptop"], "B", "detalle", "Las cifras de ventas."),
+      q("dg-l-16", "When will the woman finish her work?", ["This afternoon", "On Thursday", "Tomorrow morning", "Next week"], "C", "detalle", "'By tomorrow morning.'"),
+    ]),
+    convo("dg-p3-3", [V.W_GB, V.M_US], [
+      ["w", "Our office plants look terrible. I think the cleaning crew stopped watering them."],
+      ["m", "They did. It's not in their contract anymore."],
+      ["w", "Then maybe we should hire a plant care service. It's not that expensive."],
+      ["m", "Or we could each take turns watering them. That's free."],
+    ], [
+      q("dg-l-17", "What problem are the speakers discussing?", ["Some plants are in poor condition.", "The office is too cold.", "The cleaning crew is late.", "A contract has expired."], "A", "problema", "Las plantas se ven mal."),
+      q("dg-l-18", "What does the man say about the cleaning crew?", ["It will be replaced.", "It works at night.", "It charges too much.", "It no longer waters the plants."], "D", "paráfrasis", "Ya no está en su contrato."),
+      q("dg-l-19", "Why does the man say, \"That's free\"?", ["To accept the woman's offer", "To complain about the cost", "To point out an advantage of his idea", "To ask about a price"], "C", "intención", "Su idea no cuesta nada, a diferencia del servicio."),
+    ]),
+
+    talk("dg-p4-1", V.W_AU,
+      "Hello, this is Grace from Lakeside Auto. Your car is ready to be picked up. We replaced the front brakes as we discussed, and we also noticed that one of your tires is quite worn. We didn't replace it, since you didn't approve that, but I'd recommend doing it soon. We're open until six today.",
+      [
+        q("dg-l-20", "Where does the speaker most likely work?", ["At a car rental agency", "At a car repair shop", "At a gas station", "At a parking garage"], "B", "lugar", "Reparó los frenos del auto."),
+        q("dg-l-21", "What did the speaker notice?", ["A broken light", "A low battery", "A worn tire", "A scratch on the door"], "C", "detalle", "Una llanta muy gastada."),
+        q("dg-l-22", "Why was the tire not replaced?", ["The listener had not approved it.", "It was out of stock.", "The shop was closing.", "It was too expensive."], "A", "razón", "'Since you didn't approve that.'"),
+      ], INTRO.p4),
+    talk("dg-p4-2", V.M_GB,
+      "Good morning, everyone. As you know, we're moving to the new office on Fifth Avenue at the end of the month. Packing boxes will be delivered on Monday. Please label each box with your name and department. The movers will take everything on Friday afternoon, so make sure your desk is packed by noon that day.",
+      [
+        q("dg-l-23", "What is the main topic of the talk?", ["A new department", "An office move", "A product delivery", "A team building event"], "B", "tema", "La mudanza a la nueva oficina."),
+        q("dg-l-24", "What should listeners write on the boxes?", ["The new address", "The contents", "A box number", "Their name and department"], "D", "detalle", "Nombre y departamento."),
+        q("dg-l-25", "By when must desks be packed?", ["Friday at noon", "Monday morning", "Friday evening", "The end of the month"], "A", "detalle", "'By noon that day' (viernes)."),
+      ]),
+  ],
+};
+
+export const diagnosticReading: Test = {
+  id: "diag-reading",
+  title: "Diagnóstico · Reading",
+  section: "reading",
+  variant: "standard",
+  description: "25 preguntas: 10 de Part 5, un texto de Part 6 y tres de Part 7.",
+  minutes: 19,
+  sets: [
+    sentences("dg-p5", [
+      q("dg-r-26", "The manager asked us to ------- the report before Friday.", ["revision", "revised", "revise", "revising"], "C", "formas verbales", "Ask someone to + forma base."),
+      q("dg-r-27", "The training was ------- useful for new employees.", ["particular", "particularly", "particularity", "particulars"], "B", "tipos de palabra", "Modifica al adjetivo useful → adverbio."),
+      q("dg-r-28", "Ms. Bauer has been with the company ------- fifteen years.", ["since", "during", "ago", "for"], "D", "preposiciones", "Duración con present perfect → for."),
+      q("dg-r-29", "Neither of the candidates ------- the required experience.", ["have", "having", "has", "are having"], "C", "concordancia", "'Neither of' toma verbo singular en estilo formal: has."),
+      q("dg-r-30", "The office will be closed ------- the national holiday.", ["on account of", "while", "although", "so"], "A", "conectores", "Con un sustantivo y una causa → on account of (debido a)."),
+      q("dg-r-31", "Our new printer is ------- than the old one.", ["fast", "faster", "fastest", "more fast"], "B", "comparativos", "'Than' pide comparativo: faster."),
+      q("dg-r-32", "The proposal ------- by the director yesterday.", ["approved", "has approved", "approves", "was approved"], "D", "voz pasiva", "La propuesta fue aprobada; 'yesterday' → pasado."),
+      q("dg-r-33", "Please keep all receipts ------- you can be reimbursed.", ["in case of", "despite", "so that", "even"], "C", "conectores", "Finalidad con oración completa → so that."),
+      q("dg-r-34", "The latest survey ------- that most customers prefer to order online.", ["indicate", "indicates", "indicating", "indication"], "B", "concordancia", "Sujeto singular (the latest survey) en presente → indicates."),
+      q("dg-r-35", "If I ------- the address, I would have sent the package.", ["knew", "know", "would know", "had known"], "D", "condicionales", "Tercer condicional: if + had + participio."),
+    ]),
+    textCompletion("dg-p6-1",
+      psg("E-mail",
+        "Dear valued customer,\n\nWe are writing to inform you that our online store will be {{1}} for maintenance on Sunday from 1 A.M. to 5 A.M. During this time, you will not be able to place orders. {{2}}\n\nWe apologize for any inconvenience and thank you for your {{3}}. As a token of our appreciation, all orders placed on Monday will receive free shipping. {{4}}, simply enter the code THANKYOU at checkout.\n\nCustomer Care Team",
+        ["Subject: Scheduled maintenance"]),
+      [
+        q("dg-r-36", undefined, ["unavailable", "unable", "unknown", "unlikely"], "A", "vocabulario", "Una tienda en línea 'no disponible' → unavailable."),
+        q("dg-r-37", undefined, ["Our store opened ten years ago.", "Orders placed before 1 A.M. will be processed as usual.", "Shipping is always free.", "Please call us to place an order."], "B", "insertar oración", "Aclara qué pasa con los pedidos ya hechos."),
+        q("dg-r-38", undefined, ["understand", "understood", "understandable", "understanding"], "D", "tipos de palabra", "Después de 'your' → sustantivo: understanding (comprensión)."),
+        q("dg-r-39", undefined, ["To receive this offer", "Receiving this offer", "This offer received", "Received the offer"], "A", "formas verbales", "Finalidad: to + verbo, 'para recibir esta oferta'."),
+      ]),
+    reading("dg-p7-1", "Questions refer to the following notice.", [
+      psg("Notice", "**Staff Kitchen**\nPlease label all food stored in the refrigerator with your name and the date. The refrigerator will be emptied every Friday at 4 P.M. Unlabeled items will be thrown away."),
+    ], [
+      q("dg-r-40", "What are employees asked to do?", ["Clean the kitchen", "Bring lunch on Fridays", "Label their food", "Buy a new refrigerator"], "C", "detalle", "Etiquetar su comida."),
+      q("dg-r-41", "What will happen to unlabeled items?", ["They will be returned.", "They will be discarded.", "They will be shared.", "They will be moved."], "B", "paráfrasis", "'Thrown away' = desechados."),
+    ]),
+    reading("dg-p7-2", "Questions refer to the following article.", [
+      psg("Article", "Riverton's public library will extend its weekend hours starting in July. — [1] — The library will now open on Sundays from noon to 6 P.M. — [2] — The change follows a survey in which more than 70 percent of residents asked for Sunday hours. — [3] — The library will also add a weekend reading program for children. — [4] —", ["Library to Open on Sundays"]),
+    ], [
+      q("dg-r-42", "What is the article mainly about?", ["A new library building", "A reading contest", "A change in opening hours", "A survey of librarians"], "C", "idea principal", "Abrirá los domingos."),
+      q("dg-r-43", "Why did the library make the change?", ["It received a donation.", "It hired new staff.", "Another library closed.", "Residents requested it."], "D", "razón", "La mayoría lo pidió en una encuesta."),
+      q("dg-r-44", "What is indicated about the children's program?", ["It takes place on weekends.", "It is for teenagers.", "It started last year.", "It costs $5."], "A", "detalle", "'A weekend reading program.'"),
+      q("dg-r-45", "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"Previously, it had been closed all day on Sundays.\"", POSITIONS, "B", "insertar oración", "Va justo después de decir que ahora abrirá los domingos: [2]."),
+    ]),
+    reading("dg-p7-3", "Questions refer to the following e-mails.", [
+      psg("E-mail", "Hi Ken,\n\nCould you order 200 brochures for the trade show in Denver on April 9? We need them delivered to our office by April 4 so we can pack them with the display.\n\nThanks,\nSofia",
+        ["To: Ken Moore", "From: Sofia Ruiz", "Date: March 20"]),
+      psg("E-mail", "Hi Sofia,\n\nI placed the order this morning. Standard delivery would arrive on April 7, so I paid $25 extra for express delivery. The brochures will now arrive on April 2.\n\nKen",
+        ["To: Sofia Ruiz", "From: Ken Moore", "Date: March 21"]),
+    ], [
+      q("dg-r-46", "What is the purpose of the first e-mail?", ["To cancel a trade show", "To request an order", "To book a flight", "To approve a design"], "B", "propósito", "Pide que encargue folletos."),
+      q("dg-r-47", "Why must the brochures arrive by April 4?", ["To be packed with a display", "To be mailed to clients", "To be checked for errors", "To be shown to the director"], "A", "detalle", "Para empacarlos con el exhibidor."),
+      q("dg-r-48", "Why did Mr. Moore pay an additional fee?", ["The order was very large.", "He changed the design.", "The printer charged a cancellation fee.", "Standard delivery would be too late."], "D", "cruzar textos", "La entrega estándar (7 de abril) es después del 4."),
+      q("dg-r-49", "When will the brochures be delivered?", ["March 21", "April 2", "April 4", "April 7"], "B", "detalle", "Con envío exprés, el 2 de abril."),
+      q("dg-r-50", "In the second e-mail, the word \"placed\" is closest in meaning to", ["put", "located", "submitted", "ranked"], "C", "sinónimo", "'Placed the order' = hizo/envió el pedido."),
+    ]),
+  ],
+};
+
+export const diagnosticTests = [diagnosticListening, diagnosticReading];

@@ -9,7 +9,8 @@ import { lessons } from "../src/data/lessons";
 import { practiceParts } from "../src/data/practice";
 import { vocabTopics } from "../src/data/vocabulary";
 import { wordLists } from "../src/data/word-lists";
-import { buildPages } from "../src/lib/exam";
+import { buildPages, SOUND_CHECK } from "../src/lib/exam";
+import { labLines } from "../src/data/listening-lab";
 import { exerciseLines, exerciseSpeakers } from "../src/lib/exercise-audio";
 import { clipKey, voiceFor } from "../src/lib/tts-voices";
 import type { AudioLine, Speaker } from "../src/lib/types";
@@ -50,6 +51,10 @@ for (const list of wordLists) {
     add([{ speaker: NARRATOR.id, text: w.term }], [NARRATOR]);
   }
 }
+
+add([{ speaker: NARRATOR.id, text: SOUND_CHECK }], [NARRATOR]);
+// Laboratorio de listening: cada frase con su hablante (acento y voz).
+for (const l of labLines) add([{ speaker: l.speaker.id, text: l.text }], [l.speaker]);
 
 const list = [...jobs.values()].sort((a, b) => a.voice.localeCompare(b.voice) || a.key.localeCompare(b.key));
 process.stdout.write(JSON.stringify(list, null, 1));

@@ -663,6 +663,137 @@ def recolor(svg: str) -> str:
     return _re.sub(r"#[0-9a-fA-F]{6}\b", lambda m: PALETTE.get(m.group(0).lower(), m.group(0)), svg)
 
 
+
+# ---------- Examen 1, Examen 2 y diagnóstico (escenas propias, sin repetir dibujos) ----------
+def window(x, y, w, h):
+    return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#cfe6f5" stroke="#7a8796" stroke-width="7"/>'
+            f'<line x1="{x+w/2}" y1="{y}" x2="{x+w/2}" y2="{y+h}" stroke="#7a8796" stroke-width="5"/>')
+def boxes(x, y, cols, rows, w=46, h=34):
+    out = ""
+    for r in range(rows):
+        for c in range(cols):
+            bx, by = x + c * w, y - (r + 1) * h
+            out += f'<rect x="{bx}" y="{by}" width="{w-2}" height="{h-2}" fill="#c99a63" stroke="#8c6a42" stroke-width="2"/><rect x="{bx+w/2-7}" y="{by}" width="12" height="{h-2}" fill="#e2c49a"/>'
+    return out
+def desk(x, y, w):
+    return f'<rect x="{x}" y="{y}" width="{w}" height="12" rx="2" fill="#8a6a4f"/><rect x="{x+10}" y="{y+12}" width="9" height="{300-y-12}" fill="#6f543e"/><rect x="{x+w-19}" y="{y+12}" width="9" height="{300-y-12}" fill="#6f543e"/>'
+def laptop(x, y, open_=True):
+    return f'<path d="M{x} {y} L{x+52} {y} L{x+46} {y-34} L{x+6} {y-34}z" fill="#4a5361"/><rect x="{x-6}" y="{y-2}" width="64" height="5" rx="2" fill="#2f3640"/>'
+def bike(x, y, color):
+    return (f'<circle cx="{x}" cy="{y}" r="20" fill="none" stroke="#2c2c2c" stroke-width="4"/><circle cx="{x+62}" cy="{y}" r="20" fill="none" stroke="#2c2c2c" stroke-width="4"/>'
+            f'<path d="M{x} {y} L{x+24} {y-30} L{x+52} {y-30} L{x+62} {y} M{x+24} {y-30} L{x+32} {y} L{x+52} {y-30} M{x+20} {y-38} L{x+30} {y-38} M{x+52} {y-30} L{x+50} {y-44} L{x+60} {y-46}" stroke="{color}" stroke-width="5" fill="none" stroke-linecap="round"/>')
+
+# Examen 1
+scenes["e1-photo-1"] = svg("A man watering potted plants next to an office window",
+    office_bg.replace('<rect x="360" y="60" width="80" height="110" fill="#d7e8f3" stroke="#7a8796" stroke-width="5"/>', '')
+    + window(240, 40, 200, 150) + '<rect x="230" y="196" width="220" height="14" fill="#d0c4b0"/>'
+    + pot(280, "#c0623b", [(-10, -22, 16), (10, -26, 16), (0, -42, 12)]).replace("210", "196").replace("250", "236")
+    + pot(390, "#3f6f9e", [(-12, -20, 14), (12, -20, 14), (0, -40, 16)]).replace("210", "196").replace("250", "236")
+    + standing(150, 286, "#2f5d73", "#2c3e50", SKIN[1], HAIR[1], [(140, 206), (214, 150)])
+    + '<path d="M196 140 L236 140 L232 172 L200 172z" fill="#76837c"/><path d="M236 146 L262 160" stroke="#76837c" stroke-width="6"/>'
+    + '<g stroke="#8fb0c2" stroke-width="2"><line x1="264" y1="164" x2="268" y2="176"/><line x1="268" y1="162" x2="274" y2="172"/><line x1="272" y1="160" x2="280" y2="168"/></g>')
+
+scenes["e1-photo-2"] = svg("Two women at a table reviewing a document together",
+    office_bg + desk(120, 200, 240)
+    + chair(110, 220, face=1) + seated(110, 220, "#9b3b2f", "#2c3e50", SKIN[2], HAIR[2], [(176, 196), (196, 196)], long_hair=True)
+    + chair(370, 220, face=-1) + seated(370, 220, "#3f7f6f", "#2c3e50", SKIN[1], HAIR[0], [(304, 196), (286, 196)], face=-1, long_hair=True)
+    + '<rect x="210" y="186" width="60" height="14" fill="#f6f1e7" stroke="#bbb" transform="skewX(-20)"/><g stroke="#9aa" stroke-width="2"><line x1="150" y1="192" x2="190" y2="192"/></g>')
+
+scenes["e1-photo-3"] = svg("Boxes stacked on a pallet in a warehouse",
+    '<rect width="480" height="320" fill="#e6e3dc"/><rect y="250" width="480" height="70" fill="#a9a59c"/>'
+    + "".join(f'<rect x="{x}" y="30" width="8" height="220" fill="#7f8c8d"/>' for x in [30, 450])
+    + "".join(f'<rect x="30" y="{y}" width="428" height="6" fill="#d1a640"/>' for y in [90, 160])
+    + '<rect x="130" y="248" width="220" height="10" fill="#b0855a"/><rect x="136" y="258" width="24" height="12" fill="#8a6a4f"/><rect x="228" y="258" width="24" height="12" fill="#8a6a4f"/><rect x="320" y="258" width="24" height="12" fill="#8a6a4f"/>'
+    + boxes(140, 248, 4, 4))
+
+scenes["e1-photo-4"] = svg("A woman writing on a whiteboard in a meeting room",
+    '<rect width="480" height="320" fill="#eceff3"/><rect y="280" width="480" height="40" fill="#c9ced6"/>'
+    + '<rect x="150" y="40" width="300" height="170" fill="#ffffff" stroke="#9aa4ae" stroke-width="6"/><rect x="150" y="208" width="300" height="8" fill="#9aa4ae"/>'
+    + '<g stroke="#2f5d73" stroke-width="4" fill="none" stroke-linecap="round"><path d="M180 80 h70"/><path d="M180 110 h110"/><path d="M180 140 h60"/><path d="M250 140 q10 -10 22 0"/></g>'
+    + standing(120, 286, "#6d6b8a", "#2c3e50", SKIN[0], HAIR[3], [(108, 206), (270, 142)], long_hair=True, skirt=True)
+    + '<rect x="268" y="132" width="6" height="16" rx="2" fill="#1e5b4f" transform="rotate(30 271 140)"/>')
+
+scenes["e1-photo-5"] = svg("Bicycles lined up in a rack in front of a building",
+    '<rect width="480" height="320" fill="#e2e9e4"/><rect x="0" y="40" width="480" height="200" fill="#c9b8a0"/>'
+    + "".join(window(x, 70, 90, 90) for x in [40, 195, 350]) + '<rect y="240" width="480" height="80" fill="#b5b1a8"/>'
+    + '<rect x="40" y="258" width="400" height="6" fill="#76837c"/>'
+    + bike(60, 268, "#2f5d73") + bike(160, 268, "#9b3b2f") + bike(260, 268, "#1e5b4f") + bike(360, 268, "#d1a640"))
+
+scenes["e1-photo-6"] = svg("A man pushing a cart loaded with boxes down a hallway",
+    '<rect width="480" height="320" fill="#ece8e1"/><path d="M0 270 L480 270 L480 320 L0 320z" fill="#c8bfae"/>'
+    + '<rect x="400" y="100" width="70" height="170" fill="#a9835d"/><circle cx="412" cy="190" r="5" fill="#f1c40f"/>'
+    + standing(110, 286, "#c0853a", "#2c3e50", SKIN[3], HAIR[1], [(160, 196), (162, 192)])
+    + '<line x1="160" y1="194" x2="176" y2="194" stroke="#555" stroke-width="5"/><rect x="172" y="150" width="8" height="110" fill="#555"/>'
+    + '<rect x="172" y="256" width="170" height="10" fill="#555"/><circle cx="190" cy="276" r="10" fill="#2c2c2c"/><circle cx="326" cy="276" r="10" fill="#2c2c2c"/>'
+    + boxes(184, 256, 3, 2, w=50, h=40))
+
+# Examen 2
+scenes["e2-photo-1"] = svg("A woman at a laptop talking on the phone",
+    office_bg + desk(150, 200, 260) + laptop(260, 200)
+    + chair(170, 220, face=1) + seated(170, 220, "#3b6c86", "#2c3e50", SKIN[2], HAIR[1], [(236, 194), (192, 132)], long_hair=True)
+    + '<rect x="186" y="112" width="11" height="26" rx="3" fill="#222" transform="rotate(12 191 125)"/>' + '<circle cx="192" cy="134" r="6" fill="' + SKIN[2] + '"/>')
+
+scenes["e2-photo-2"] = svg("A man placing a box on a high shelf in a storeroom",
+    '<rect width="480" height="320" fill="#e6e3dc"/><rect y="280" width="480" height="40" fill="#a9a59c"/>'
+    + '<rect x="240" y="20" width="220" height="260" fill="#d5d0c6"/>' + "".join(f'<rect x="240" y="{y}" width="220" height="7" fill="#76837c"/>' for y in [80, 150, 220])
+    + boxes(250, 80, 2, 1) + boxes(380, 80, 1, 1) + boxes(260, 150, 4, 1) + boxes(270, 220, 3, 1)
+    + standing(170, 286, "#1e5b4f", "#34495e", SKIN[0], HAIR[0], [(214, 66), (250, 70)])
+    + '<rect x="206" y="42" width="48" height="36" fill="#c99a63" stroke="#8c6a42" stroke-width="2"/>')
+
+scenes["e2-photo-3"] = svg("A restaurant table set with plates and glasses",
+    '<rect width="480" height="320" fill="#f0e9df"/><rect y="292" width="480" height="28" fill="#a58b6f"/>'
+    + '<rect x="40" y="40" width="150" height="110" fill="#dde6e1" stroke="#8a6a4f" stroke-width="5"/>'
+    + rtable(300).replace('rx="70"', 'rx="110"') )
+
+scenes["e2-photo-4"] = svg("Two men walking along a sidewalk in front of some shops",
+    '<rect width="480" height="320" fill="#e2e9e4"/>'
+    + "".join(f'<rect x="{x}" y="40" width="150" height="190" fill="{c}"/><rect x="{x+15}" y="80" width="120" height="80" fill="#e3eae6" stroke="#76837c" stroke-width="4"/><rect x="{x}" y="54" width="150" height="14" fill="#5b665f"/>' for x, c in [(10, "#c9b8a0"), (165, "#b9c6b8"), (320, "#d8c7a8")])
+    + '<rect y="230" width="480" height="60" fill="#cdd2cc"/><rect y="290" width="480" height="30" fill="#76837c"/>'
+    + standing(170, 286, "#34453c", "#2c3b34", SKIN[1], HAIR[1], [(156, 206), (188, 206)])
+    + standing(240, 286, "#a8642a", "#2c3b34", SKIN[2], HAIR[2], [(226, 206), (256, 206)]))
+
+scenes["e2-photo-5"] = svg("A boat tied to a wooden dock",
+    water + '<rect x="0" y="170" width="260" height="22" fill="#8a6a4f"/>' + "".join(f'<rect x="{x}" y="192" width="10" height="44" fill="#6f543e"/>' for x in [30, 120, 210])
+    + '<rect x="236" y="150" width="12" height="80" fill="#6f543e"/>' + boat(270, "#3b6c86").replace("M310 214 L", "M310 214 L")
+    + '<path d="M246 160 Q300 170 400 216" stroke="#d1c7b0" stroke-width="3" fill="none"/>')
+
+scenes["e2-photo-6"] = svg("A woman examining an item on a store shelf",
+    '<rect width="480" height="320" fill="#efeee9"/><rect y="270" width="480" height="50" fill="#e6e1d6"/>' + shelf(250, 200)
+    + standing(170, 272, "#9b3b2f", "#2c3e50", SKIN[3], HAIR[2], [(208, 150), (214, 160)], long_hair=True)
+    + '<rect x="202" y="128" width="22" height="32" rx="3" fill="#d1a640" stroke="#a8642a" stroke-width="2"/>')
+
+# Diagnóstico
+scenes["diag-photo-1"] = svg("A man typing on a keyboard at his desk",
+    office_bg + desk(150, 210, 260)
+    + '<rect x="270" y="120" width="110" height="74" rx="4" fill="#2f3640"/><rect x="276" y="126" width="98" height="62" fill="#e3eae6"/><rect x="318" y="194" width="14" height="16" fill="#4a5361"/>'
+    + '<rect x="236" y="202" width="70" height="8" rx="2" fill="#4a5361"/>'
+    + chair(170, 230, face=1) + seated(170, 230, "#2f5d73", "#2c3e50", SKIN[0], HAIR[3], [(240, 200), (262, 200)]))
+
+scenes["diag-photo-2"] = svg("Chairs arranged in rows facing an empty podium",
+    '<rect width="480" height="320" fill="#eceee9"/><rect y="200" width="480" height="120" fill="#cdd2cc"/>'
+    + '<path d="M210 100 L270 100 L262 200 L218 200z" fill="#8a6a4f"/><rect x="204" y="92" width="72" height="12" rx="3" fill="#6f543e"/>'
+    + "".join(f'<rect x="{x}" y="{y}" width="34" height="8" rx="2" fill="#3d4842"/><rect x="{x}" y="{y-30}" width="34" height="30" rx="4" fill="#3d4842"/><rect x="{x+3}" y="{y+8}" width="4" height="22" fill="#3d4842"/><rect x="{x+27}" y="{y+8}" width="4" height="22" fill="#3d4842"/>'
+              for y in [236, 284] for x in range(40, 440, 56)))
+
+def bar_chart(label, title, bars, vmax, fmt):
+    body = t(240, 30, title, 16, 700)
+    base, top, x0 = 270, 60, 70
+    bw = 360 / len(bars)
+    body += f'<line x1="{x0}" y1="{base}" x2="{x0+370}" y2="{base}" stroke="#4d5a53" stroke-width="2"/>'
+    for i, (name, v) in enumerate(bars):
+        h = (base - top) * v / vmax
+        x = x0 + 10 + i * bw
+        body += f'<rect x="{x+bw*0.18:.0f}" y="{base-h:.0f}" width="{bw*0.64:.0f}" height="{h:.0f}" fill="#2f5d73"/>'
+        body += t(x + bw / 2, base - h - 8, fmt(v), 13, 700)
+        for k, word in enumerate(name.split(" ")):
+            body += t(x + bw / 2, base + 18 + k * 15, word, 12)
+    return svg(label, body, bg="#f5f6f3")
+
+scenes["e1-chart"] = bar_chart("Customer satisfaction by area: price 4.3, product quality 4.5, delivery speed 3.9, customer support 2.1",
+    "Customer Satisfaction (1–5)", [("Price", 4.3), ("Product quality", 4.5), ("Delivery speed", 3.9), ("Customer support", 2.1)], 5, lambda v: f"{v:.1f}")
+scenes["e2-chart"] = bar_chart("Monthly web site visits: July 42,000; August 31,000; September 48,000; October 55,000",
+    "Web Site Visits", [("July", 42000), ("August", 31000), ("September", 48000), ("October", 55000)], 60000, lambda v: f"{v:,}")
+
 for name, content in scenes.items():
     open(OUT + name + ".svg", "w").write(recolor(content))
 print(len(scenes), "scenes")

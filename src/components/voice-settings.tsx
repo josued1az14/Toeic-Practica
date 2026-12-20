@@ -41,9 +41,10 @@ function NaturalVoicesCard() {
           <AudioLines className="size-5 text-primary" /> Voces naturales (MP3)
         </CardTitle>
         <CardDescription>
-          Los audios de los simulacros, la práctica y el vocabulario vienen grabados con voces neuronales (Piper), con
+          Los audios de los simulacros, la práctica y el vocabulario vienen grabados con voces neuronales (modelo Kokoro), con
           acentos de EE. UU. y Reino Unido. Suenan igual en cualquier celular, también en iPhone, y no dependen de las voces
-          que tengas instaladas.
+          que tengas instaladas. El TOEIC real también usa acentos de Australia y Canadá; Kokoro no los tiene, así que esos
+          hablantes se leen con voces británicas o estadounidenses.
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">

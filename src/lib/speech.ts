@@ -6,7 +6,7 @@ import type { Accent, AudioLine, Speaker } from "./types";
 /**
  * Audio con la voz del navegador (Web Speech API). Sin MP3, sin servidor.
  * Cada hablante recibe una voz distinta según su acento y género,
- * como en el TOEIC real (EE. UU., Reino Unido, Australia y Canadá).
+ * como en el TOEIC real (el examen usa EE. UU., Reino Unido, Australia y Canadá; aquí depende de las voces del dispositivo).
  *
  * Notas de compatibilidad (importantes en celulares):
  * - iPhone/Safari y varios navegadores de Android solo permiten hablar si la primera
@@ -194,6 +194,8 @@ export interface PlayOptions {
   deviceVoice?: boolean;
   rate?: number;
   pauseMs?: number;
+  /** Respetar las pausas de cada línea (pauseAfter): tiempo para responder en el simulacro estricto. */
+  linePauses?: boolean;
   onLine?: (index: number) => void;
   /** Se llama si el navegador no empezó a hablar (bloqueado o sin voces). */
   onBlocked?: () => void;
@@ -206,7 +208,7 @@ export interface PlayOptions {
 let audioEl: HTMLAudioElement | null = null;
 
 /** Reproduce los MP3 uno tras otro en un solo elemento <audio> (así el iPhone lo permite tras el primer toque). */
-function playClips(urls: string[], opts: PlayOptions): Promise<void> {
+function playClips(urls: string[], opts: PlayOptions, pauses: (number | undefined)[] = []): Promise<void> {
   const my = ++session;
   if (isSpeechSupported()) window.speechSynthesis.cancel();
   audioEl ??= new Audio();
@@ -227,7 +229,7 @@ function playClips(urls: string[], opts: PlayOptions): Promise<void> {
       opts.onLine?.(idx);
       el.src = urls[idx];
       el.playbackRate = speed;
-      el.onended = () => setTimeout(next, pause);
+      el.onended = () => setTimeout(next, (opts.linePauses && pauses[idx]) || pause);
       el.onerror = () => setTimeout(next, 0);
       el.play()
         .then(() => {
@@ -248,7 +250,7 @@ function playClips(urls: string[], opts: PlayOptions): Promise<void> {
 
 export function playScript(lines: AudioLine[], speakers: Speaker[], opts: PlayOptions = {}): Promise<void> {
   const urls = opts.deviceVoice ? null : clipUrls(lines, speakers);
-  if (urls) return playClips(urls, opts);
+  if (urls) return playClips(urls, opts, lines.map((l) => l.pauseAfter));
   if (!isSpeechSupported()) {
     opts.onBlocked?.();
     return Promise.resolve();
@@ -297,7 +299,7 @@ export function playScript(lines: AudioLine[], speakers: Speaker[], opts: PlayOp
       u.onstart = () => {
         started = true;
       };
-      u.onend = () => setTimeout(next, endOfLine ? pause : 60);
+      u.onend = () => setTimeout(next, endOfLine ? (opts.linePauses && lines[c.line].pauseAfter) || pause : 60);
       u.onerror = (e) => {
         const err = (e as SpeechSynthesisErrorEvent).error;
         if (err === "interrupted" || err === "canceled") return resolve();

@@ -8,7 +8,9 @@
 import { wordLists } from "../src/data/word-lists";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { tests } from "../src/data/tests";
+import { fullExams, tests } from "../src/data/tests";
+import { diagnosticTests } from "../src/data/diagnostic";
+import type { Test } from "../src/lib/types";
 import { lessons } from "../src/data/lessons";
 import { vocabTopics } from "../src/data/vocabulary";
 import { practiceParts } from "../src/data/practice";
@@ -18,7 +20,10 @@ const fail = (msg: string) => errors.push(msg);
 const ids = new Set<string>();
 const letters = ["A", "B", "C", "D"];
 
-for (const test of tests) {
+const independent = fullExams.filter((f) => f.independent).flatMap((f) => [f.listening, f.reading]);
+const checked: Test[] = [...tests, ...independent, ...diagnosticTests];
+
+for (const test of checked) {
   const dist: Record<string, number> = { A: 0, B: 0, C: 0, D: 0 };
   const perPart: Record<number, number> = {};
   for (const set of test.sets) {
@@ -51,9 +56,97 @@ for (const test of tests) {
     }
   }
   const total = Object.values(perPart).reduce((a, b) => a + b, 0);
+  if (test.variant === "exam") checkEtsDistribution(test);
+  checkAnswerPatterns(test);
   console.log(`\n${test.title}: ${total} preguntas`);
   console.log("  por parte:", Object.entries(perPart).map(([p, n]) => `P${p}=${n}`).join("  "));
   console.log("  respuestas:", Object.entries(dist).map(([l, n]) => `${l}=${n}`).join("  "));
+}
+
+/**
+ * EX-01: un examen de 100 preguntas por sección solo se publica con la distribución de ETS.
+ * Listening: P1 6 · P2 25 · P3 39 (13 conversaciones de 3) · P4 30 (10 charlas de 3).
+ * Reading: P5 30 · P6 16 (4 textos de 4) · P7 54 = 10 textos individuales (29 preguntas) + 5 grupos de 2–3 textos con 5.
+ */
+function checkEtsDistribution(test: Test) {
+  const sets = (p: number) => test.sets.filter((s) => s.part === p);
+  const n = (p: number) => sets(p).reduce((a, s) => a + s.questions.length, 0);
+  const expect = (cond: boolean, msg: string) => !cond && fail(`${test.id} (EX-01): ${msg}`);
+  if (test.section === "listening") {
+    expect(n(1) === 6 && sets(1).length === 6, `Part 1 debe tener 6 fotos (tiene ${n(1)})`);
+    expect(n(2) === 25, `Part 2 debe tener 25 (tiene ${n(2)})`);
+    expect(n(3) === 39 && sets(3).length === 13 && sets(3).every((s) => s.questions.length === 3), `Part 3 debe tener 13 conversaciones de 3 (tiene ${sets(3).length} con ${n(3)})`);
+    expect(n(4) === 30 && sets(4).length === 10 && sets(4).every((s) => s.questions.length === 3), `Part 4 debe tener 10 charlas de 3 (tiene ${sets(4).length} con ${n(4)})`);
+  } else {
+    expect(n(5) === 30, `Part 5 debe tener 30 (tiene ${n(5)})`);
+    expect(n(6) === 16 && sets(6).length === 4 && sets(6).every((s) => s.questions.length === 4), `Part 6 debe tener 4 textos de 4 (tiene ${sets(6).length} con ${n(6)})`);
+    const single = sets(7).filter((s) => (s.passages ?? []).length === 1);
+    const multi = sets(7).filter((s) => (s.passages ?? []).length >= 2);
+    const singleQ = single.reduce((a, s) => a + s.questions.length, 0);
+    expect(single.length === 10 && singleQ === 29, `Part 7 debe tener 10 textos individuales con 29 preguntas (tiene ${single.length} con ${singleQ})`);
+    expect(multi.length === 5 && multi.every((s) => s.questions.length === 5), `Part 7 debe tener 5 grupos múltiples de 5 (tiene ${multi.length})`);
+    const doubles = multi.filter((s) => s.passages!.length === 2).length;
+    expect(doubles === 2 && multi.length - doubles === 3, `Part 7 debe tener 2 dobles y 3 triples (tiene ${doubles} dobles)`);
+  }
+}
+
+/** EV-05: la clave no debe tener ciclos (ABCD ABCD ABCD) ni rachas largas de la misma letra. */
+function checkAnswerPatterns(test: Test) {
+  const key = test.sets.flatMap((s) => s.questions.map((q) => q.answer)).join("");
+  for (let i = 0; i + 12 <= key.length; i++) {
+    const chunk = key.slice(i, i + 4);
+    if (new Set(chunk).size === 4 && key.slice(i, i + 12) === chunk.repeat(3)) {
+      fail(`${test.id} (EV-05): ciclo ${chunk} repetido 3 veces desde la pregunta ${i + 1}`);
+      break;
+    }
+  }
+  const run = key.match(/(.)\1{4,}/);
+  if (run) fail(`${test.id} (EV-05): ${run[0].length} respuestas "${run[1]}" seguidas`);
+}
+
+/**
+ * EX-02: los exámenes independientes no comparten nada con ningún otro banco.
+ * Se comparan ítems completos (pregunta + opciones), oraciones de Part 2 y 5, líneas de audio,
+ * textos de lectura e imágenes. El reporte debe salir vacío.
+ */
+{
+  const norm = (t: string) => t.toLowerCase().replace(/\s+/g, " ").trim();
+  type Bank = { name: string; keys: Set<string> };
+  const keysOf = (ts: Test[]) => {
+    const keys = new Set<string>();
+    for (const t of ts)
+      for (const s of t.sets) {
+        if (s.image) keys.add(`img:${s.image}`);
+        for (const l of s.script ?? []) keys.add(`line:${norm(l.text)}`);
+        for (const p of s.passages ?? []) if (p.kind !== "Graphic") keys.add(`text:${norm(p.body)}`);
+        for (const q of s.questions) {
+          keys.add(`item:${norm(q.prompt ?? "")}|${q.options.map((o) => norm(o.text)).join("|")}`);
+          if (q.prompt && (s.part === 2 || s.part === 5)) keys.add(`sentence:${norm(q.prompt)}`);
+        }
+      }
+    return keys;
+  };
+  const exerciseKeys = new Set<string>();
+  for (const ex of [...lessons.flatMap((l) => l.exercises), ...practiceParts.flatMap((p) => p.exercises)]) {
+    exerciseKeys.add(`sentence:${norm(ex.prompt)}`);
+    if (ex.audio) exerciseKeys.add(`line:${norm(ex.audio)}`);
+    if (ex.image) exerciseKeys.add(`img:${ex.image}`);
+  }
+  const banks: Bank[] = [
+    { name: "simulacros", keys: keysOf(tests) },
+    { name: "Aprender y Práctica", keys: exerciseKeys },
+    ...fullExams.filter((f) => f.independent).map((f) => ({ name: f.title, keys: keysOf([f.listening, f.reading]) })),
+    { name: "diagnóstico", keys: keysOf(diagnosticTests) },
+  ];
+  const report: string[] = [];
+  for (const own of banks.filter((b) => b.name !== "simulacros" && b.name !== "Aprender y Práctica")) {
+    for (const other of banks) {
+      if (other === own) continue;
+      for (const k of own.keys) if (other.keys.has(k)) report.push(`${own.name} comparte con ${other.name}: ${k.slice(0, 90)}`);
+    }
+  }
+  console.log(`\nReporte de cruce entre bancos (EX-02): ${report.length ? report.length + " coincidencias" : "vacío"}`);
+  report.forEach((r) => fail(r));
 }
 
 // Oraciones repetidas entre simulacros (Part 2 y 5; en Part 3, 4 y 7 las preguntas genéricas se repiten como en el real)

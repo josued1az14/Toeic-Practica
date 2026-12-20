@@ -2,203 +2,281 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { RotateCcw, TriangleAlert, Trophy } from "lucide-react";
+import { RotateCcw, TriangleAlert } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Progress } from "@/components/ui/progress";
-import { PassageView } from "@/components/passage-view";
 import { QuestionBlock } from "@/components/exam/question-block";
 import { Transcript } from "@/components/exam/transcript";
-import { PART_NAMES, type ExamPage } from "@/lib/exam";
-import { progress, useProgress, type Attempt, type Mistake } from "@/lib/progress";
+import { PassageView } from "@/components/passage-view";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
 import { asset } from "@/lib/asset";
-import { estimateSectionScore, levelFor } from "@/lib/scoring";
-import type { Choice, Part, Test } from "@/lib/types";
+import { buildPages, formatTime, PART_NAMES, type ExamPage } from "@/lib/exam";
+import type { SectionDone } from "@/lib/exam-session";
+import { progress, type Attempt, type Mistake } from "@/lib/progress";
+import { cefrForSection, estimateSectionScore, levelFor, SCORING_VERSION } from "@/lib/scoring";
+import { lessonFor, practiceFor, TARGET_SECONDS } from "@/lib/skill-links";
+import type { Part, Test } from "@/lib/types";
+import { cn } from "@/lib/utils";
 
 interface Props {
-  test: Test;
-  pages: ExamPage[];
-  answers: Record<string, Choice>;
+  sections: { test: Test; done: SectionDone }[];
   mode: "examen" | "practica";
+  sessionId: string;
+  repeat: boolean;
+  interrupted?: boolean;
   onExit: () => void;
 }
 
-export function ExamResults({ test, pages, answers, mode, onExit }: Props) {
-  const [filter, setFilter] = useState<"todas" | "errores">("errores");
-  const saved = useRef(false);
+interface PartStat {
+  correct: number;
+  wrong: number;
+  omitted: number;
+  total: number;
+  seconds: number;
+}
 
-  const summary = useMemo(() => {
-    const byPart: Partial<Record<Part, { correct: number; total: number }>> = {};
-    const mistakes: Mistake[] = [];
-    const correctIds: string[] = [];
-    const skills: Record<string, { correct: number; total: number }> = {};
-    let correct = 0;
-    let total = 0;
-    const date = new Date().toISOString();
-
-    for (const page of pages) {
-      for (const q of page.questions) {
-        const part = page.set.part;
-        const ok = answers[q.id] === q.answer;
-        byPart[part] ??= { correct: 0, total: 0 };
-        byPart[part]!.total++;
-        skills[q.skill] ??= { correct: 0, total: 0 };
-        skills[q.skill].total++;
-        total++;
-        if (ok) {
-          correct++;
-          byPart[part]!.correct++;
-          skills[q.skill].correct++;
-          correctIds.push(q.id);
+function summarize(test: Test, done: SectionDone) {
+  const pages = buildPages(test);
+  const byPart: Partial<Record<Part, PartStat>> = {};
+  const skills: Record<string, { correct: number; total: number; part: Part }> = {};
+  const mistakes: Mistake[] = [];
+  const correctIds: string[] = [];
+  let correct = 0;
+  let wrong = 0;
+  let omitted = 0;
+  const date = new Date().toISOString();
+  for (const page of pages) {
+    const part = page.set.part;
+    const stat = (byPart[part] ??= { correct: 0, wrong: 0, omitted: 0, total: 0, seconds: 0 });
+    // El tiempo de un grupo de textos se cuenta una sola vez (no por pregunta)
+    stat.seconds += done.pageSeconds[page.key] ?? 0;
+    for (const q of page.questions) {
+      const chosen = done.answers[q.id];
+      stat.total++;
+      skills[q.skill] ??= { correct: 0, total: 0, part };
+      skills[q.skill].total++;
+      if (chosen === q.answer) {
+        correct++;
+        stat.correct++;
+        skills[q.skill].correct++;
+        correctIds.push(q.id);
+      } else {
+        if (chosen) {
+          wrong++;
+          stat.wrong++;
         } else {
-          mistakes.push({ questionId: q.id, testId: test.id, part, skill: q.skill, chosen: answers[q.id] ?? null, date });
+          omitted++;
+          stat.omitted++;
         }
+        mistakes.push({ questionId: q.id, testId: test.id, part, skill: q.skill, chosen: chosen ?? null, date });
       }
     }
-    const estimated = estimateSectionScore(test.section, correct, total);
-    const weakSkills = Object.entries(skills)
-      .filter(([, s]) => s.correct < s.total)
-      .sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total)
-      .slice(0, 4);
-    return { byPart, mistakes, correctIds, correct, total, estimated, date, weakSkills };
-  }, [pages, answers, test]);
+  }
+  const total = correct + wrong + omitted;
+  const estimated = estimateSectionScore(test.section, correct, total);
+  const weak = Object.entries(skills)
+    .filter(([, s]) => s.correct < s.total)
+    .sort((a, b) => a[1].correct / a[1].total - b[1].correct / b[1].total)
+    .slice(0, 4);
+  return { pages, byPart, mistakes, correctIds, correct, wrong, omitted, total, estimated, weak, date };
+}
 
-  // Guardar el intento una sola vez
+/** Lento, impreciso o ambos: el informe separa las dos causas (AP-04). */
+function diagnosis(part: Part, s: PartStat) {
+  const target = TARGET_SECONDS[part];
+  const acc = s.total ? s.correct / s.total : 0;
+  const perQ = s.total ? s.seconds / s.total : 0;
+  const slow = target ? perQ > target * 1.25 : false;
+  const imprecise = acc < 0.7;
+  // Si casi no respondiste, la velocidad no dice nada: el problema es el tiempo o la estrategia de adivinar
+  if (s.total && s.omitted / s.total >= 0.3) return "Muchas sin responder: marca siempre una opción";
+  if (!target) return imprecise ? "Baja precisión" : "Bien";
+  if (slow && imprecise) return "Lento e impreciso";
+  if (slow) return "Preciso pero lento";
+  if (imprecise) return "Rápido pero impreciso";
+  return "Bien";
+}
+
+export function ExamResults({ sections, mode, sessionId, repeat, interrupted, onExit }: Props) {
+  const [filter, setFilter] = useState<"todas" | "errores">("errores");
+  const saved = useRef(false);
+  const data = useMemo(() => sections.map((s) => ({ ...s, sum: summarize(s.test, s.done) })), [sections]);
+
+  // Guardar cada sección una sola vez (las dos con el mismo sessionId)
   useEffect(() => {
     if (saved.current) return;
     saved.current = true;
-    const attempt: Attempt = {
-      id: `${test.id}-${summary.date}`,
-      testId: test.id,
-      testTitle: test.title,
-      section: test.section,
-      mode,
-      date: summary.date,
-      correct: summary.correct,
-      total: summary.total,
-      estimated: summary.estimated,
-      byPart: summary.byPart,
-    };
-    progress.addAttempt(attempt, summary.mistakes, summary.correctIds);
-  }, [summary, test, mode]);
+    for (const { test, done, sum } of data) {
+      const attempt: Attempt = {
+        id: `${test.id}-${sessionId}`,
+        testId: test.id,
+        testTitle: test.title,
+        section: test.section,
+        mode,
+        date: sum.date,
+        correct: sum.correct,
+        total: sum.total,
+        estimated: sum.estimated,
+        byPart: Object.fromEntries(Object.entries(sum.byPart).map(([p, s]) => [p, { correct: s.correct, total: s.total }])),
+        wrong: sum.wrong,
+        omitted: sum.omitted,
+        seconds: Math.round(done.seconds),
+        sessionId,
+        repeat,
+        interrupted,
+        scoringVersion: SCORING_VERSION,
+      };
+      progress.addAttempt(attempt, sum.mistakes, sum.correctIds);
+    }
+  }, [data, mode, sessionId, repeat, interrupted]);
 
-  const pct = Math.round((summary.correct / summary.total) * 100);
-  const { attempts } = useProgress();
-  // Examen completo: si ya hiciste la otra sección, se suman las dos para el total sobre 990.
-  const partnerId =
-    test.variant === "full"
-      ? test.id.replace(test.section === "listening" ? "listening" : "reading", test.section === "listening" ? "reading" : "listening")
-      : null;
-  const partner = partnerId ? attempts.find((a) => a.testId === partnerId) : undefined;
-  const totalScore = partner ? partner.estimated + summary.estimated : null;
-  const visiblePages = pages
-    .map((p) => ({ ...p, questions: p.questions.filter((q) => filter === "todas" || answers[q.id] !== q.answer) }))
-    .filter((p) => p.questions.length > 0);
+  const both = data.length === 2;
+  const totalScore = both ? data[0].sum.estimated + data[1].sum.estimated : null;
 
   return (
     <div className="space-y-6">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2 text-xl">
-            <Trophy className="size-5 text-warning" /> Resultados · {test.title}
-          </CardTitle>
-          <CardDescription>
-            {summary.correct} de {summary.total} correctas ({pct}%).
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-5">
-          <div className="rounded-xl bg-primary/5 p-4">
-            <p className="text-sm text-muted-foreground">Puntaje estimado de {test.section === "listening" ? "Listening" : "Reading"}</p>
-            <p className="text-4xl font-bold text-primary tabular-nums">
-              {summary.estimated}
-              <span className="text-lg font-medium text-muted-foreground"> / 495</span>
-            </p>
-            <p className="mt-1 text-xs text-muted-foreground">
-              Estimación no oficial, proyectando tu porcentaje a las 100 preguntas reales.{" "}
-              <Link href="/puntaje/" className="underline">
-                ¿Cómo se calcula?
-              </Link>
-            </p>
-          </div>
+      <div className="space-y-2">
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Resultados</h1>
+        <p className="text-muted-foreground">
+          {data.map((d) => d.test.title).join(" + ")} · {mode === "examen" ? "Simulacro estricto" : "Entrenamiento"}
+        </p>
+      </div>
 
-          {test.variant === "full" && (
-            <div className="rounded-xl border-2 border-primary/30 p-4">
-              {totalScore !== null ? (
-                <>
-                  <p className="text-sm text-muted-foreground">Puntaje total del examen completo (Listening + Reading)</p>
-                  <p className="text-4xl font-bold tabular-nums">
-                    {totalScore}
-                    <span className="text-lg font-medium text-muted-foreground"> / 990</span>
-                  </p>
-                  <p className="mt-1 text-sm">
-                    {test.section === "listening" ? summary.estimated : partner!.estimated} (Listening) +{" "}
-                    {test.section === "reading" ? summary.estimated : partner!.estimated} (Reading) · Nivel{" "}
-                    <strong>{levelFor(totalScore).name}</strong> ({levelFor(totalScore).cefr})
-                  </p>
-                </>
-              ) : (
-                <p className="text-sm">
-                  <strong>Te falta la otra mitad.</strong> Haz el {test.section === "listening" ? "Reading" : "Listening"} de este mismo
-                  examen completo y aquí verás tu puntaje total sobre 990.
-                </p>
-              )}
-            </div>
-          )}
+      {(repeat || interrupted) && (
+        <p className="flex gap-2 rounded-lg border-l-[3px] border-highlight bg-highlight/15 p-3 text-sm">
+          <TriangleAlert className="mt-0.5 size-4 shrink-0" />
+          <span>
+            {repeat && "Ya habías visto algunas de estas preguntas: el resultado cuenta como repetición y no entra en tu tendencia con material nuevo. "}
+            {interrupted && "Este intento se interrumpió y se retomó: queda marcado como interrumpido."}
+          </span>
+        </p>
+      )}
 
-          <div className="space-y-3">
-            {(Object.entries(summary.byPart) as [string, { correct: number; total: number }][]).map(([part, s]) => (
-              <div key={part} className="space-y-1">
-                <div className="flex justify-between text-sm">
-                  <span>
-                    Part {part} · {PART_NAMES[Number(part) as Part]}
-                  </span>
-                  <span className="tabular-nums text-muted-foreground">
-                    {s.correct}/{s.total}
-                  </span>
+      {both && totalScore !== null && (
+        <div className="rounded-xl border-2 border-primary bg-card p-5">
+          <p className="text-sm text-muted-foreground">Puntaje total estimado (Listening + Reading)</p>
+          <p className="font-display text-5xl font-extrabold tabular-nums">
+            {totalScore}
+            <span className="text-xl font-semibold text-muted-foreground"> / 990</span>
+          </p>
+          <p className="mt-1 text-sm">Referencia orientativa del total: {levelFor(totalScore).name}. El nivel MCER se da por habilidad, abajo.</p>
+        </div>
+      )}
+
+      <div className={cn("grid gap-4", both && "lg:grid-cols-2")}>
+        {data.map(({ test, done, sum }) => {
+          const cefr = cefrForSection(test.section, sum.estimated);
+          return (
+            <Card key={test.id}>
+              <CardContent className="space-y-5">
+                <div className="flex flex-wrap items-end justify-between gap-3">
+                  <div>
+                    <p className="text-sm text-muted-foreground">{test.section === "listening" ? "Listening" : "Reading"} · estimación no oficial</p>
+                    <p className="font-display text-4xl font-extrabold text-primary tabular-nums">
+                      {sum.estimated}
+                      <span className="text-lg font-semibold text-muted-foreground"> / 495</span>
+                    </p>
+                  </div>
+                  <p className="rounded-md bg-secondary px-2.5 py-1 text-sm font-semibold">MCER: {cefr.label}</p>
                 </div>
-                <Progress value={(s.correct / s.total) * 100} />
-              </div>
-            ))}
-          </div>
+                <dl className="grid grid-cols-4 gap-2 text-center">
+                  {[
+                    ["Aciertos", `${sum.correct}/${sum.total}`],
+                    ["Errores", sum.wrong],
+                    ["Omitidas", sum.omitted],
+                    ["Tiempo", formatTime(done.seconds)],
+                  ].map(([k, v]) => (
+                    <div key={k} className="rounded-lg border p-2">
+                      <dt className="text-xs text-muted-foreground">{k}</dt>
+                      <dd className="font-display text-lg font-bold tabular-nums">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="text-sm text-muted-foreground">
+                  {Math.round((sum.correct / sum.total) * 100)} % de aciertos. Un punto por acierto; error y omisión valen cero.
+                </p>
 
-          {summary.weakSkills.length > 0 && (
-            <div className="rounded-xl border border-warning/50 bg-warning/10 p-4 text-sm">
-              <p className="mb-2 flex items-center gap-2 font-semibold">
-                <TriangleAlert className="size-4" /> Para repasar
-              </p>
-              <ul className="list-disc space-y-1 pl-5">
-                {summary.weakSkills.map(([skill, s]) => (
-                  <li key={skill}>
-                    <span className="font-medium">{skill}</span>: {s.correct}/{s.total}
-                  </li>
-                ))}
-              </ul>
-              <Button asChild variant="link" className="mt-1 h-auto p-0">
-                <Link href="/aprender/">Ir a las lecciones de Aprender →</Link>
-              </Button>
-            </div>
-          )}
+                <div className="space-y-3">
+                  {(Object.entries(sum.byPart) as [string, PartStat][]).map(([p, s]) => {
+                    const part = Number(p) as Part;
+                    const verdict = diagnosis(part, s);
+                    return (
+                      <div key={p} className="space-y-1">
+                        <div className="flex justify-between gap-2 text-sm">
+                          <span>
+                            Part {p} · {PART_NAMES[part]}
+                          </span>
+                          <span className="tabular-nums text-muted-foreground">
+                            {s.correct}/{s.total}
+                          </span>
+                        </div>
+                        <Progress value={(s.correct / s.total) * 100} />
+                        {test.section === "reading" && (
+                          <p className={cn("text-xs", verdict === "Bien" ? "text-muted-foreground" : "font-semibold text-foreground")}>
+                            {formatTime(s.seconds)} en total ({Math.round(s.seconds / s.total)} s por pregunta, meta {TARGET_SECONDS[part]} s) · {verdict}
+                          </p>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
 
-          <div className="flex flex-wrap gap-2">
-            <Button onClick={onExit}>
-              <RotateCcw /> Otro simulacro
-            </Button>
-            <Button asChild variant="outline">
-              <Link href="/errores/">Practicar mis errores</Link>
-            </Button>
-          </div>
-        </CardContent>
-      </Card>
+                {sum.weak.length > 0 && (
+                  <div className="space-y-2 rounded-lg border-l-[3px] border-highlight bg-highlight/12 p-3 text-sm">
+                    <p className="font-semibold">Para repasar</p>
+                    <ul className="space-y-1.5">
+                      {sum.weak.map(([skill, s]) => {
+                        const lesson = lessonFor(skill, s.part);
+                        return (
+                          <li key={skill} className="flex flex-wrap items-baseline gap-x-2">
+                            <span>
+                              <span className="font-medium">{skill}</span> ({s.correct}/{s.total}):
+                            </span>
+                            <Link href={lesson.href} className="text-primary underline underline-offset-4">
+                              {lesson.title}
+                            </Link>
+                            <Link href={practiceFor(s.part)} className="text-primary underline underline-offset-4">
+                              practicar Part {s.part}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
 
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">Revisión</h2>
-        <div className="flex gap-1 rounded-lg bg-muted p-1 text-sm">
+      <p className="text-xs text-muted-foreground">
+        Estimación no oficial, método {SCORING_VERSION}. ETS equipara cada versión del examen y no publica una tabla de conversión
+        universal.{" "}
+        <Link href="/puntaje/" className="underline">
+          Cómo leer tu puntaje
+        </Link>
+      </p>
+
+      <div className="flex flex-wrap gap-2">
+        <Button onClick={onExit}>
+          <RotateCcw /> Otro simulacro
+        </Button>
+        <Button asChild variant="outline">
+          <Link href="/errores/">Practicar mis errores</Link>
+        </Button>
+      </div>
+
+      {/* Revisión: explicaciones y transcripciones, disponibles al entregar */}
+      <div className="flex items-center justify-between gap-3 border-t pt-6">
+        <h2 className="text-xl font-bold">Revisión con explicaciones</h2>
+        <div className="flex gap-1 rounded-lg border bg-card p-1 text-sm">
           {(["errores", "todas"] as const).map((f) => (
             <button
               key={f}
               onClick={() => setFilter(f)}
-              className={`rounded-md px-3 py-1 ${filter === f ? "bg-background font-medium" : "text-muted-foreground"}`}
+              className={cn("rounded-md px-3 py-1", filter === f ? "bg-primary font-semibold text-primary-foreground" : "text-muted-foreground")}
             >
               {f === "errores" ? "Solo errores" : "Todas"}
             </button>
@@ -206,49 +284,40 @@ export function ExamResults({ test, pages, answers, mode, onExit }: Props) {
         </div>
       </div>
 
-      {visiblePages.length === 0 && <p className="text-muted-foreground">¡Sin errores! Excelente trabajo.</p>}
-
-      <div className="space-y-6">
-        {visiblePages.map((page) => (
-          <Card key={page.key}>
-            <CardContent className="space-y-4">
-              <p className="text-sm font-semibold text-muted-foreground">
-                Part {page.set.part} · {PART_NAMES[page.set.part]}
-              </p>
-              {page.audio && <Transcript lines={page.audio} speakers={page.speakers} />}
-              {page.set.image && (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img src={asset(page.set.image)} alt={page.set.imageAlt ?? ""} className="w-full max-w-sm rounded-lg border" />
-              )}
-              {page.set.passages?.map((p, i) => (
-                <PassageView key={i} passage={p} blankNumbers={page.set.part === 6 ? pagesNumbers(pages, page.key) : undefined} />
-              ))}
-              {page.questions.map((q) => (
-                <QuestionBlock
-                  part={page.set.part}
-                  key={q.id}
-                  question={q}
-                  number={numberOf(pages, q.id)}
-                  selected={answers[q.id]}
-                  reveal
-                />
-              ))}
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      {data.map(({ test, done, sum }) => (
+        <ReviewList key={test.id} pages={sum.pages} answers={done.answers} filter={filter} />
+      ))}
     </div>
   );
 }
 
-function numberOf(pages: ExamPage[], qid: string) {
-  for (const p of pages) {
-    const i = p.questions.findIndex((q) => q.id === qid);
-    if (i >= 0) return p.numbers[i];
-  }
-  return 0;
-}
-
-function pagesNumbers(pages: ExamPage[], key: string) {
-  return pages.find((p) => p.key === key)?.numbers;
+function ReviewList({ pages, answers, filter }: { pages: ExamPage[]; answers: SectionDone["answers"]; filter: "todas" | "errores" }) {
+  const visible = pages
+    .map((p) => ({ ...p, shown: p.questions.filter((q) => filter === "todas" || answers[q.id] !== q.answer) }))
+    .filter((p) => p.shown.length > 0);
+  if (!visible.length) return <p className="text-muted-foreground">¡Sin errores en esta sección!</p>;
+  return (
+    <div className="space-y-6">
+      {visible.map((page) => (
+        <Card key={page.key}>
+          <CardContent className="space-y-4">
+            <p className="text-sm font-semibold text-muted-foreground">
+              Part {page.set.part} · {PART_NAMES[page.set.part]}
+            </p>
+            {page.audio && <Transcript lines={page.audio} speakers={page.speakers} />}
+            {page.set.image && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={asset(page.set.image)} alt={page.set.imageAlt ?? ""} className="w-full max-w-sm rounded-lg border" />
+            )}
+            {page.set.passages?.map((p, i) => (
+              <PassageView key={i} passage={p} blankNumbers={page.set.part === 6 ? page.numbers : undefined} />
+            ))}
+            {page.shown.map((q) => (
+              <QuestionBlock part={page.set.part} key={q.id} question={q} number={page.numbers[page.questions.indexOf(q)]} selected={answers[q.id]} reveal />
+            ))}
+          </CardContent>
+        </Card>
+      ))}
+    </div>
+  );
 }

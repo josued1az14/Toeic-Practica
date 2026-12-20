@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScoreEstimator } from "@/components/score-estimator";
-import { levels } from "@/lib/scoring";
+import { CEFR_MINIMUMS, levels } from "@/lib/scoring";
 import { asset } from "@/lib/asset";
 
 export const metadata: Metadata = { title: "Puntaje · TOEIC Prep" };
@@ -68,8 +68,37 @@ export default function PuntajePage() {
           </table>
         </div>
         <p className="text-xs text-muted-foreground">
-          Los cortes por nivel MCER son los mínimos aproximados que ETS usa como referencia para el total de Listening +
-          Reading.
+          El total es solo una orientación: la suma de los mínimos de cada habilidad. El nivel MCER se da por habilidad.
+        </p>
+        <h3 className="pt-2 text-lg font-semibold">Nivel MCER por habilidad (mínimos de ETS)</h3>
+        <div className="overflow-x-auto rounded-xl border bg-card">
+          <table className="w-full min-w-[360px] text-sm">
+            <thead className="bg-muted">
+              <tr>
+                <th className="px-3 py-2 text-left">Nivel</th>
+                <th className="px-3 py-2 text-left">Listening desde</th>
+                <th className="px-3 py-2 text-left">Reading desde</th>
+                <th className="px-3 py-2 text-left">Suma de mínimos</th>
+              </tr>
+            </thead>
+            <tbody className="tabular-nums">
+              {CEFR_MINIMUMS.listening.map(([code, l], i) => {
+                const r = CEFR_MINIMUMS.reading[i][1];
+                return (
+                  <tr key={code} className="border-t">
+                    <td className="px-3 py-2 font-semibold">{code}</td>
+                    <td className="px-3 py-2">{l}</td>
+                    <td className="px-3 py-2">{r}</td>
+                    <td className="px-3 py-2">{l + r}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-xs text-muted-foreground">
+          Ejemplo: 450 en Listening (B2) y 335 en Reading (B1) suman 785, pero tu nivel por habilidad es B2 y B1. Con menos de
+          60 en una habilidad, queda por debajo del umbral A1.
         </p>
       </section>
 

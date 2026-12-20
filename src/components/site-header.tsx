@@ -8,6 +8,9 @@ import {
   BookA,
   BookOpen,
   ChevronRight,
+  ClipboardCheck,
+  Compass,
+  Ear,
   Dumbbell,
   Ellipsis,
   GraduationCap,
@@ -19,18 +22,24 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
+import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
 interface NavItem {
   href: string;
   label: string;
+  /** Etiqueta corta para la barra del celular. */
+  short?: string;
+  /** Solo en pantallas muy anchas (en las demás queda en "Más" o en otras páginas). */
+  wide?: boolean;
   icon: LucideIcon;
   description: string;
 }
 
 /** Secciones principales: van en la barra de abajo en el celular. */
 const MAIN: NavItem[] = [
-  { href: "/", label: "Inicio", icon: House, description: "Tu meta y tu progreso" },
+  { href: "/", label: "Inicio", icon: House, description: "Qué hay en la web" },
+  { href: "/mi-preparacion/", label: "Mi preparación", short: "Mi plan", icon: Compass, description: "Tu meta, tu plan y tu progreso" },
   { href: "/aprender/", label: "Aprender", icon: GraduationCap, description: "Estrategias, gramática y vocabulario" },
   { href: "/practica/", label: "Practicar", icon: Dumbbell, description: "Ejercicios, repaso y listas" },
   { href: "/examen/", label: "Simulacros", icon: BookOpen, description: "Exámenes completos" },
@@ -40,15 +49,18 @@ const MAIN: NavItem[] = [
 const MORE: NavItem[] = [
   { href: "/aprender/listas/", label: "Listas", icon: BookA, description: "Las listas de vocabulario de tu curso" },
   { href: "/practica/repaso/", label: "Repaso", icon: RotateCcw, description: "Repaso diario de vocabulario" },
+  { href: "/practica/laboratorio/", label: "Laboratorio", icon: Ear, description: "Dictado, números y sonidos parecidos" },
+  { href: "/diagnostico/", label: "Diagnóstico", icon: ClipboardCheck, description: "50 preguntas para saber por dónde empezar", wide: true },
   { href: "/errores/", label: "Mis errores", icon: TriangleAlert, description: "Repasa lo que fallaste" },
-  { href: "/puntaje/", label: "Puntaje", icon: Target, description: "Cómo se califica y calculadora" },
-  { href: "/voces/", label: "Voces", icon: AudioLines, description: "Elige y prueba las voces" },
+  { href: "/puntaje/", label: "Puntaje", icon: Target, description: "Cómo se califica y calculadora", wide: true },
+  { href: "/voces/", label: "Voces", icon: AudioLines, description: "Elige y prueba las voces", wide: true },
 ];
 
 /** Páginas que pertenecen a cada sección principal (para marcarla como activa). */
 const BELONGS: Record<string, string[]> = {
   "/aprender/": ["/vocabulario", "/verbos"],
   "/practica/": ["/errores"],
+  "/mi-preparacion/": ["/diagnostico"],
 };
 
 const isActive = (pathname: string, href: string) =>
@@ -95,13 +107,14 @@ export function SiteHeader() {
               );
             })}
           </nav>
-          <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="Herramientas">
-            {MORE.map(({ href, label }) => (
+          <nav className="ml-auto hidden items-center gap-0.5 lg:flex" aria-label="Herramientas">
+            {MORE.map(({ href, label, wide }) => (
               <Link
                 key={href}
                 href={href}
                 className={cn(
-                  "rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
+                  "rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
+                  wide && "hidden xl:block",
                   isActive(pathname, href) && "bg-accent text-foreground"
                 )}
               >
@@ -109,6 +122,7 @@ export function SiteHeader() {
               </Link>
             ))}
           </nav>
+          <ThemeToggle className="ml-auto lg:ml-0" />
         </div>
       </header>
 
@@ -118,21 +132,21 @@ export function SiteHeader() {
         className="fixed inset-x-0 bottom-0 z-40 border-t bg-card pb-[env(safe-area-inset-bottom)] lg:hidden"
         aria-label="Navegación principal"
       >
-        <div className="mx-auto grid h-16 max-w-xl grid-cols-5">
-          {MAIN.map(({ href, label, icon: Icon }) => {
+        <div className="mx-auto grid h-16 max-w-xl grid-cols-6">
+          {MAIN.map(({ href, label, short, icon: Icon }) => {
             const active = isActive(pathname, href) && !moreOpen;
             return (
               <Link
                 key={href}
                 href={href}
                 className={cn(
-                  "relative flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-muted-foreground",
-                  active && "text-primary before:absolute before:inset-x-4 before:top-0 before:h-[3px] before:rounded-b before:bg-primary"
+                  "relative flex min-w-0 flex-col items-center justify-center gap-1 text-[11px] font-semibold text-muted-foreground",
+                  active && "text-primary before:absolute before:inset-x-3 before:top-0 before:h-[3px] before:rounded-b before:bg-primary"
                 )}
                 aria-current={active ? "page" : undefined}
               >
                 <Icon className="size-[22px]" strokeWidth={active ? 2.2 : 1.8} />
-                {label}
+                <span className="max-w-full truncate px-0.5">{short ?? label}</span>
               </Link>
             );
           })}
@@ -141,7 +155,7 @@ export function SiteHeader() {
             onClick={() => setMoreOpen((o) => !o)}
             className={cn(
               "relative flex flex-col items-center justify-center gap-1 text-[11px] font-semibold text-muted-foreground",
-              (moreOpen || moreActive) && "text-primary before:absolute before:inset-x-4 before:top-0 before:h-[3px] before:rounded-b before:bg-primary"
+              (moreOpen || moreActive) && "text-primary before:absolute before:inset-x-3 before:top-0 before:h-[3px] before:rounded-b before:bg-primary"
             )}
             aria-expanded={moreOpen}
           >

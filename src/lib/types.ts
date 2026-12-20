@@ -35,6 +35,8 @@ export interface Speaker {
 export interface AudioLine {
   speaker: string; // Speaker.id
   text: string;
+  /** Silencio después de la línea en el simulacro estricto (ms), p. ej. 8 s para responder en Part 3 y 4. */
+  pauseAfter?: number;
 }
 
 export interface Passage {
@@ -74,7 +76,7 @@ export interface Test {
   /** Minutos (solo Reading tiene cronómetro). */
   minutes: number;
   /** "challenge" = Desafío 900, "full" = examen completo de 100 preguntas por sección. */
-  variant?: "standard" | "challenge" | "full";
+  variant?: "standard" | "challenge" | "full" | "exam";
   sets: QuestionSet[];
 }
 

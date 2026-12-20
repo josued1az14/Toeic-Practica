@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BookA, BookOpen, ClipboardList, Dumbbell, Layers, RotateCcw, TriangleAlert } from "lucide-react";
+import { BookA, BookOpen, ClipboardCheck, ClipboardList, Dumbbell, Ear, Layers, RotateCcw, TriangleAlert } from "lucide-react";
 
 import { HashTabs } from "@/components/hash-tabs";
 import { HubCard } from "@/components/hub-card";
@@ -45,6 +45,15 @@ export default function PracticaPage() {
             lecciones y a los de los simulacros.
           </p>
           <PracticeView />
+          <HubCard
+            href="/practica/laboratorio/"
+            icon={Ear}
+            tone="primary"
+            badge="Nuevo"
+            title="Laboratorio de listening"
+            description="Dictado de frases, números y fechas, y palabras que suenan parecido, con tres velocidades y acentos distintos."
+            meta="36 audios · repite solo lo que fallaste"
+          />
         </TabsContent>
 
         <TabsContent value="vocabulario" className="grid gap-3 lg:grid-cols-2">
@@ -81,6 +90,13 @@ export default function PracticaPage() {
             tone="primary"
             title="Simulacros"
             description="Simulacros de 50 preguntas, examen completo de 200 con tiempo real y el Desafío 900."
+          />
+          <HubCard
+            href="/diagnostico/"
+            icon={ClipboardCheck}
+            tone="amber"
+            title="Diagnóstico inicial"
+            description="50 preguntas nuevas de las 7 partes. Te dice qué dos partes atacar primero y arma tu plan."
           />
           <HubCard
             href="/errores/"

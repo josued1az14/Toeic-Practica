@@ -42,13 +42,22 @@ export function buildPages(test: Test): ExamPage[] {
         set,
         questions,
         numbers,
-        audio: buildAudio(set, questions, numbers, gi),
+        audio: withIntro(set, gi, buildAudio(set, questions, numbers, gi)),
         // cada página (conversación o pregunta de Part 2) suena con otras voces
         speakers: set.speakers ? assignVoices(set.speakers, `${set.id}-${gi}`) : undefined,
       });
     });
   });
   return pages;
+}
+
+/** Tiempo para responder después de cada pregunta, como en el examen real. */
+export const ANSWER_PAUSE = { short: 5000, group: 8000 };
+
+/** Las instrucciones de la parte se narran al inicio de su primera página. */
+function withIntro(set: QuestionSet, groupIndex: number, audio?: AudioLine[]): AudioLine[] | undefined {
+  if (!audio || !set.intro || groupIndex > 0 || set.part > 4) return audio;
+  return [{ speaker: NARRATOR_ID, text: set.intro }, ...audio];
 }
 
 function buildAudio(set: QuestionSet, questions: Question[], numbers: number[], groupIndex: number): AudioLine[] | undefined {
@@ -58,7 +67,7 @@ function buildAudio(set: QuestionSet, questions: Question[], numbers: number[], 
     const q = questions[0];
     return [
       { speaker: NARRATOR_ID, text: `Number ${numbers[0]}. Look at the picture marked number ${numbers[0]} in your test book.` },
-      ...q.options.map((o) => ({ speaker: voice, text: `${o.id}. ${o.text}` })),
+      ...q.options.map((o, i, all) => ({ speaker: voice, text: `${o.id}. ${o.text}`, ...(i === all.length - 1 ? { pauseAfter: ANSWER_PAUSE.short } : {}) })),
     ];
   }
   if (set.part === 2) {
@@ -70,7 +79,7 @@ function buildAudio(set: QuestionSet, questions: Question[], numbers: number[], 
     return [
       { speaker: NARRATOR_ID, text: `Number ${numbers[0]}.` },
       { speaker: asker, text: q.prompt ?? "" },
-      ...q.options.map((o) => ({ speaker: responder, text: `${o.id}. ${o.text}` })),
+      ...q.options.map((o, i, all) => ({ speaker: responder, text: `${o.id}. ${o.text}`, ...(i === all.length - 1 ? { pauseAfter: ANSWER_PAUSE.short } : {}) })),
     ];
   }
   if ((set.part === 3 || set.part === 4) && set.script) {
@@ -81,6 +90,8 @@ function buildAudio(set: QuestionSet, questions: Question[], numbers: number[], 
         text: `Questions ${numbers[0]} through ${numbers[numbers.length - 1]} refer to the following ${kind}.`,
       },
       ...set.script,
+      // El narrador lee cada pregunta y deja 8 segundos para responder (como ETS).
+      ...questions.map((q, i) => ({ speaker: NARRATOR_ID, text: `Number ${numbers[i]}. ${q.prompt ?? ""}`.trim(), pauseAfter: ANSWER_PAUSE.group })),
     ];
   }
   return undefined;
@@ -103,3 +114,6 @@ export function formatTime(totalSeconds: number) {
   const m = Math.floor(s / 60);
   return `${m}:${String(s % 60).padStart(2, "0")}`;
 }
+
+/** Prueba de sonido antes del Listening estricto (también está en el manifiesto de audio). */
+export const SOUND_CHECK = "This is a sound check. If you can hear this clearly, you are ready to begin.";

@@ -5,6 +5,11 @@ import { listening3 } from "./listening-3";
 import { listening4 } from "./listening-4";
 import { listening5 } from "./listening-5";
 import { listening6 } from "./listening-6";
+import { diagnosticTests } from "../diagnostic";
+import { exam1Listening } from "./exam1-listening";
+import { exam1Reading } from "./exam1-reading";
+import { exam2Listening } from "./exam2-listening";
+import { exam2Reading } from "./exam2-reading";
 import { mergeTests } from "./full";
 import { reading1 } from "./reading-1";
 import { reading2 } from "./reading-2";
@@ -29,23 +34,40 @@ export const tests: Test[] = [
 const FULL_L = "Preguntas 1–100 (Part 1 → 4). El audio suena una sola vez.";
 const FULL_R = "Preguntas 101–200 (Part 5 → 7). Unos 20 s por pregunta de Part 5 para que te alcance el tiempo en Part 7.";
 
-/** Examen completo de 200 preguntas: Listening (1–100) + Reading (101–200). */
-export const fullExams = [
+export interface FullExam {
+  id: string;
+  title: string;
+  /** true = material inédito, no comparte nada con otros bancos (EX-02). */
+  independent: boolean;
+  listening: Test;
+  reading: Test;
+}
+
+/**
+ * Exámenes de 200 preguntas: Listening (1–100) + Reading (101–200).
+ * Los exámenes 1 y 2 son independientes. A y B juntan preguntas de los simulacros 1–4: sirven
+ * para practicar el formato completo, pero si ya hiciste esos simulacros no miden tu nivel real.
+ */
+export const fullExams: FullExam[] = [
+  { id: "1", title: "Examen 1", independent: true, listening: exam1Listening, reading: exam1Reading },
+  { id: "2", title: "Examen 2", independent: true, listening: exam2Listening, reading: exam2Reading },
   {
     id: "a",
-    title: "Examen completo A",
+    independent: false,
+    title: "Práctica completa A (material de simulacros)",
     listening: mergeTests("full-a-listening", "Examen completo A · Listening", listening1, listening2, 46, FULL_L),
     reading: mergeTests("full-a-reading", "Examen completo A · Reading", reading1, reading2, 75, FULL_R),
   },
   {
     id: "b",
-    title: "Examen completo B",
+    independent: false,
+    title: "Práctica completa B (material de simulacros)",
     listening: mergeTests("full-b-listening", "Examen completo B · Listening", listening3, listening4, 46, FULL_L),
     reading: mergeTests("full-b-reading", "Examen completo B · Reading", reading3, reading4, 75, FULL_R),
   },
 ];
 
 /** Todos los exámenes que se pueden abrir por id (simulacros + secciones de los completos). */
-export const allTests: Test[] = [...tests, ...fullExams.flatMap((f) => [f.listening, f.reading])];
+export const allTests: Test[] = [...tests, ...fullExams.flatMap((f) => [f.listening, f.reading]), ...diagnosticTests];
 
 export const getTest = (id: string) => allTests.find((t) => t.id === id);

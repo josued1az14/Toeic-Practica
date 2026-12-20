@@ -1,6 +1,8 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+
+import { activity } from "./activity";
 import type { Part, Section } from "./types";
 
 /**
@@ -19,6 +21,16 @@ export interface Attempt {
   total: number;
   estimated: number; // puntaje estimado de la sección (5–495) escalado a 100 preguntas
   byPart: Partial<Record<Part, { correct: number; total: number }>>;
+  /** Desglose EV-01 (los intentos antiguos no lo tienen). */
+  wrong?: number;
+  omitted?: number;
+  seconds?: number;
+  /** Mismo id en Listening y Reading del examen completo: solo así se suma un total. */
+  sessionId?: string;
+  /** Ya habías visto estas preguntas: no cuenta para la tendencia de material nuevo (EX-03). */
+  repeat?: boolean;
+  interrupted?: boolean;
+  scoringVersion?: string;
 }
 
 export interface Mistake {
@@ -102,19 +114,28 @@ export function useProgress(): ProgressState {
 }
 
 export const progress = {
+  get(): ProgressState {
+    return getSnapshot();
+  },
+  /** Reemplaza todo el estado (importar respaldo). */
+  replace(next: ProgressState) {
+    update(() => next);
+  },
   addAttempt(attempt: Attempt, mistakes: Mistake[], correctIds: string[]) {
+    activity.add(attempt.seconds ?? 0, 0);
     update((s) => {
       // Quitamos de "errores" las preguntas que ahora contestaste bien y agregamos las nuevas.
       const fixed = new Set(correctIds);
       const newIds = new Set(mistakes.map((m) => m.questionId));
       const kept = s.mistakes.filter((m) => !fixed.has(m.questionId) && !newIds.has(m.questionId));
-      return { ...s, attempts: [attempt, ...s.attempts].slice(0, 50), mistakes: [...mistakes, ...kept] };
+      return { ...s, attempts: [attempt, ...s.attempts].slice(0, 200), mistakes: [...mistakes, ...kept] };
     });
   },
   resolveMistake(questionId: string) {
     update((s) => ({ ...s, mistakes: s.mistakes.filter((m) => m.questionId !== questionId) }));
   },
   markExercise(id: string, correct: boolean) {
+    activity.add(0, 1);
     update((s) => ({ ...s, exercises: { ...s.exercises, [id]: correct } }));
   },
   setGoal(goal: Goal | null) {

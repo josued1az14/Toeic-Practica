@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
+import { activity } from "./activity";
+
 /**
  * Repaso espaciado con cajas de Leitner, guardado en el navegador.
  * Cada acierto sube la tarjeta de caja y la aleja en el tiempo; un fallo la regresa a la caja 1.
@@ -62,6 +64,7 @@ export function useSrs(): SrsState {
 export const srs = {
   /** "La sabía": sube de caja. "No la sabía": vuelve a la caja 1 y toca otra vez mañana. */
   answer(id: string, knew: boolean) {
+    activity.add(0, 1);
     update((s) => {
       const prev = s[id]?.box ?? 0;
       const box = knew ? Math.min(prev + 1, MAX_BOX) : 1;

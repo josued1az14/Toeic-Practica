@@ -23,7 +23,7 @@ export const listening1: Test = {
   title: "Simulacro 1 · Listening",
   section: "listening",
   description:
-    "Media prueba (50 preguntas): fotografías, pregunta-respuesta, conversaciones y charlas, con acentos de EE. UU., Reino Unido, Australia y Canadá.",
+    "Media prueba (50 preguntas): fotografías, pregunta-respuesta, conversaciones y charlas, con voces de EE. UU. y Reino Unido.",
   minutes: 23,
   sets: [
     /* ======================= PART 1 ======================= */

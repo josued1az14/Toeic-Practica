@@ -28,6 +28,7 @@ const STEPS = [
       { href: "/practica/", label: "Ejercicios por parte" },
       { href: "/practica/repaso/", label: "Repaso diario de vocabulario" },
       { href: "/practica/listas/", label: "Practicar las listas" },
+      { href: "/practica/laboratorio/", label: "Laboratorio de listening" },
     ],
   },
   {
@@ -35,8 +36,8 @@ const STEPS = [
     href: "/examen/",
     text: "Mide tu nivel con exámenes que siguen el formato real y te dan un puntaje estimado.",
     links: [
-      { href: "/examen/", label: "Simulacros de 50 preguntas" },
-      { href: "/examen/", label: "Examen completo de 200" },
+      { href: "/diagnostico/", label: "Diagnóstico inicial (50 preguntas)" },
+      { href: "/examen/", label: "Exámenes de 200 y simulacros de 50" },
       { href: "/errores/", label: "Repasar mis errores" },
       { href: "/aprender/plan-7-dias/", label: "Plan de 7 días antes del examen" },
     ],
@@ -68,7 +69,7 @@ export default function HomePage() {
               <Link href="/aprender/">Empezar por Aprender</Link>
             </Button>
             <Button asChild size="lg" variant="outline">
-              <Link href="/examen/">Hacer un simulacro</Link>
+              <Link href="/mi-preparacion/">Mi preparación</Link>
             </Button>
           </div>
         </div>

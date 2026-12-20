@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { scoreEstimatorSchema, type ScoreEstimatorInput, type ScoreEstimatorOutput } from "@/lib/schemas";
-import { estimateSectionScore, levelFor } from "@/lib/scoring";
+import { cefrForSection, estimateSectionScore, levelFor, SCORING_VERSION } from "@/lib/scoring";
 
 export function ScoreEstimator() {
   const [result, setResult] = useState<{ l: number; r: number } | null>(null);
@@ -57,18 +57,21 @@ export function ScoreEstimator() {
           <div className="rounded-xl border p-4">
             <p className="text-sm text-muted-foreground">Listening</p>
             <p className="text-2xl font-bold tabular-nums">{result.l}</p>
+            <p className="text-xs">MCER: {cefrForSection("listening", result.l).label}</p>
           </div>
           <div className="rounded-xl border p-4">
             <p className="text-sm text-muted-foreground">Reading</p>
             <p className="text-2xl font-bold tabular-nums">{result.r}</p>
+            <p className="text-xs">MCER: {cefrForSection("reading", result.r).label}</p>
           </div>
           <div className="rounded-xl border border-primary bg-primary/5 p-4">
             <p className="text-sm text-muted-foreground">Total estimado</p>
             <p className="text-2xl font-bold text-primary tabular-nums">{total}</p>
-            <p className="text-xs">
-              {level.name} · {level.cefr}
-            </p>
+            <p className="text-xs">Referencia orientativa: {level.name}</p>
           </div>
+          <p className="text-xs text-muted-foreground sm:col-span-3">
+            Estimación no oficial, método {SCORING_VERSION}. ETS equipara cada versión del examen y no publica una tabla única.
+          </p>
         </div>
       )}
     </div>
