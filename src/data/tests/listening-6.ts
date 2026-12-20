@@ -11,13 +11,13 @@ export const listening6: Test = {
     "Nivel avanzado: respuestas indirectas en Part 2, preguntas de intención y 5 preguntas con gráfico (horarios, listas de precios, directorio y gráfica de barras).",
   minutes: 24,
   sets: [
-    photo("l6-p1-1", "/images/ch-chairs.svg", "Sillas apiladas contra una pared en un salón vacío.", V.W_GB,
+    photo("l6-p1-1", "/photos/ch-chairs.jpg", "Sillas apiladas contra una pared en un salón vacío.", V.W_GB,
       q("l6-1", undefined, ["Some people are arranging chairs in rows.", "A floor is being mopped.", "Some chairs are being carried outside.", "Some chairs have been stacked against a wall."], "D", "fotografía: estado",
         "No hay personas: solo funciona un estado. 'Have been stacked against a wall' = están apiladas contra la pared."), true),
-    photo("l6-p1-2", "/images/ch-podium.svg", "Un hombre en un podio ajustando un micrófono. Las sillas del público están vacías.", V.M_US,
+    photo("l6-p1-2", "/photos/ch-podium.jpg", "Un hombre en un podio ajustando un micrófono. Las sillas del público están vacías.", V.M_US,
       q("l6-2", undefined, ["A man is adjusting a microphone.", "A man is addressing a large audience.", "A podium is being set up.", "A man is plugging in a cable."], "A", "fotografía: acción",
         "Ajusta el micrófono. No hay público (las sillas están vacías), así que no está dando un discurso.")),
-    photo("l6-p1-3", "/images/ch-traffic.svg", "Varios autos detenidos en un semáforo en rojo en una intersección.", V.W_AU,
+    photo("l6-p1-3", "/photos/ch-traffic.jpg", "Varios autos detenidos en un semáforo en rojo en una intersección.", V.W_AU,
       q("l6-3", undefined, ["A car is being towed.", "A crosswalk is being repainted.", "Vehicles are stopped at an intersection.", "Some cars are parked in a garage."], "C", "fotografía: estado",
         "Los autos esperan en el semáforo. 'Is being towed' y 'is being repainted' necesitan a alguien haciéndolo.")),
 

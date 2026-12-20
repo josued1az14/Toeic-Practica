@@ -8,13 +8,13 @@ export const listening2: Test = {
   description: "50 preguntas: hotel, diseño de oficinas, gimnasio, proveedores y anuncios en una conferencia.",
   minutes: 23,
   sets: [
-    photo("l2-p1-1", "/images/l2-park.svg", "Un hombre sentado en una banca del parque leyendo un periódico, junto a un árbol.", V.M_US,
+    photo("l2-p1-1", "/photos/l2-park.jpg", "Un hombre sentado en una banca del parque leyendo un periódico, junto a un árbol.", V.M_US,
       q("l2-1", undefined, ["A man is planting a tree.", "A man is reading a newspaper.", "A man is jogging along a path.", "A bench is being painted."], "B", "fotografía: acción",
         "El hombre está sentado leyendo. El árbol y la banca aparecen en la foto, pero nadie siembra ni pinta."), true),
-    photo("l2-p1-2", "/images/l2-meeting.svg", "Tres personas sentadas a una mesa mirando una pantalla con un gráfico.", V.W_GB,
+    photo("l2-p1-2", "/photos/l2-meeting.jpg", "Tres personas sentadas a una mesa mirando una pantalla con un gráfico.", V.W_GB,
       q("l2-2", undefined, ["Some people are shaking hands.", "A woman is turning off a projector.", "Some chairs are stacked against a wall.", "Some people are looking at a screen."], "D", "fotografía: acción",
         "Todos miran la pantalla. Nadie se da la mano ni apaga nada, y las sillas están en uso, no apiladas.")),
-    photo("l2-p1-3", "/images/l2-grocery.svg", "Una mujer empujando un carrito de compras en un pasillo de supermercado con estantes llenos.", V.M_AU,
+    photo("l2-p1-3", "/photos/l2-grocery.jpg", "Una mujer empujando un carrito de compras en un pasillo de supermercado con estantes llenos.", V.M_AU,
       q("l2-3", undefined, ["A woman is paying at a register.", "Some shelves are being stocked.", "A woman is pushing a shopping cart.", "A woman is carrying a basket."], "C", "fotografía: acción",
         "Empuja un carrito (cart), no carga una canasta (basket). 'Are being stocked' necesitaría a alguien llenando los estantes.")),
 

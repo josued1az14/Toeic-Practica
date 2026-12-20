@@ -19,7 +19,7 @@ const ex = (level: Level, id: string, prompt: string, options: string[], answer:
 
 const photo = (image: string, alt: string, e: Exercise): Exercise => ({
   ...e,
-  image: `/images/${image}.svg`,
+  image: `/photos/${image}.jpg`,
   imageAlt: alt,
   prompt: "Mira la foto y escucha las cuatro frases. ¿Cuál la describe mejor?",
 });

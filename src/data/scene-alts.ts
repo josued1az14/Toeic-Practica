@@ -38,6 +38,9 @@ const SCENES: Record<string, string> = {
   "ch-chairs": "Un salón con sillas y una pared.",
   "ch-podium": "Un auditorio con un hombre, un podio, un micrófono y sillas.",
   "ch-traffic": "Una intersección con autos y un semáforo.",
+  "part1-bicycles": "Un camino junto a una reja con varias bicicletas.",
+  "part1-office": "Una oficina con una mujer, un escritorio y una computadora.",
+  "part1-warehouse": "Un almacén con estantes altos y cajas.",
   // Práctica por meta
   "pr1-library": "Una habitación con un librero y libros.",
   "pr1-dock": "Agua, un muelle de madera y dos botes.",

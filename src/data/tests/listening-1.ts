@@ -31,7 +31,7 @@ export const listening1: Test = {
       id: "l1-p1-1",
       part: 1,
       intro: "For each question, you will hear four statements about a picture. Select the one statement that best describes what you see in the picture.",
-      image: "/images/part1-office.svg",
+      image: "/photos/part1-office.jpg",
       imageAlt: "Una mujer sentada en un escritorio escribiendo en una laptop, con una taza al lado.",
       speakers: [M_US],
       questions: [
@@ -48,7 +48,7 @@ export const listening1: Test = {
     {
       id: "l1-p1-2",
       part: 1,
-      image: "/images/part1-bicycles.svg",
+      image: "/photos/part1-bicycles.jpg",
       imageAlt: "Varias bicicletas estacionadas en fila junto a una cerca. No hay personas.",
       speakers: [W_GB],
       questions: [
@@ -65,7 +65,7 @@ export const listening1: Test = {
     {
       id: "l1-p1-3",
       part: 1,
-      image: "/images/part1-warehouse.svg",
+      image: "/photos/part1-warehouse.jpg",
       imageAlt: "Estantes de un almacén con cajas apiladas. No hay personas.",
       speakers: [M_AU],
       questions: [

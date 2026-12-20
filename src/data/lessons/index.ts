@@ -7,14 +7,14 @@ import { coreGrammarLessons } from "./core-grammar";
 
 /** Ilustraciones de cada lección (public/images, generadas con scripts/generate-images.py). */
 const LESSON_IMAGES: Record<string, { src: string; alt: string; caption?: string }> = {
-  "part-1-fotografias": { src: "/images/part1-office.svg", alt: "Mujer escribiendo en una laptop en su escritorio", caption: "Correcta: She's typing on a keyboard. Trampa: She's pouring some coffee (la taza está, pero nadie sirve café)." },
+  "part-1-fotografias": { src: "/photos/part1-office.jpg", alt: "Mujer escribiendo en el teclado de una computadora en su escritorio", caption: "Correcta: She's typing on a keyboard. Trampa: She's closing a window (la ventana está, pero nadie la cierra)." },
   "part-2-pregunta-respuesta": { src: "/images/lesson-part2.svg", alt: "Palabras interrogativas y el tipo de respuesta que piden" },
   "part-3-4-conversaciones": { src: "/images/lesson-part34.svg", alt: "Dónde están las respuestas en el audio: inicio, centro y final" },
   "part-5-oraciones": { src: "/images/lesson-wordforms.svg", alt: "Familia de palabras: decide, decision, decisive, decisively" },
   "part-6-textos": { src: "/images/lesson-connectors.svg", alt: "Conectores con oración o con sustantivo" },
   "part-7-lectura": { src: "/images/lesson-part7.svg", alt: "Textos simples, dobles y triples en Part 7" },
   "manejo-del-tiempo": { src: "/images/lesson-time.svg", alt: "Reparto de los 75 minutos de Reading" },
-  "trampas-comunes": { src: "/images/l3-restaurant.svg", alt: "Restaurante vacío con mesas puestas", caption: "Sin personas en la foto: 'Tables have been set' ✓ · 'A waiter is clearing a table' ✗" },
+  "trampas-comunes": { src: "/photos/l3-restaurant.jpg", alt: "Restaurante vacío con mesas puestas", caption: "Sin personas en la foto: 'Tables have been set' ✓ · 'A waiter is clearing a table' ✗" },
   "plan-de-estudio": { src: "/images/lesson-plan.svg", alt: "Plan de estudio de cuatro semanas" },
   "tipos-de-palabra": { src: "/images/lesson-wordforms.svg", alt: "Familia de palabras: decide, decision, decisive, decisively" },
   "tiempos-verbales": { src: "/images/lesson-tenses.svg", alt: "Línea de tiempo de los tiempos verbales" },

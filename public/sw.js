@@ -2,7 +2,7 @@
  * - Páginas: primero la red; sin conexión, la copia guardada.
  * - Archivos con hash, fuentes, imágenes y audios: primero la copia guardada.
  */
-const VERSION = "v1";
+const VERSION = "v2";
 const PAGES = `pages-${VERSION}`;
 const ASSETS = `assets-${VERSION}`;
 const BASE = new URL(self.registration.scope).pathname;
@@ -44,7 +44,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  const cacheable = /\/_next\/static\/|\.(?:woff2?|svg|png|mp3|webmanifest)$/.test(url.pathname);
+  const cacheable = /\/_next\/static\/|\.(?:woff2?|svg|png|jpg|mp3|webmanifest)$/.test(url.pathname);
   if (!cacheable) return;
   event.respondWith(
     caches.match(req).then(

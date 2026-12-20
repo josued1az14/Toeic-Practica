@@ -8,13 +8,13 @@ export const listening4: Test = {
   description: "50 preguntas: renta de departamento, cambio de vuelo, ventas en tiendas, imprenta y noticias de negocios.",
   minutes: 23,
   sets: [
-    photo("l4-p1-1", "/images/l4-bus.svg", "Varias personas subiendo a un autobús por la puerta delantera.", V.W_GB,
+    photo("l4-p1-1", "/photos/l4-bus.jpg", "Varias personas subiendo a un autobús por la puerta delantera.", V.W_GB,
       q("l4-1", undefined, ["A bus is being washed.", "Some people are getting on a bus.", "A driver is changing a tire.", "Some people are waiting at a crosswalk."], "B", "fotografía: acción",
         "Las personas suben al autobús. Nadie lo lava ni cambia una llanta."), true),
-    photo("l4-p1-2", "/images/l4-plants.svg", "Macetas con plantas sobre el borde de una ventana. No hay personas.", V.M_US,
+    photo("l4-p1-2", "/photos/l4-plants.jpg", "Macetas con plantas sobre el borde de una ventana. No hay personas.", V.M_US,
       q("l4-2", undefined, ["A woman is watering some plants.", "Flowers are being planted in a garden.", "A window is being cleaned.", "Some plants have been placed by a window."], "D", "fotografía: estado",
         "No hay personas → las acciones en progreso quedan descartadas. 'Have been placed' describe dónde están las plantas.")),
-    photo("l4-p1-3", "/images/l4-carry.svg", "Un hombre caminando por un pasillo cargando una caja de cartón con las dos manos.", V.W_AU,
+    photo("l4-p1-3", "/photos/l4-carry.jpg", "Un hombre caminando por un pasillo cargando una caja de cartón con las dos manos.", V.W_AU,
       q("l4-3", undefined, ["A man is carrying a box.", "A man is opening a box.", "Some boxes are being loaded onto a truck.", "A man is climbing a ladder."], "A", "fotografía: acción",
         "Carga la caja con las dos manos; no la abre ni hay un camión.")),
 

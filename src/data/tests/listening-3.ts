@@ -8,13 +8,13 @@ export const listening3: Test = {
   description: "50 preguntas: mudanza de oficina, taller mecánico, fiesta de jubilación, museo y noticias locales.",
   minutes: 23,
   sets: [
-    photo("l3-p1-1", "/images/l3-kitchen.svg", "Un cocinero con gorro revolviendo una olla en la estufa.", V.W_US,
+    photo("l3-p1-1", "/photos/l3-kitchen.jpg", "Un cocinero con gorro revolviendo una olla en la estufa.", V.W_US,
       q("l3-1", undefined, ["A man is stirring something in a pot.", "A man is washing some dishes.", "A man is opening a refrigerator.", "Some plates are being stacked."], "A", "fotografía: acción",
         "El cocinero revuelve la olla. No hay platos que se estén apilando ni un refrigerador abierto."), true),
-    photo("l3-p1-2", "/images/l3-restaurant.svg", "Un restaurante vacío con mesas puestas: platos, copas y servilletas. No hay personas.", V.M_CA,
+    photo("l3-p1-2", "/photos/l3-restaurant.jpg", "Un restaurante vacío con mesas puestas: platos, copas y servilletas. No hay personas.", V.M_CA,
       q("l3-2", undefined, ["Some diners are ordering food.", "A waiter is clearing a table.", "Tables have been set for a meal.", "Chairs have been placed on top of the tables."], "C", "fotografía: estado",
         "No hay personas → descarta las que tienen comensales o mesero. 'Have been set' describe el estado: las mesas están puestas.")),
-    photo("l3-p1-3", "/images/l3-ladder.svg", "Un hombre subido en una escalera cambiando un foco del techo.", V.W_AU,
+    photo("l3-p1-3", "/photos/l3-ladder.jpg", "Un hombre subido en una escalera cambiando un foco del techo.", V.W_AU,
       q("l3-3", undefined, ["A man is painting a wall.", "A ladder is leaning against a truck.", "A man is carrying some boxes.", "A man is standing on a ladder."], "D", "fotografía: acción",
         "Está parado sobre la escalera. La escalera no está apoyada en un camión y él no pinta ni carga cajas.")),
 

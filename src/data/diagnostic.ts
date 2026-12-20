@@ -13,10 +13,10 @@ export const diagnosticListening: Test = {
   description: "25 preguntas: 2 fotografías, 8 de pregunta-respuesta, 3 conversaciones y 2 charlas.",
   minutes: 12,
   sets: [
-    photo("dg-p1-1", "/images/diag-photo-1.svg", "Un hombre sentado en un escritorio escribe en un teclado mientras mira la pantalla.", V.M_US,
+    photo("dg-p1-1", "/photos/diag-photo-1.jpg", "Un hombre sentado en un escritorio escribe en un teclado mientras mira la pantalla.", V.M_US,
       q("dg-l-1", undefined, ["He's moving a monitor.", "He's leaving the office.", "He's answering the door.", "He's typing on a keyboard."], "D", "fotografía: acción",
         "Tiene las manos sobre el teclado y mira la pantalla."), true),
-    photo("dg-p1-2", "/images/diag-photo-2.svg", "Varias sillas acomodadas en filas frente a un podio vacío.", V.W_GB,
+    photo("dg-p1-2", "/photos/diag-photo-2.jpg", "Varias sillas acomodadas en filas frente a un podio vacío.", V.W_GB,
       q("dg-l-2", undefined, ["Chairs have been arranged in rows.", "A speaker is addressing an audience.", "Some people are taking their seats.", "A podium is being carried out."], "A", "fotografía: estado",
         "No hay personas: las sillas ya están en filas (have been arranged).")),
 

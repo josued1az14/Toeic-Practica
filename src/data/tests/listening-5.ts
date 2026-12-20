@@ -8,13 +8,13 @@ export const listening5: Test = {
   description: "50 preguntas: falla de Internet, cobertura de vacaciones, lanzamiento de producto, restaurante y una despedida por jubilación.",
   minutes: 23,
   sets: [
-    photo("l5-p1-1", "/images/l5-presentation.svg", "Una mujer de pie junto a un pizarrón señalando un gráfico de barras.", V.M_GB,
+    photo("l5-p1-1", "/photos/l5-presentation.jpg", "Una mujer de pie junto a un pizarrón señalando un gráfico de barras.", V.M_GB,
       q("l5-1", undefined, ["A woman is erasing a board.", "A woman is handing out some papers.", "A woman is pointing at a chart.", "Some people are applauding."], "C", "fotografía: acción",
         "Ella señala el gráfico. No borra el pizarrón ni reparte papeles."), true),
-    photo("l5-p1-2", "/images/l5-desk.svg", "Un escritorio con una laptop cerrada, una pila de documentos, unos lentes y una lámpara. No hay personas.", V.W_US,
+    photo("l5-p1-2", "/photos/l5-desk.jpg", "Un escritorio con una laptop cerrada, una pila de documentos, unos lentes y una lámpara. No hay personas.", V.W_US,
       q("l5-2", undefined, ["Some documents have been left on a desk.", "A man is typing on a laptop.", "Some papers are being shredded.", "A lamp is being repaired."], "A", "fotografía: estado",
         "No hay personas: solo puede ser un estado. 'Have been left' = los documentos están sobre el escritorio.")),
-    photo("l5-p1-3", "/images/l5-garden.svg", "Un hombre regando plantas en un jardín con una regadera.", V.W_CA,
+    photo("l5-p1-3", "/photos/l5-garden.jpg", "Un hombre regando plantas en un jardín con una regadera.", V.W_CA,
       q("l5-3", undefined, ["A man is mowing the lawn.", "A man is watering some plants.", "A man is planting a tree.", "A hose is being rolled up."], "B", "fotografía: acción",
         "Usa una regadera sobre las plantas. 'Mowing' (podar el pasto) y 'planting' (sembrar) son acciones de jardín que no se ven en la foto.")),
 
