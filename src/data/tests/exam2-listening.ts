@@ -39,7 +39,7 @@ export const exam2Listening: Test = {
       q("e2-l-10", "Why is the front entrance closed?", ["They're replacing the doors.", "At six o'clock.", "Close to the station."], "A", "WH: why", "Why pide una razón: están cambiando las puertas."),
       q("e2-l-11", "How did the client meeting go?", ["We met at the café.", "Better than I expected.", "Around two hours."], "B", "WH: how", "Pide una valoración."),
       q("e2-l-12", "Could you review my slides before the presentation?", ["The slide is in the park.", "He presented yesterday.", "I'll have time after lunch."], "C", "petición", "Acepta con un momento concreto."),
-      q("e2-l-13", "Should I print the agenda or send it by e-mail?", ["E-mail is fine.", "Yes, you should.", "On the agenda."], "A", "pregunta de opciones", "Elige una opción."),
+      q("e2-l-13", "Should I print the agenda or send it by e-mail?", ["Yes, you should.", "E-mail is fine.", "On the agenda."], "B", "pregunta de opciones", "Elige una opción."),
       q("e2-l-14", "Didn't Raj say he'd finish the inventory today?", ["The inventory room.", "Yes, he said hello.", "He's waiting for one last delivery."], "C", "pregunta negativa", "Explica por qué no ha terminado."),
       q("e2-l-15", "The heating in the conference room isn't working.", ["The meeting is at ten.", "Let's use the room next door.", "It's working very well, thanks."], "B", "afirmación", "Propone una solución."),
       q("e2-l-16", "How many people signed up for the workshop?", ["About forty so far.", "Sign here, please.", "In the workshop."], "A", "WH: how many", "Responde una cantidad."),

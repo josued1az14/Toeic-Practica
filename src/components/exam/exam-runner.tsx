@@ -28,6 +28,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { asset } from "@/lib/asset";
 import { clipUrls, loadClipManifest, reloadClipManifest } from "@/lib/audio-clips";
+import { sceneAlt } from "@/data/scene-alts";
 import { buildPages, formatTime, PART_NAMES, SOUND_CHECK } from "@/lib/exam";
 import type { SectionDone } from "@/lib/exam-session";
 import { NARRATOR, playScript, stopSpeech } from "@/lib/speech";
@@ -369,7 +370,7 @@ export function ExamRunner({ test, mode, timer, voiceRate, initial, interrupted,
       {/* Fotografía (Part 1) o gráfico (Part 3 y 4) */}
       {page.set.image && (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={asset(page.set.image)} alt={page.set.imageAlt ?? "Photograph"} className="mx-auto w-full max-w-lg rounded-xl border" />
+        <img src={asset(page.set.image)} alt={sceneAlt(page.set.image)} className="mx-auto w-full max-w-lg rounded-xl border" />
       )}
 
       {/* Textos Part 6 y 7, y tablas de Part 3 y 4 */}

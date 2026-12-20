@@ -28,7 +28,7 @@ export const listening3: Test = {
         "Rechazo indirecto y educado. 'Show' aparece con otro significado para confundirte."),
       q("l3-10", "Where are we holding the training session?", ["In the main conference room.", "It's holding up well.", "Every Tuesday morning."], "A", "WH: where", "'Where' pide un lugar."),
       q("l3-11", "Would you prefer a window seat or an aisle seat?", ["The window is open.", "Whichever is available.", "I'd prefer the fish."], "B", "pregunta de opciones", "'Whichever is available' (el que haya) es una respuesta válida a una pregunta de opciones."),
-      q("l3-12", "The quarterly report is due tomorrow, isn't it?", ["Twice a year.", "Due to the rain.", "No, it was moved to Friday."], "C", "tag question", "Se corrige la información: no, se movió al viernes. 'Due to' es una trampa de sonido."),
+      q("l3-12", "The quarterly report is due tomorrow, isn't it?", ["No, it was moved to Friday.", "Due to the rain.", "Twice a year."], "A", "tag question", "Se corrige la información: no, se movió al viernes. 'Due to' es una trampa de sonido."),
       q("l3-13", "How many people are coming to the workshop?", ["Around forty, I think.", "It's in the workshop.", "They're coming by bus."], "A", "WH: how many", "'How many' pide una cantidad. 'By bus' respondería 'how are they coming?'."),
       q("l3-14", "Let's take a short break before we continue.", ["It broke yesterday.", "Good idea. I could use some coffee.", "We continued to the end."], "B", "sugerencia", "'Let's…' es una sugerencia: se acepta o se rechaza."),
       q("l3-15", "Didn't Mr. Lee approve the new design?", ["He hasn't seen it yet.", "Yes, the sign is new.", "A design firm."], "A", "pregunta negativa", "No la ha aprobado porque todavía no la ha visto."),

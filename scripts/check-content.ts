@@ -90,14 +90,16 @@ function checkEtsDistribution(test: Test) {
   }
 }
 
-/** EV-05: la clave no debe tener ciclos (ABCD ABCD ABCD) ni rachas largas de la misma letra. */
+/** EV-05: la clave no debe tener ciclos (AB AB AB, ABC ABC ABC, ABCD ABCD ABCD) ni rachas largas de la misma letra. */
 function checkAnswerPatterns(test: Test) {
   const key = test.sets.flatMap((s) => s.questions.map((q) => q.answer)).join("");
-  for (let i = 0; i + 12 <= key.length; i++) {
-    const chunk = key.slice(i, i + 4);
-    if (new Set(chunk).size === 4 && key.slice(i, i + 12) === chunk.repeat(3)) {
-      fail(`${test.id} (EV-05): ciclo ${chunk} repetido 3 veces desde la pregunta ${i + 1}`);
-      break;
+  for (const k of [2, 3, 4]) {
+    for (let i = 0; i + 3 * k <= key.length; i++) {
+      const chunk = key.slice(i, i + k);
+      if (new Set(chunk).size === k && key.slice(i, i + 3 * k) === chunk.repeat(3)) {
+        fail(`${test.id} (EV-05): ciclo ${chunk} repetido 3 veces desde la pregunta ${i + 1}`);
+        break;
+      }
     }
   }
   const run = key.match(/(.)\1{4,}/);

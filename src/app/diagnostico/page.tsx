@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CirclePlay } from "lucide-react";
 
@@ -17,14 +17,30 @@ import type { Part } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 type Stage = "intro" | "run" | "between" | "report";
+const DIAG_KEY = "toeic-prep:diag";
 
 /** AP-01 · Diagnóstico de 50 preguntas nuevas con reporte por parte y dos prioridades. */
 export default function DiagnosticoPage() {
   const [stage, setStage] = useState<Stage>("intro");
   const [index, setIndex] = useState(0);
   const [done, setDone] = useState<SectionDone[]>([]);
-  const [sessionId] = useState(newSessionId);
+  const [sessionId, setSessionId] = useState(newSessionId);
   const doneRef = useRef<SectionDone[]>([]);
+
+  // Se puede hacer Listening un día y Reading otro (para planes de 20 minutos)
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem(DIAG_KEY) ?? "null") as { sessionId: string; done: SectionDone[] } | null;
+      if (saved?.done?.length === 1) {
+        doneRef.current = saved.done;
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- lectura única del almacenamiento local
+        setDone(saved.done);
+        setSessionId(saved.sessionId);
+      }
+    } catch {
+      /* sin almacenamiento */
+    }
+  }, []);
 
   const finish = useCallback(
     (d: SectionDone) => {
@@ -74,7 +90,14 @@ export default function DiagnosticoPage() {
           correctIds
         );
       }
-      if (d.testId === diagnosticTests[0].id) {
+      try {
+        if (doneRef.current.length < diagnosticTests.length)
+          window.localStorage.setItem(DIAG_KEY, JSON.stringify({ sessionId, done: doneRef.current }));
+        else window.localStorage.removeItem(DIAG_KEY);
+      } catch {
+        /* sin almacenamiento */
+      }
+      if (doneRef.current.length < diagnosticTests.length) {
         setStage("between");
       } else {
         setStage("report");
@@ -133,6 +156,12 @@ export default function DiagnosticoPage() {
         >
           Empezar Reading
         </Button>
+        <p className="text-sm text-muted-foreground">
+          ¿No te alcanza el tiempo hoy? Tu Listening queda guardado.{" "}
+          <Link href="/mi-preparacion/" className="font-semibold text-primary underline underline-offset-4">
+            Seguir otro día
+          </Link>
+        </p>
       </div>
     );
   }
@@ -246,9 +275,27 @@ export default function DiagnosticoPage() {
         <li>Si no sabes una respuesta, elige la que te parezca más probable y sigue.</li>
         <li>Estas preguntas no aparecen en los simulacros ni en los exámenes.</li>
       </ul>
-      <Button size="lg" onClick={() => setStage("run")}>
-        <CirclePlay /> Empezar el diagnóstico
-      </Button>
+      {done.length === 1 ? (
+        <div className="space-y-3 rounded-lg border border-primary/40 bg-primary/5 p-4">
+          <p className="font-semibold">Ya hiciste Listening. Te falta Reading: 25 preguntas en 19 minutos.</p>
+          <Button
+            size="lg"
+            onClick={() => {
+              setIndex(1);
+              setStage("run");
+            }}
+          >
+            <CirclePlay /> Hacer Reading
+          </Button>
+        </div>
+      ) : (
+        <>
+          <p className="text-sm text-muted-foreground">Si hoy tienes poco tiempo, haz Listening (unos 15 minutos) y deja Reading para otro día.</p>
+          <Button size="lg" onClick={() => setStage("run")}>
+            <CirclePlay /> Empezar el diagnóstico
+          </Button>
+        </>
+      )}
     </div>
   );
 }

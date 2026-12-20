@@ -12,7 +12,7 @@ import { PART_NAMES } from "@/lib/exam";
 import { useProgress, type Attempt } from "@/lib/progress";
 import { lessonFor, practiceFor } from "@/lib/skill-links";
 import { statusOf, useSrs } from "@/lib/srs";
-import { daysUntil, partStats, priorities, weekPlan } from "@/lib/study-plan";
+import { dayMinutes, daysUntil, partStats, priorities, weekPlan } from "@/lib/study-plan";
 import { cn } from "@/lib/utils";
 
 const MINUTES_KEY = "toeic-prep:plan-minutes";
@@ -275,7 +275,12 @@ export default function MiPreparacionPage() {
             <li key={day.date.toISOString()} className="grid gap-3 py-4 sm:grid-cols-[9rem_1fr]">
               <p className="font-semibold capitalize">
                 {i === 0 ? "Hoy" : day.date.toLocaleDateString("es", { weekday: "long" })}
-                <span className="block text-sm font-normal text-muted-foreground">{day.date.toLocaleDateString("es", { day: "numeric", month: "short" })}</span>
+                <span className="block text-sm font-normal normal-case text-muted-foreground">
+                  {day.date.toLocaleDateString("es", { day: "numeric", month: "short" })} · {dayMinutes(day)} min
+                </span>
+                {dayMinutes(day) > minutes && (
+                  <span className="mt-1 block text-xs font-normal normal-case text-destructive">Pasa de tus {minutes} min diarios</span>
+                )}
               </p>
               <ul className="space-y-2">
                 {day.tasks.map((t) => {

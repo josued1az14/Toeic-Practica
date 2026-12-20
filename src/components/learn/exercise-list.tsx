@@ -12,6 +12,7 @@ import type { Exercise } from "@/lib/types";
 import { exerciseLines, exerciseSpeakers } from "@/lib/exercise-audio";
 import { Bubble, LETTERS } from "@/components/bubble";
 import { asset } from "@/lib/asset";
+import { isScene, sceneAlt } from "@/data/scene-alts";
 import { cn } from "@/lib/utils";
 
 
@@ -50,7 +51,7 @@ function ExerciseItem({ ex, index }: { ex: Exercise; index: number }) {
         </div>
         {ex.image && (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={asset(ex.image)} alt={ex.imageAlt ?? ""} className="mx-auto w-full max-w-md rounded-xl border" />
+          <img src={asset(ex.image)} alt={isScene(ex.image) ? sceneAlt(ex.image) : (ex.imageAlt ?? "")} className="mx-auto w-full max-w-md rounded-xl border" />
         )}
         {lines && <AudioPlayer lines={lines} speakers={exerciseSpeakers(ex.id)} compact />}
         {(() => {

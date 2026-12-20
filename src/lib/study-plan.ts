@@ -118,13 +118,23 @@ export function weekPlan(state: ProgressState, minutesPerDay: number, start = ne
     m >= 110 && (daysLeft === null || daysLeft > 10) ? [mock(120)] : [hasMistakes ? mistakes(share(0.5)) : practice(a, share(0.5)), vocab(share(0.5))],
   ];
 
+  // Diagnóstico: completo si caben 35 minutos; si no, Listening un día y Reading al siguiente.
+  const did = new Set(state.attempts.map((a) => a.testId));
+  const diagL: PlanTask = { title: "Diagnóstico: Listening", detail: "25 preguntas de Part 1 a 4 con audio continuo.", minutes: 15, href: "/diagnostico/" };
+  const diagR: PlanTask = { title: "Diagnóstico: Reading", detail: "25 preguntas de Part 5 a 7 con reloj de 19 minutos.", minutes: 19, href: "/diagnostico/" };
+  const diagFull: PlanTask = { title: "Diagnóstico inicial", detail: "50 preguntas de las 7 partes para saber por dónde empezar.", minutes: 35, href: "/diagnostico/" };
+  const fresh = !state.attempts.length;
+  const pending: PlanTask[][] = fresh
+    ? m >= diagFull.minutes ? [[diagFull]] : [[diagL], [diagR]]
+    : did.has("diag-listening") && !did.has("diag-reading") ? [[diagR]] : [];
+
   return pattern.map((tasks, i) => {
     const date = new Date(start);
     date.setHours(0, 0, 0, 0);
     date.setDate(date.getDate() + i);
-    if (i === 0 && !state.attempts.length) {
-      return { date, tasks: [{ title: "Diagnóstico inicial", detail: "50 preguntas de las 7 partes para saber por dónde empezar.", minutes: 35, href: "/diagnostico/" }] };
-    }
-    return { date, tasks };
+    return { date, tasks: pending[i] ?? tasks };
   });
 }
+
+/** Minutos de un día del plan; sirve para avisar cuando un día pasa del tiempo elegido. */
+export const dayMinutes = (d: PlanDay) => d.tasks.reduce((n, t) => n + t.minutes, 0);

@@ -27,7 +27,7 @@ export const listening2: Test = {
       q("l2-9", "Would you mind closing the door?", ["It's closed on Sundays.", "The door is made of glass.", "Not at all."], "C", "petición",
         "'Would you mind…?' = ¿te molestaría…? Se acepta con 'Not at all' (no me molesta)."),
       q("l2-10", "Haven't you met Mr. Tanaka before?", ["Yes, at last year's conference.", "The meeting starts at ten.", "Before lunch, please."], "A", "pregunta negativa", "Se responde como una pregunta normal: sí, lo conoció en la conferencia."),
-      q("l2-11", "Do you want to eat lunch inside or on the patio?", ["Yes, I do.", "It's a bit too windy outside.", "A table for two."], "B", "respuesta indirecta",
+      q("l2-11", "Do you want to eat lunch inside or on the patio?", ["It's a bit too windy outside.", "Yes, I do.", "A table for two."], "A", "respuesta indirecta",
         "A una pregunta de opciones (A o B) no se responde 'Yes'. Decir que hace viento afuera implica que prefiere adentro."),
       q("l2-12", "I can't find the stapler anywhere.", ["We can meet anywhere.", "Two boxes of paper.", "Try the supply cabinet."], "C", "afirmación", "Es un problema; la respuesta lógica sugiere dónde buscar."),
       q("l2-13", "Should I send the contract by mail or e-mail?", ["E-mail would be faster.", "The male candidate.", "I signed it already."], "A", "pregunta de opciones", "Elige una de las opciones. 'Male' suena igual que 'mail': trampa de sonido."),

@@ -28,7 +28,7 @@ export const listening4: Test = {
       q("l4-10", "Can I pay with a credit card?", ["Of course, we accept all major cards.", "The total is forty dollars.", "I paid him yesterday."], "A", "sí/no", "Respuesta directa a la pregunta."),
       q("l4-11", "Are you attending the workshop on Friday or Saturday?", ["It's a woodworking shop.", "Neither, I'm afraid.", "Yes, I attended."], "B", "pregunta de opciones",
         "'Neither' (ninguno) es una respuesta válida. 'Yes' no responde a una pregunta de opciones."),
-      q("l4-12", "This printer is out of ink again.", ["I printed twenty copies.", "It's in the office.", "I'll order some more cartridges."], "C", "afirmación", "Ofrece una solución al problema."),
+      q("l4-12", "This printer is out of ink again.", ["I'll order some more cartridges.", "It's in the office.", "I printed twenty copies."], "A", "afirmación", "Ofrece una solución al problema."),
       q("l4-13", "What did the clients think of our proposal?", ["They want to discuss the budget.", "We proposed it yesterday.", "About ten pages."], "A", "respuesta indirecta", "No dice 'les gustó', pero informa su reacción: quieren hablar del presupuesto."),
       q("l4-14", "Haven't the new chairs been delivered yet?", ["Yes, I'm the chair.", "They're arriving this afternoon.", "Five chairs."], "B", "pregunta negativa", "Todavía no: llegan esta tarde. 'Chair' también significa 'presidente de un comité': trampa."),
       q("l4-15", "How often is the newsletter published?", ["On the company Web site.", "A popular newsletter.", "Once a month."], "C", "WH: how often", "'How often' pide frecuencia."),

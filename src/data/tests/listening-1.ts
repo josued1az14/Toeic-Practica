@@ -143,8 +143,8 @@ export const listening1: Test = {
         {
           id: "l1-10",
           prompt: "How often do you visit the Chicago office?",
-          options: opts("By train, usually.", "About twice a month.", "It's a large office."),
-          answer: "B",
+          options: opts("About twice a month.", "By train, usually.", "It's a large office."),
+          answer: "A",
           skill: "WH: how often",
           explanation: "'How often' pide frecuencia. 'By train' respondería 'How do you get there?'.",
         },
