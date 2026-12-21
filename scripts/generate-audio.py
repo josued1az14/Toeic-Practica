@@ -17,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import urllib.request
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
@@ -45,7 +46,7 @@ def sentences(text: str) -> list[str]:
     return [p for p in parts if p.strip()]
 
 
-def synth_chunk(jobs: list[dict], worker: int) -> int:
+def synth_chunk(jobs: list[dict], worker: int, deadline: float) -> int:
     import numpy as np
     import soundfile as sf
     from kokoro_onnx import Kokoro
@@ -55,6 +56,9 @@ def synth_chunk(jobs: list[dict], worker: int) -> int:
     with tempfile.TemporaryDirectory() as tmp:
         wav = os.path.join(tmp, f"line{worker}.wav")
         for i, job in enumerate(jobs):
+            if time.time() > deadline:
+                print(f"  proceso {worker}: se acabó el tiempo de esta publicación ({i}/{len(jobs)})", flush=True)
+                break
             voice = job["voice"]
             lang = "en-gb" if voice.startswith("b") else "en-us"
             try:
@@ -91,12 +95,17 @@ def main() -> None:
     pending = [j for j in jobs if not os.path.exists(os.path.join(CLIPS, f"{j['key']}.mp3"))]
     print(f"{len(jobs)} frases; {len(jobs) - len(pending)} ya estaban en caché; faltan {len(pending)}", flush=True)
 
+    # Primero lo más importante (exámenes), y un límite de tiempo para que la publicación nunca se quede sin audio:
+    # lo que falte se genera en la siguiente publicación, porque la caché guarda el avance.
+    pending.sort(key=lambda j: (j.get("p", 0), j["voice"], j["key"]))
+    budget = float(os.environ.get("AUDIO_BUDGET_MINUTES", "55")) * 60
+    deadline = time.time() + budget
     if pending:
         download_model()
         workers = max(1, min(4, os.cpu_count() or 2))
         chunks = [pending[w::workers] for w in range(workers)]
         with ProcessPoolExecutor(max_workers=workers) as pool:
-            futures = [pool.submit(synth_chunk, c, w) for w, c in enumerate(chunks) if c]
+            futures = [pool.submit(synth_chunk, c, w, deadline) for w, c in enumerate(chunks) if c]
             for f in as_completed(futures):
                 f.result()
 
@@ -110,8 +119,12 @@ def main() -> None:
     json.dump(sorted(available), open(os.path.join(OUT, "manifest.json"), "w"))
     size = sum(os.path.getsize(os.path.join(OUT, f"{k}.mp3")) for k in available) / 1e6
     print(f"listo: {len(available)}/{len(jobs)} MP3 en public/audio ({size:.1f} MB)", flush=True)
-    if len(available) < len(jobs) * 0.9:
-        sys.exit("faltan demasiados audios")
+    exam_keys = {j["key"] for j in jobs if j.get("p", 0) == 0}
+    missing_exam = len(exam_keys - set(available))
+    if missing_exam:
+        print(f"aviso: faltan {missing_exam} audios de examen; se completarán en la próxima publicación", flush=True)
+    if len(available) < len(jobs):
+        print(f"aviso: faltan {len(jobs) - len(available)} audios (ejercicios o vocabulario); se completarán en la próxima publicación", flush=True)
 
 
 if __name__ == "__main__":

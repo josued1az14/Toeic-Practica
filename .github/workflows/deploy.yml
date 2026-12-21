@@ -39,7 +39,8 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: .audio-cache
-          key: kokoro-audio-${{ hashFiles('audio-jobs.json', 'scripts/generate-audio.py') }}
+          # run_id: cada publicación guarda su avance aunque la lista de frases no cambie
+          key: kokoro-audio-${{ hashFiles('audio-jobs.json', 'scripts/generate-audio.py') }}-${{ github.run_id }}
           restore-keys: kokoro-audio-
       - name: Generar MP3 con Kokoro
         continue-on-error: true
