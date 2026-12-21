@@ -48,10 +48,10 @@ export const P2_VOICES: Speaker[] = [
 
 /* ---------- Instrucciones oficiales (formato) ---------- */
 export const INTRO = {
-  p1: "For each question, you will hear four statements about a picture. Select the one statement that best describes what you see in the picture.",
-  p2: "You will hear a question or statement and three responses. Select the best response to the question or statement.",
-  p3: "You will hear some conversations between two or more people. Answer three questions about what the speakers say.",
-  p4: "You will hear some talks given by a single speaker. Answer three questions about what the speaker says.",
+  p1: "Part 1. In this part of the test, each question comes with a photograph in your test book. You will hear four short statements about the photograph. Choose the statement that best describes what you see, and mark your answer on your answer sheet. The statements are not printed, and you will hear them only once.",
+  p2: "Part 2. In this part, you will hear a question or a statement, followed by three possible responses. Choose the response that best fits the question or statement, and mark it on your answer sheet. Nothing is printed in your test book, and each item is spoken only once.",
+  p3: "Part 3. In this part, you will hear short conversations between two or more people. After each conversation, you will hear three questions about it. The questions and answer choices are printed in your test book. Choose the best answer to each question and mark it on your answer sheet. The conversations are spoken only once.",
+  p4: "Part 4. In this part, you will hear short talks given by one speaker, such as announcements, messages, and reports. After each talk, you will hear three questions about it. The questions and answer choices are printed in your test book. Choose the best answer and mark it on your answer sheet. The talks are spoken only once.",
   p5: "A word or phrase is missing in each of the sentences below. Four answer choices are given below each sentence. Select the best answer to complete the sentence.",
   p6: "Read the text that follows. A word, phrase, or sentence is missing in parts of the text. Select the best answer to complete the text.",
 };

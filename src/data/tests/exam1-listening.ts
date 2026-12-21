@@ -63,9 +63,11 @@ export const exam1Listening: Test = {
     convo("e1-p3-1", [V.W_US, V.M_GB], [
       ["w", "Hi, I'm calling about the desk I ordered from your Web site last week. It arrived yesterday, but one of the legs is cracked."],
       ["m", "I'm very sorry about that. Do you have your order number?"],
-      ["w", "Yes, it's 4-5-7-1-2."],
+            ["w", "Yes, it's 4-5-7-1-2."],
+            ["m", "Let me see. Yes, here it is: the standing desk in walnut, the larger model."],
       ["m", "Thank you. I can send a replacement leg by Thursday, or we can pick up the whole desk and give you a full refund."],
       ["w", "I'd rather keep the desk. A replacement leg would be perfect."],
+      ["m", "No problem. I'll e-mail you a tracking number as soon as it ships, and you don't need to send the cracked leg back."],
     ], [
       q("e1-l-32", "Why is the woman calling?", ["To place an order", "To change a delivery address", "To ask about store hours", "To report a damaged item"], "D", "propósito", "Una pata del escritorio llegó rota."),
       q("e1-l-33", "What does the man ask for?", ["A receipt", "An order number", "A photograph", "A phone number"], "B", "detalle", "'Do you have your order number?'"),
@@ -74,6 +76,8 @@ export const exam1Listening: Test = {
     convo("e1-p3-2", [V.M_US, V.W_CA], [
       ["m", "Did you see the e-mail from facilities? They're painting our floor this weekend."],
       ["w", "Yes. They want everyone to cover their computers with plastic before leaving on Friday."],
+      ["m", "Again? They painted the third floor just last month."],
+      ["w", "I know, but this time it's our turn. The smell should be gone by Monday morning."],
       ["m", "Where do we get the plastic covers?"],
       ["w", "There's a box at the reception desk. I'll grab two for us after lunch."],
     ], [
@@ -84,7 +88,9 @@ export const exam1Listening: Test = {
     convo("e1-p3-3", [V.W_GB, V.M_US, V.M2_CA], [
       ["w", "Thanks for meeting with me. I'd like to hear how the new scheduling software is working for your teams."],
       ["m", "Honestly, it's saved us a lot of time. We used to plan shifts on paper."],
+      ["m", "Now the managers can see everyone's availability in one place, so we fill gaps much faster."],
       ["m2", "My team likes it too, but a few people still can't log in from their phones."],
+      ["m2", "They have to find a computer to check their schedules, which isn't easy when they're on the shop floor."],
       ["w", "That's useful to know. I'll ask the vendor to send someone to fix the mobile access."],
     ], [
       q("e1-l-38", "What are the speakers discussing?", ["A plan for hiring new staff", "A training budget", "The results of a customer survey", "A new piece of software"], "D", "tema", "El nuevo software de horarios."),
@@ -94,6 +100,8 @@ export const exam1Listening: Test = {
     convo("e1-p3-4", [V.M_GB, V.W_US], [
       ["m", "Excuse me, I'm looking for a gift for a coworker who's retiring. Do you have any nice pens?"],
       ["w", "Yes, our premium pens are in this case. This silver one is very popular, and we can engrave a name on it for free."],
+      ["m", "Silver would be nice. Could you put her full name on it? It's Margaret Ellis."],
+      ["w", "Of course. Just write it on this card so we get the spelling right."],
       ["m", "That's perfect. How long does the engraving take?"],
       ["w", "Usually about twenty minutes. You could do some shopping and come back."],
     ], [
@@ -103,9 +111,11 @@ export const exam1Listening: Test = {
     ]),
     convo("e1-p3-5", [V.W_AU, V.M_US], [
       ["w", "Daniel, the client from Atlas Foods just called. They want to move tomorrow's video conference from ten to two."],
+      ["w", "Apparently their director has a flight in the morning, so ten doesn't work for them anymore."],
       ["m", "Two o'clock? I'm interviewing a candidate at two."],
       ["w", "Could someone else do the interview?"],
       ["m", "Maybe Priya. She was going to join anyway. I'll ask her right now."],
+      ["w", "Good. Once you know, I'll confirm the new time with Atlas Foods."],
     ], [
       q("e1-l-44", "What change does the woman mention?", ["A new client", "A meeting location", "A product price", "A meeting time"], "D", "detalle", "La videoconferencia pasa de las 10 a las 2."),
       q("e1-l-45", "Why does the man say, \"I'm interviewing a candidate at two\"?", ["To point out a scheduling conflict", "To ask for help with questions", "To recommend a candidate", "To cancel the interview"], "A", "intención", "A esa hora ya tiene otro compromiso: hay un conflicto de horario."),
@@ -114,6 +124,8 @@ export const exam1Listening: Test = {
     convo("e1-p3-6", [V.M_CA, V.W_GB], [
       ["m", "Hello, I'd like to rent a car for three days, starting tomorrow morning."],
       ["w", "Certainly. We have compact cars and SUVs available. Compacts are forty-five dollars a day."],
+      ["m", "Does that price include insurance?"],
+      ["w", "Basic insurance is included. Full coverage costs an extra ten dollars a day."],
       ["m", "A compact is fine. I'll mostly be driving in the city."],
       ["w", "Great. I just need to see your driver's license and a credit card."],
     ], [
@@ -124,6 +136,8 @@ export const exam1Listening: Test = {
     convo("e1-p3-7", [V.W_US, V.M_AU], [
       ["w", "How's the planning for the company picnic going?"],
       ["m", "Pretty well. The park is booked and the food is ordered. I'm just worried about the weather. The forecast says it might rain."],
+      ["w", "Could we move it to the following weekend?"],
+      ["m", "Not really. Half the sales team is traveling then, and everyone wanted to come."],
       ["w", "The park has a covered pavilion, doesn't it?"],
       ["m", "It does, but it only holds about fifty people, and we're expecting eighty."],
     ], [
@@ -134,6 +148,7 @@ export const exam1Listening: Test = {
     convo("e1-p3-8", [V.M_US, V.W_CA], [
       ["m", "Hi, I'm here to see Dr. Chen for a ten-thirty appointment."],
       ["w", "Thank you. Dr. Chen is running about fifteen minutes behind this morning. Could you fill out this updated insurance form while you wait?"],
+      ["m", "Sure. I changed jobs last month, so my insurance company is different now anyway."],
       ["m", "Of course. Is there somewhere I can charge my phone?"],
       ["w", "Yes, there's an outlet next to the magazine rack."],
     ], [
@@ -144,6 +159,7 @@ export const exam1Listening: Test = {
     convo("e1-p3-9", [V.W_GB, V.M_US], [
       ["w", "The sales numbers for the new juice line came in. They're lower than we expected in supermarkets, but online sales are much stronger."],
       ["m", "Interesting. Maybe we should shift some of our advertising budget to social media."],
+      ["w", "That makes sense. Most of our online customers say they found us through social media ads."],
       ["w", "I agree. Let's put together a proposal for the marketing director."],
       ["m", "I'll pull the online numbers and send them to you this afternoon."],
     ], [
@@ -154,6 +170,8 @@ export const exam1Listening: Test = {
     convo("e1-p3-10", [V.M_GB, V.W_AU], [
       ["m", "I'm trying to book the large conference room for Friday, but the system says it's unavailable."],
       ["w", "The board is using it all day for their quarterly meeting."],
+      ["m", "All day? I didn't see that on the calendar this morning."],
+      ["w", "It was added late yesterday, after the board changed its schedule."],
       ["m", "Hmm. I have twelve visitors coming from the Seoul office."],
       ["w", "The training room on the fifth floor seats fifteen. I could check if it's free."],
     ], [
@@ -165,6 +183,8 @@ export const exam1Listening: Test = {
       ...convo("e1-p3-11", [V.W_US, V.M_CA], [
         ["w", "Hi, I'd like to buy a monthly parking pass for this garage."],
         ["m", "Sure. Which level would you like? Prices depend on how close you are to the elevator."],
+        ["w", "How far is each level from the elevator?"],
+        ["m", "There's a chart right here. Level one is next to it, and each level after that is a little farther away."],
         ["w", "I'd like to be as close as possible, but my company only reimburses up to one hundred twenty dollars."],
         ["m", "Then this level is your best option."],
       ], [
@@ -179,6 +199,8 @@ export const exam1Listening: Test = {
       ...convo("e1-p3-12", [V.M_US, V.W_GB], [
         ["m", "Are you going to the leadership workshop tomorrow?"],
         ["w", "Yes, but I have a client call in the morning, so I'll miss the first session."],
+        ["m", "Is it the Hanson Media call?"],
+        ["w", "That's right. We're finalizing their contract, and nine o'clock is the only time they can talk."],
         ["m", "That's too bad. The speaker on project planning is supposed to be excellent."],
         ["w", "I know. I'll ask if they're recording it."],
       ], [
@@ -191,8 +213,10 @@ export const exam1Listening: Test = {
     convo("e1-p3-13", [V.W_CA, V.M_GB], [
       ["w", "Mark, the new brochures just arrived from the printer, but the phone number on the back is wrong."],
       ["m", "Oh no. We have the trade show on Monday. Can the printer redo them in time?"],
+      ["w", "Luckily, the rest of the brochure looks fine. It's just one wrong digit."],
       ["w", "I called them. They can, but only if we approve the corrected file today."],
       ["m", "Send it to me now and I'll approve it right away."],
+      ["w", "Thanks. They said the new copies can be delivered to the office on Saturday morning."],
     ], [
       q("e1-l-68", "What problem does the woman mention?", ["A delivery is late.", "A trade show was canceled.", "The printer is closed.", "Some brochures contain an error."], "D", "problema", "El teléfono del reverso está mal."),
       q("e1-l-69", "What is scheduled for Monday?", ["A product launch", "A staff meeting", "A trade show", "A printer repair"], "C", "detalle", "'We have the trade show on Monday.'"),
@@ -200,49 +224,49 @@ export const exam1Listening: Test = {
     ]),
 
     talk("e1-p4-1", V.W_US,
-      "Good morning, and welcome to your first day at Lakeview Hotel. Before you start your shifts, I'll give you a quick tour of the building. We'll begin at the front desk, then visit the kitchen and the laundry room. After the tour, please go to the human resources office on the second floor to pick up your uniforms and name tags. Lunch will be provided in the staff room at noon.",
+      "Good morning, and welcome to your first day at Lakeview Hotel. My name is Sandra, and I manage the front office. Before you start your shifts, I'll give you a quick tour of the building. We'll begin at the front desk, then visit the kitchen and the laundry room. After the tour, please go to the human resources office on the second floor to pick up your uniforms and name tags. Lunch will be provided in the staff room at noon. If you have questions during the day, your supervisor's name is on the board by the staff entrance. Now, please follow me, and stay together, because the building is bigger than it looks.",
       [
         q("e1-l-71", "Who most likely are the listeners?", ["New employees", "Hotel guests", "Kitchen inspectors", "Tour guides"], "A", "identidad", "'Welcome to your first day': son empleados nuevos."),
         q("e1-l-72", "What will the listeners do first?", ["Pick up uniforms", "Take a tour", "Eat lunch", "Meet the manager"], "B", "siguiente acción", "Primero el recorrido por el edificio."),
         q("e1-l-73", "Where can the listeners get their name tags?", ["At the front desk of the hotel", "In the laundry room", "In the human resources office", "In the staff room on the first floor"], "C", "detalle", "En la oficina de recursos humanos del segundo piso."),
       ], INTRO.p4),
     talk("e1-p4-2", V.M_GB,
-      "Hello, this is Gareth from Brightway Internet. I'm returning your call about the slow connection at your office. I've checked your account, and it looks like your router is more than seven years old. That's very likely the cause of the problem. We can send you a new router free of charge, since you've been a customer for so long. Please call me back to confirm your delivery address.",
+      "Hello, this is Gareth from Brightway Internet. Thanks for your patience while we looked into this. I'm returning your call about the slow connection at your office. I've checked your account, and it looks like your router is more than seven years old. That's very likely the cause of the problem. Older routers can't handle the speed of your current plan, so even though you're paying for fast service, you aren't getting it. We can send you a new router free of charge, since you've been a customer for so long. Please call me back to confirm your delivery address. You can reach me at 555-0172 until six this evening.",
       [
         q("e1-l-74", "Why is the speaker calling?", ["To respond to a complaint", "To sell a new service", "To schedule a visit", "To request a payment"], "A", "propósito", "Devuelve la llamada sobre la conexión lenta."),
         q("e1-l-75", "What does the speaker say is causing the problem?", ["Bad weather in the area", "A bill that was not paid on time", "Too many users on the network", "An old piece of equipment"], "D", "paráfrasis", "Un router de más de siete años = equipo viejo."),
         q("e1-l-76", "Why is the new router free?", ["It is a promotion for new customers.", "The listener is a long-time customer.", "The old router is under warranty.", "The listener paid in advance."], "B", "razón", "'Since you've been a customer for so long.'"),
       ]),
     talk("e1-p4-3", V.W_AU,
-      "Attention, shoppers. The store will be closing in fifteen minutes. Please bring your final purchases to the registers at the front of the store. And don't forget, our annual winter sale begins tomorrow at eight A.M. All coats and boots will be thirty percent off, and the first hundred customers will receive a free scarf.",
+      "Attention, shoppers. Thank you for visiting Barton's Department Store this evening. The store will be closing in fifteen minutes. Please bring your final purchases to the registers at the front of the store. And don't forget, our annual winter sale begins tomorrow at eight A.M. All coats and boots will be thirty percent off, and the first hundred customers will receive a free scarf. The sale runs through Sunday. Thank you for shopping with us, and have a good night.",
       [
         q("e1-l-77", "What is the purpose of the announcement?", ["To tell customers the store will close soon", "To announce the opening of a new store", "To ask for help finding a child", "To introduce the new store manager"], "A", "propósito", "'The store will be closing in fifteen minutes.'"),
         q("e1-l-78", "What will begin tomorrow?", ["A cooking class", "A sale", "A job fair", "A renovation"], "B", "detalle", "'Our annual winter sale begins tomorrow.'"),
         q("e1-l-79", "How can customers receive a free scarf?", ["By spending fifty dollars", "By joining a club", "By buying boots", "By arriving early"], "D", "paráfrasis", "Solo los primeros cien clientes: hay que llegar temprano."),
       ]),
     talk("e1-p4-4", V.M_US,
-      "Thanks, everyone, for joining today's meeting. I have some good news. Starting next month, employees will be able to work from home two days a week. We tested this with the design team for three months, and their productivity actually went up. You'll need to agree on your remote days with your manager. Of course, everyone should still attend the Monday team meeting in person.",
+      "Thanks, everyone, for joining today's meeting. I have some good news. It's something many of you asked for in our employee survey. Starting next month, employees will be able to work from home two days a week. We tested this with the design team for three months, and their productivity actually went up. Team members also told us they spent less time commuting and more time on focused work. You'll need to agree on your remote days with your manager. Of course, everyone should still attend the Monday team meeting in person. Human resources will send out a short guide with more details by Friday.",
       [
         q("e1-l-80", "What is the speaker mainly announcing?", ["A new office", "A design contest", "A remote work policy", "A salary increase"], "C", "tema", "Podrán trabajar desde casa dos días por semana."),
         q("e1-l-81", "What does the speaker say about the design team?", ["It will move to a new floor.", "It worked more efficiently.", "It needs new members.", "It missed a deadline."], "B", "paráfrasis", "'Their productivity actually went up.'"),
         q("e1-l-82", "What must employees do on Mondays?", ["Submit their weekly reports", "Work from home", "Attend a meeting in the office", "Meet with clients outside the office"], "C", "detalle", "'Attend the Monday team meeting in person.'"),
       ]),
     talk("e1-p4-5", V.W_CA,
-      "You're listening to City Radio. Traffic is moving slowly on Highway Nine this morning because of construction near the airport exit. Two lanes are closed until about eleven o'clock. If you're heading to the airport, we recommend using River Road instead. It'll add a few minutes to your trip, but you'll avoid most of the delays. Next up, the weather.",
+      "You're listening to City Radio. It's seven thirty, and here's your morning traffic report. Traffic is moving slowly on Highway Nine this morning because of construction near the airport exit. Two lanes are closed until about eleven o'clock. Crews are repairing the road surface, and the work will continue every weekday morning this week. If you're heading to the airport, we recommend using River Road instead. It'll add a few minutes to your trip, but you'll avoid most of the delays. Next up, the weather.",
       [
         q("e1-l-83", "What is causing delays?", ["An accident", "A parade", "Bad weather", "Road work"], "D", "paráfrasis", "'Construction' = obras."),
         q("e1-l-84", "What does the speaker recommend?", ["Taking a different route", "Leaving after eleven", "Using public transportation", "Calling the airport"], "A", "sugerencia", "Usar River Road."),
         q("e1-l-85", "What will listeners hear next?", ["An interview", "Some music", "A weather report", "A sports update"], "C", "siguiente", "'Next up, the weather.'"),
       ]),
     talk("e1-p4-6", V.M_AU,
-      "Welcome to the Harbor History Museum. Our guided tour lasts about an hour. We'll start in the main hall, where you'll see a model of the original port. Please note that flash photography isn't allowed in the gallery with the old maps, because the light can damage them. At the end, you're welcome to visit our café on the top floor, which has a wonderful view of the harbor.",
+      "Welcome to the Harbor History Museum. Our guided tour lasts about an hour. Please stay with the group, and feel free to ask questions at any time. We'll start in the main hall, where you'll see a model of the original port. From there, we'll walk through the shipbuilding gallery and finish with a short film about the harbor's history. Please note that flash photography isn't allowed in the gallery with the old maps, because the light can damage them. At the end, you're welcome to visit our café on the top floor, which has a wonderful view of the harbor. Restrooms are next to the gift shop, near the main entrance.",
       [
         q("e1-l-86", "Who most likely is the speaker?", ["A museum guide", "A ship captain", "A photographer", "A café manager"], "A", "identidad", "Da la bienvenida y dirige el recorrido."),
         q("e1-l-87", "Why is flash photography not allowed in one gallery?", ["It disturbs other visitors.", "It could harm the exhibits.", "The gallery is too dark.", "The maps are for sale."], "B", "razón", "'The light can damage them.'"),
         q("e1-l-88", "What does the speaker say about the café?", ["It closes early.", "It is on the ground floor.", "It offers free coffee.", "It has a good view."], "D", "detalle", "'A wonderful view of the harbor.'"),
       ]),
     talk("e1-p4-7", V.W_GB,
-      "Hi, Mr. Ramos, it's Elena from the accounting department. I'm going through the receipts from your trip to Lima, and I can't find the one for your hotel. Without it, I'm afraid we can't reimburse that expense. Could you scan it and e-mail it to me? I need to submit all the travel claims by Thursday, so the sooner the better.",
+      "Hi, Mr. Ramos, it's Elena from the accounting department. I hope your trip went well. I'm going through the receipts from your trip to Lima, and I can't find the one for your hotel. Without it, I'm afraid we can't reimburse that expense. I checked the e-mails you sent with your other receipts, but it wasn't attached to any of them. Could you scan it and e-mail it to me? I need to submit all the travel claims by Thursday, so the sooner the better. If you can't find it, the hotel should be able to send you a copy.",
       [
         q("e1-l-89", "Why is the speaker calling?", ["To book a hotel", "To request a missing document", "To approve a trip", "To report a billing error"], "B", "propósito", "Le falta el recibo del hotel."),
         q("e1-l-90", "What does the speaker imply when she says, \"the sooner the better\"?", ["She is going on vacation.", "The hotel is closing.", "She has a deadline soon.", "The trip was too long."], "C", "intención", "Tiene que entregar todo para el jueves."),
@@ -250,7 +274,7 @@ export const exam1Listening: Test = {
       ]),
     {
       ...talk("e1-p4-8", V.M_US,
-        "Good afternoon. I'd like to review our customer survey results before we plan next quarter. As you can see, most customers are happy with our prices and product quality. However, one area scored much lower than the others, and that's where we'll focus our training next quarter. I've asked two senior staff members to lead those sessions.",
+        "Good afternoon. Thank you all for coming on such short notice. I'd like to review our customer survey results before we plan next quarter. As you can see, most customers are happy with our prices and product quality. Delivery speed is also rated fairly well, although there's still room to improve. However, one area scored much lower than the others, and that's where we'll focus our training next quarter. I've asked two senior staff members to lead those sessions. We'll survey customers again at the end of next quarter to see whether the training made a difference.",
         [
           q("e1-l-92", "What is the speaker discussing?", ["Survey results", "Sales targets", "A new product", "Hiring plans"], "A", "tema", "Los resultados de la encuesta de clientes."),
           q("e1-l-93", "Look at the graphic. What will next quarter's training focus on?", ["Price", "Product quality", "Delivery speed", "Customer support"], "D", "gráfico", "El área con el puntaje mucho más bajo: soporte al cliente (2.1)."),
@@ -261,7 +285,7 @@ export const exam1Listening: Test = {
     },
     {
       ...talk("e1-p4-9", V.W_US,
-        "Hi, team. Quick update about tomorrow's trip to the Denver plant. The bus will leave from the north entrance, not the main entrance as I said yesterday. Also, our tour of the plant was moved one hour later than the time on your schedule, so we'll have lunch before the tour instead of after. Please bring your safety glasses.",
+        "Hi, team. Quick update about tomorrow's trip to the Denver plant. Please arrive a few minutes early so we can leave on time. The drive should take about two hours. The bus will leave from the north entrance, not the main entrance as I said yesterday. Also, our tour of the plant was moved one hour later than the time on your schedule, so we'll have lunch before the tour instead of after. Please bring your safety glasses. The plant manager will meet us at the visitor center and give a short safety talk before we go inside.",
         [
           q("e1-l-95", "Where will the bus leave from?", ["The main entrance", "The parking garage", "The Denver plant", "The north entrance"], "D", "detalle", "'From the north entrance, not the main entrance.'"),
           q("e1-l-96", "Look at the graphic. What time will the plant tour begin?", ["10:00", "11:00", "12:00", "1:00"], "D", "gráfico", "En el horario la visita es a las 12:00; se movió una hora después: 1:00."),
@@ -270,7 +294,7 @@ export const exam1Listening: Test = {
       passages: [psg("Graphic", "| Time | Activity\n| 8:00 | Bus leaves\n| 10:00 | Arrive at plant\n| 12:00 | Plant tour\n| 1:00 | Lunch", ["Denver Plant Visit"])],
     },
     talk("e1-p4-10", V.M_CA,
-      "And now for local business news. Greenfield Bakery, a family business that opened forty years ago on Main Street, announced today that it will open a second location near the university next spring. The owners say the new shop will have a larger seating area and will stay open until midnight to serve students. They're also hiring about twenty part-time workers.",
+      "And now for local business news. A well-known neighborhood shop is growing. Greenfield Bakery, a family business that opened forty years ago on Main Street, announced today that it will open a second location near the university next spring. The owners say many students had asked for a place to study and eat near campus. The owners say the new shop will have a larger seating area and will stay open until midnight to serve students. They're also hiring about twenty part-time workers. Applications can be submitted at the Main Street shop or on the bakery's Web site.",
       [
         q("e1-l-98", "What is the news report about?", ["A university event", "A street closure", "A business expansion", "A cooking contest"], "C", "tema", "La panadería abrirá una segunda sucursal."),
         q("e1-l-99", "What will be different about the new location?", ["It will sell coffee only.", "It will have longer hours.", "It will be smaller.", "It will close on weekends."], "B", "detalle", "Abrirá hasta la medianoche."),

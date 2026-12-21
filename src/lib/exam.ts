@@ -42,7 +42,7 @@ export function buildPages(test: Test): ExamPage[] {
         set,
         questions,
         numbers,
-        audio: withIntro(set, gi, buildAudio(set, questions, numbers, gi)),
+        audio: withOpening(pages.length === 0 && test.section === "listening", withIntro(set, gi, buildAudio(set, questions, numbers, gi))),
         // cada página (conversación o pregunta de Part 2) suena con otras voces
         speakers: set.speakers ? assignVoices(set.speakers, `${set.id}-${gi}`) : undefined,
       });
@@ -53,11 +53,22 @@ export function buildPages(test: Test): ExamPage[] {
 
 /** Tiempo para responder después de cada pregunta, como en el examen real. */
 export const ANSWER_PAUSE = { short: 5000, group: 8000 };
+/** Silencios entre opciones habladas (Part 1 y 2) y alrededor de cada conversación o charla. */
+export const GAP = { option: 2000, beforeScript: 2000, afterScript: 2000 };
+
+/** Apertura del Listening (palabras propias, no el texto de ETS). */
+export const LISTENING_OPENING =
+  "Listening test. In this section, you will show how well you understand spoken English. The Listening section lasts about forty-five minutes and has four parts, with directions before each part. Mark all of your answers on the separate answer sheet.";
+
+function withOpening(first: boolean, audio?: AudioLine[]): AudioLine[] | undefined {
+  if (!first || !audio) return audio;
+  return [{ speaker: NARRATOR_ID, text: LISTENING_OPENING, pauseAfter: GAP.beforeScript }, ...audio];
+}
 
 /** Las instrucciones de la parte se narran al inicio de su primera página. */
 function withIntro(set: QuestionSet, groupIndex: number, audio?: AudioLine[]): AudioLine[] | undefined {
   if (!audio || !set.intro || groupIndex > 0 || set.part > 4) return audio;
-  return [{ speaker: NARRATOR_ID, text: set.intro }, ...audio];
+  return [{ speaker: NARRATOR_ID, text: set.intro, pauseAfter: GAP.beforeScript }, ...audio];
 }
 
 function buildAudio(set: QuestionSet, questions: Question[], numbers: number[], groupIndex: number): AudioLine[] | undefined {
@@ -67,7 +78,7 @@ function buildAudio(set: QuestionSet, questions: Question[], numbers: number[], 
     const q = questions[0];
     return [
       { speaker: NARRATOR_ID, text: `Number ${numbers[0]}. Look at the picture marked number ${numbers[0]} in your test book.` },
-      ...q.options.map((o, i, all) => ({ speaker: voice, text: `${o.id}. ${o.text}`, ...(i === all.length - 1 ? { pauseAfter: ANSWER_PAUSE.short } : {}) })),
+      ...q.options.map((o, i, all) => ({ speaker: voice, text: `${o.id}. ${o.text}`, pauseAfter: i === all.length - 1 ? ANSWER_PAUSE.short : GAP.option })),
     ];
   }
   if (set.part === 2) {
@@ -78,8 +89,8 @@ function buildAudio(set: QuestionSet, questions: Question[], numbers: number[], 
     const q = questions[0];
     return [
       { speaker: NARRATOR_ID, text: `Number ${numbers[0]}.` },
-      { speaker: asker, text: q.prompt ?? "" },
-      ...q.options.map((o, i, all) => ({ speaker: responder, text: `${o.id}. ${o.text}`, ...(i === all.length - 1 ? { pauseAfter: ANSWER_PAUSE.short } : {}) })),
+      { speaker: asker, text: q.prompt ?? "", pauseAfter: GAP.option },
+      ...q.options.map((o, i, all) => ({ speaker: responder, text: `${o.id}. ${o.text}`, pauseAfter: i === all.length - 1 ? ANSWER_PAUSE.short : GAP.option })),
     ];
   }
   if ((set.part === 3 || set.part === 4) && set.script) {
@@ -88,8 +99,9 @@ function buildAudio(set: QuestionSet, questions: Question[], numbers: number[], 
       {
         speaker: NARRATOR_ID,
         text: `Questions ${numbers[0]} through ${numbers[numbers.length - 1]} refer to the following ${kind}.`,
+        pauseAfter: GAP.beforeScript,
       },
-      ...set.script,
+      ...set.script.map((l, i, all) => (i === all.length - 1 ? { ...l, pauseAfter: GAP.afterScript } : l)),
       // El narrador lee cada pregunta y deja 8 segundos para responder (como ETS).
       ...questions.map((q, i) => ({ speaker: NARRATOR_ID, text: `Number ${numbers[i]}. ${q.prompt ?? ""}`.trim(), pauseAfter: ANSWER_PAUSE.group })),
     ];
