@@ -1,22 +1,102 @@
 [
-  { "paso": 1, "titulo": "Preparar herramientas, plantillas y controles", "estado": "hecho" },
-  { "paso": 2, "titulo": "Examen 3 (200 preguntas)", "estado": "pendiente" },
-  { "paso": 3, "titulo": "Examen 4 (200 preguntas)", "estado": "pendiente" },
-  { "paso": 4, "titulo": "Examen 5 (200 preguntas)", "estado": "pendiente" },
-  { "paso": 5, "titulo": "Examen 6 (200 preguntas)", "estado": "pendiente" },
-  { "paso": 6, "titulo": "Examen 7 (200 preguntas)", "estado": "pendiente" },
-  { "paso": 7, "titulo": "Examen 8 (200 preguntas)", "estado": "pendiente" },
-  { "paso": 8, "titulo": "Examen 9 (200 preguntas)", "estado": "pendiente" },
-  { "paso": 9, "titulo": "Examen 10 (200 preguntas)", "estado": "pendiente" },
-  { "paso": 10, "titulo": "Vocabulario, lote 1 (~460 palabras)", "estado": "pendiente" },
-  { "paso": 11, "titulo": "Vocabulario, lote 2 (~460 palabras)", "estado": "pendiente" },
-  { "paso": 12, "titulo": "Vocabulario, lote 3 (~460 palabras)", "estado": "pendiente" },
-  { "paso": 13, "titulo": "Vocabulario, lote 4 (~460 palabras)", "estado": "pendiente" },
-  { "paso": 14, "titulo": "Vocabulario, lote 5 (~460 palabras)", "estado": "pendiente" },
-  { "paso": 15, "titulo": "Ejercicios, lote 1 (~250)", "estado": "pendiente" },
-  { "paso": 16, "titulo": "Ejercicios, lote 2 (~250)", "estado": "pendiente" },
-  { "paso": 17, "titulo": "Ejercicios, lote 3 (~250)", "estado": "pendiente" },
-  { "paso": 18, "titulo": "Ejercicios, lote 4 (~250)", "estado": "pendiente" },
-  { "paso": 19, "titulo": "Ejercicios, lote 5 (~250)", "estado": "pendiente" },
-  { "paso": 20, "titulo": "Cierre: revisión general, accesibilidad, actas y PDF final", "estado": "pendiente" }
+  {
+    "paso": 1,
+    "titulo": "Preparar herramientas, plantillas y controles",
+    "estado": "hecho"
+  },
+  {
+    "paso": 2,
+    "titulo": "Examen 3 (200 preguntas)",
+    "estado": "hecho"
+  },
+  {
+    "paso": 3,
+    "titulo": "Examen 4 (200 preguntas)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 4,
+    "titulo": "Examen 5 (200 preguntas)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 5,
+    "titulo": "Examen 6 (200 preguntas)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 6,
+    "titulo": "Examen 7 (200 preguntas)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 7,
+    "titulo": "Examen 8 (200 preguntas)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 8,
+    "titulo": "Examen 9 (200 preguntas)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 9,
+    "titulo": "Examen 10 (200 preguntas)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 10,
+    "titulo": "Vocabulario, lote 1 (~460 palabras)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 11,
+    "titulo": "Vocabulario, lote 2 (~460 palabras)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 12,
+    "titulo": "Vocabulario, lote 3 (~460 palabras)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 13,
+    "titulo": "Vocabulario, lote 4 (~460 palabras)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 14,
+    "titulo": "Vocabulario, lote 5 (~460 palabras)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 15,
+    "titulo": "Ejercicios, lote 1 (~250)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 16,
+    "titulo": "Ejercicios, lote 2 (~250)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 17,
+    "titulo": "Ejercicios, lote 3 (~250)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 18,
+    "titulo": "Ejercicios, lote 4 (~250)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 19,
+    "titulo": "Ejercicios, lote 5 (~250)",
+    "estado": "pendiente"
+  },
+  {
+    "paso": 20,
+    "titulo": "Cierre: revisión general, accesibilidad, actas y PDF final",
+    "estado": "pendiente"
+  }
 ]

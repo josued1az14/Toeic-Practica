@@ -4,8 +4,8 @@ Generado con `npm run report` el 2026-12-21. No se edita a mano.
 
 | Contenido | Ahora | Meta | Avance |
 | --- | ---: | ---: | --- |
-| Exámenes independientes de 200 | 2 | 10 | ████░░░░░░░░░░░░░░░░ 20 % |
-| Preguntas de examen inéditas | 400 | 2,000 | ████░░░░░░░░░░░░░░░░ 20 % |
+| Exámenes independientes de 200 | 3 | 10 | ██████░░░░░░░░░░░░░░ 30 % |
+| Preguntas de examen inéditas | 600 | 2,000 | ██████░░░░░░░░░░░░░░ 30 % |
 | Palabras de vocabulario (sin repetir) | 673 | 3,000 | ████░░░░░░░░░░░░░░░░ 22 % |
 | Ejercicios (lecciones y práctica) | 232 | 1,500 | ███░░░░░░░░░░░░░░░░░ 15 % |
 | Ejercicios con habilidad (para errores) | 0 | 1,250 | ░░░░░░░░░░░░░░░░░░░░ 0 % |
@@ -13,7 +13,7 @@ Generado con `npm run report` el 2026-12-21. No se edita a mano.
 ## Pasos
 
 - ✅ **Paso 1.** Preparar herramientas, plantillas y controles
-- ⬜ **Paso 2.** Examen 3 (200 preguntas)
+- ✅ **Paso 2.** Examen 3 (200 preguntas)
 - ⬜ **Paso 3.** Examen 4 (200 preguntas)
 - ⬜ **Paso 4.** Examen 5 (200 preguntas)
 - ⬜ **Paso 5.** Examen 6 (200 preguntas)

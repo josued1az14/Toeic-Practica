@@ -11,4 +11,4 @@ for i in $(seq 1 40); do
   case "$s" in completed*) break;; esac; sleep 8
 done
 echo "run $RID: $s"
-git pull -q
+git pull --rebase -q
