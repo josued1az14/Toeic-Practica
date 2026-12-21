@@ -558,6 +558,87 @@ fit-out|n|acondicionamiento (de un local)|The fit-out of the new store will take
 `,
     },
     {
+      slug: "palabras-avanzadas",
+      title: "Palabras avanzadas (puntaje 800+)",
+      words: `
+abundant|adj|abundante|The region has abundant natural resources for farming.
+accelerate|v|acelerar|The new machines will accelerate production at the plant.
+accumulate|v|acumular|Unused vacation days accumulate until the end of the year.
+adhere to|ph|apegarse a|All drivers must adhere to the company's safety rules.
+adjacent|adj|contiguo, adyacente|The parking lot is adjacent to the main building.
+advocate|v|abogar por, defender|The union advocates better working hours for nurses.
+aggregate|adj|total, global|The aggregate sales of all branches reached $5 million.
+allocate funds|ph|asignar fondos|The council will allocate funds for a new library.
+amend|v|enmendar, modificar|The board voted to amend the travel policy.
+ample|adj|amplio, más que suficiente|There is ample parking behind the conference center.
+attain|v|alcanzar, lograr|The team attained its sales goal two months early.
+augment|v|aumentar, complementar|We hired consultants to augment our design team.
+backlog|n|trabajo acumulado, pedidos pendientes|The factory has a backlog of orders after the holidays.
+bolster|v|reforzar|The new product line will bolster our position in Asia.
+candid|adj|franco, sincero|Thank you for your candid feedback on the proposal.
+capitalize on|ph|aprovechar|The store capitalized on the holiday rush with longer hours.
+cautious|adj|cauteloso|Investors are cautious about the new market.
+coincide|v|coincidir|The sale will coincide with the opening of the new mall.
+commensurate|adj|acorde, proporcional|Salary will be commensurate with experience.
+compile|v|recopilar|Please compile the survey results into one report.
+concise summary|n|resumen conciso|Begin the report with a concise summary of the findings.
+concur|v|estar de acuerdo|The directors concur that the plan needs more time.
+contingency plan|n|plan de contingencia|We prepared a contingency plan in case the supplier is late.
+curtail|v|recortar, restringir|The company curtailed travel to save money this year.
+defer|v|aplazar|The committee decided to defer its decision until May.
+deteriorate|v|deteriorarse|The old bridge has deteriorated over the years.
+diminish|v|disminuir|Demand for printed maps has diminished sharply.
+disburse|v|desembolsar|The grant money will be disbursed in two payments.
+discretion|n|discreción, criterio|Bonuses are paid at the manager's discretion.
+dispatch a technician|ph|enviar a un técnico|We will dispatch a technician to your office this afternoon.
+diversify|v|diversificar|The farm diversified by adding a small shop and café.
+dwindle|v|menguar|Ticket sales dwindled after the first week.
+earmark|v|destinar (fondos)|The money has been earmarked for new computers.
+elicit|v|obtener, suscitar|The survey was designed to elicit honest opinions.
+endeavor|n|esfuerzo, empresa|We wish you success in all your future endeavors.
+entail|v|implicar|The new role will entail some travel abroad.
+expedient|adj|conveniente, práctico|Hiring a temporary worker was the most expedient solution.
+fluctuation|n|fluctuación|Fluctuations in fuel prices affect our delivery costs.
+forthcoming|adj|próximo; disponible|More details will be announced in a forthcoming newsletter.
+foster|v|fomentar|The program fosters cooperation between departments.
+garner|v|obtener, reunir|The campaign garnered a lot of attention online.
+impending|adj|inminente|Staff were informed about the impending move.
+inaugurate|v|inaugurar|The mayor will inaugurate the new bridge on Monday.
+incentive|n|incentivo|The company offers incentives for reaching sales targets.
+incur|v|incurrir en (costos)|Customers will incur a fee for late payments.
+indispensable|adj|indispensable|Her experience made her indispensable to the team.
+inquire about|ph|informarse sobre|Several callers inquired about the job openings.
+itemize|v|detallar (por partidas)|Please itemize all expenses on the form.
+lapse|v|caducar, vencer|Your membership will lapse if it is not renewed.
+lucrative contract|n|contrato lucrativo|The firm won a lucrative contract with the city.
+mediate|v|mediar|An outside expert was hired to mediate the dispute.
+mitigate|v|mitigar|The new procedures will mitigate the risk of accidents.
+noteworthy|adj|digno de mención|The report highlights several noteworthy trends.
+obligatory|adj|obligatorio|Safety training is obligatory for all new workers.
+oversee a project|ph|supervisar un proyecto|Ms. Abe will oversee a project in the Lima office.
+paramount|adj|primordial|Customer safety is paramount in our business.
+pertinent|adj|pertinente|Please include all pertinent information in your request.
+predecessor|n|predecesor|The new manager praised the work of her predecessor.
+proficiency|n|dominio, competencia|The job requires proficiency in Spanish.
+prospective client|n|cliente potencial|We met a prospective client at the trade show.
+proximity|n|cercanía|The hotel's proximity to the airport is a big advantage.
+quarterly earnings|n|ganancias trimestrales|Quarterly earnings will be announced on Thursday.
+rectify|v|rectificar, corregir|We will rectify the error on your invoice immediately.
+reimbursable|adj|reembolsable|Only travel costs with receipts are reimbursable.
+remittance|n|remesa, pago enviado|Please include the invoice number with your remittance.
+replenish|v|reabastecer|Staff replenish the shelves every evening.
+scrutinize|v|examinar minuciosamente|The auditors scrutinized every receipt from the trip.
+solicit|v|solicitar|The city is soliciting bids for the new park.
+stipulate|v|estipular|The contract stipulates payment within thirty days.
+streamlined process|n|proceso simplificado|The streamlined process cut waiting times in half.
+substantiate|v|fundamentar, comprobar|Please substantiate your claim with receipts.
+tentatively|adv|provisionalmente|The meeting is tentatively scheduled for May 3.
+impede|v|impedir, dificultar|Bad weather impeded the construction work.
+scrupulous|adj|escrupuloso|The accountant is scrupulous about every detail.
+waive a fee|ph|exonerar de un cargo|The bank agreed to waive a fee for late payment.
+`,
+    },
+    {
       slug: "expresiones-trabajo",
       title: "Expresiones del día a día en el trabajo",
       words: `

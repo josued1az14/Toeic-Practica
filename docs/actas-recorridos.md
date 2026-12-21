@@ -80,4 +80,14 @@ Recorrido automático: Listening avanza solo por las 100 preguntas (0 clics), Re
 
 ## Vocabulario (pasos 10–14)
 
-2,627 palabras en 63 temas, cada una con tipo, significado y un ejemplo de al menos seis palabras que usa la palabra; sin repetidas en todo el sitio (check-content). La página de vocabulario ahora usa un selector de tema y un buscador en todos los temas, porque 63 pestañas ya no cabían. Revisado en vista móvil: selector, tarjetas y búsqueda funcionan sin errores.
+2,627 palabras en 63 temas (2,702 en 64 temas tras el cierre; 3,007 términos distintos contando las listas), cada una con tipo, significado y un ejemplo de al menos seis palabras que usa la palabra; sin repetidas en todo el sitio (check-content). La página de vocabulario ahora usa un selector de tema y un buscador en todos los temas, porque 63 pestañas ya no cabían. Revisado en vista móvil: selector, tarjetas y búsqueda funcionan sin errores.
+
+## Ejercicios (pasos 15–19 y cierre)
+
+1,324 ejercicios nuevos en el banco (cinco lotes de 250 y uno de 74 para habilidades que no tenían práctica), todos con la misma etiqueta de habilidad que usan los exámenes. Total en la web: 1,556 ejercicios (1,441 en Práctica). check-content: sin opciones repetidas, sin respuesta delatada por la longitud, explicaciones sin citar letras y sin frases compartidas con exámenes, simulacros ni lecciones. Cobertura del enlace «ejercicios nuevos» tras un error: Part 2 303/306, Part 3 460/462, Part 4 350/360, Part 5 368/368, Part 6 192/192, Part 7 637/640 preguntas de examen tienen ejercicios de su misma habilidad; Part 1 usa los 16 ejercicios con foto, ahora etiquetados como «fotografía: acción» o «fotografía: estado».
+
+## Cierre (paso 20, 21 dic 2026)
+
+- Exámenes: 10 independientes, 2,000 preguntas; auditoría automática con 0 señales. Listening de 43.2 a 46.0 min en todos, sin audios faltantes.
+- Accesibilidad: revisión automática de 15 páginas en tema claro y oscuro a 390 px (imágenes con texto alternativo, controles con nombre, campos con etiqueta, un solo h1 por página). Se corrigió el interruptor de voces naturales, que no tenía nombre accesible. Sin errores de JavaScript.
+- Pendiente humano: escuchar los audios, probar en iPhone/Android y con lector de pantalla, segunda revisión independiente de las preguntas y validación del puntaje (ver «Informe final»).

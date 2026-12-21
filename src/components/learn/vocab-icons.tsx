@@ -56,7 +56,7 @@ const TOPIC_ICON: Record<string, LucideIcon> = {
   carrera: Briefcase, presentaciones: Mic, "compras-proveedores": Receipt, "comercio-exterior": Map, "espacios-trabajo": Building2,
   "viajes-negocios": Luggage, "familias-palabras": Languages, "servicios-profesionales": Handshake, "autos-talleres": Wrench,
   turismo: Map, "marketing-digital": Megaphone, hogar: Sofa, "expresiones-trabajo": Briefcase, "reuniones-virtuales": Laptop,
-  contabilidad: Calculator, "celebraciones-oficina": Award, "locales-comerciales": Building2,
+  contabilidad: Calculator, "celebraciones-oficina": Award, "locales-comerciales": Building2, "palabras-avanzadas": Award,
 };
 
 /** "promote" aparece en dos temas: en marketing significa promocionar. */
