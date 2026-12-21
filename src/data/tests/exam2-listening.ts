@@ -78,6 +78,7 @@ export const exam2Listening: Test = {
       ["m", "I have. You just take a photo of the receipt and it fills in the form automatically."],
       ["w", "Even the date and the amount?"],
       ["m", "Yes, and it reads the name of the store too. I've used it for all my receipts this week."],
+      ["w", "That would save me a lot of time at the end of each month."],
       ["w", "That sounds much faster. Does it work with receipts in other currencies?"],
       ["m", "Yes, it converts them. But you still have to choose the project code yourself."],
       ["w", "That's easy enough. I'll download it this afternoon."],
@@ -150,7 +151,7 @@ export const exam2Listening: Test = {
     convo("e2-p3-8", [V.W_GB, V.M_US], [
       ["w", "Hi, I bought this jacket here last week, and I'd like to exchange it for a larger size."],
       ["m", "Of course. Do you have the receipt?"],
-      ["w", "I don't, sorry. But I paid with my credit card."],
+      ["w", "I don't, sorry. I think I threw it away, because I didn't expect to bring the jacket back. But I paid with my credit card."],
       ["m", "Do you have the card with you?"],
       ["w", "Yes, here it is."],
       ["m", "That's fine. I can look up the purchase with your card. Let me check if we have a large in stock."],
@@ -164,6 +165,7 @@ export const exam2Listening: Test = {
       ["w", "What's wrong with them?"],
       ["m", "Nothing illegal, of course, but they're much stricter than what we usually accept."],
       ["m", "They want payment within fifteen days. We normally pay suppliers within forty-five."],
+      ["w", "Fifteen days would be very difficult for our accounting team."],
       ["w", "Let's ask for thirty. That's a fair compromise. Can you draft a reply?"],
       ["m", "Sure. I'll have it ready before lunch so you can look at it first."],
     ], [
@@ -231,7 +233,7 @@ export const exam2Listening: Test = {
     ]),
 
     talk("e2-p4-1", V.M_CA,
-      "Good evening, passengers. This is your captain speaking. We've just been told by air traffic control that there will be a twenty-minute delay before we can take off, due to heavy traffic at the airport. We apologize for the wait. Please keep your seat belts fastened while we remain at the gate. In the meantime, the cabin crew will come through the cabin with complimentary drinks. We still expect to arrive in Vancouver close to our scheduled time. The weather in Vancouver is clear, with a temperature of twelve degrees. Thank you for your patience.",
+      "Good evening, passengers. This is your captain speaking. We've just been told by air traffic control that there will be a twenty-minute delay before we can take off, due to heavy traffic at the airport. We apologize for the wait. Please keep your seat belts fastened while we remain at the gate. We'll update you as soon as we receive our departure time. In the meantime, the cabin crew will come through the cabin with complimentary drinks. We still expect to arrive in Vancouver close to our scheduled time. The weather in Vancouver is clear, with a temperature of twelve degrees. Thank you for your patience.",
       [
         q("e2-l-71", "Where is the announcement being made?", ["At a train station", "On an airplane", "On a bus", "At a hotel"], "B", "lugar", "Habla el capitán a los pasajeros antes de despegar."),
         q("e2-l-72", "What is the reason for the delay?", ["Airport congestion", "Bad weather", "A mechanical problem", "A missing passenger"], "A", "paráfrasis", "'Heavy traffic at the airport' = congestión."),
@@ -259,14 +261,14 @@ export const exam2Listening: Test = {
         q("e2-l-82", "What is available at all times?", ["The branch office", "Free parking", "A card service line", "Loan applications"], "C", "paráfrasis", "'Twenty-four-hour service line.'"),
       ]),
     talk("e2-p4-5", V.M_GB,
-      "Hello, everyone, and thank you for coming to this cooking demonstration. Today I'll show you how to prepare three quick dinners using fresh, local vegetables. Each recipe takes less than thirty minutes. All the vegetables come from farms within fifty kilometers of this market, and most were picked yesterday. At the end, you'll be able to taste each dish. Recipe cards are on the table by the door, so please take one before you leave. If you have questions while I'm cooking, just raise your hand.",
+      "Hello, everyone, and thank you for coming to this cooking demonstration. Today I'll show you how to prepare three quick dinners using fresh, local vegetables. They're perfect for busy weeknights when you don't have much time. Each recipe takes less than thirty minutes. All the vegetables come from farms within fifty kilometers of this market, and most were picked yesterday. At the end, you'll be able to taste each dish. Recipe cards are on the table by the door, so please take one before you leave. If you have questions while I'm cooking, just raise your hand.",
       [
         q("e2-l-83", "Who most likely is the speaker?", ["A chef", "A farmer", "A food critic", "A store manager"], "A", "identidad", "Hace una demostración de cocina."),
         q("e2-l-84", "What does the speaker say about the recipes?", ["They are from France.", "They use meat.", "They are for desserts.", "They are quick to make."], "D", "paráfrasis", "Menos de 30 minutos = rápidas."),
         q("e2-l-85", "What are listeners encouraged to take?", ["A vegetable", "A coupon", "A recipe card", "A brochure about the farm"], "C", "detalle", "'Recipe cards are on the table by the door.'"),
       ]),
     talk("e2-p4-6", V.W_US,
-      "Good morning. Before we begin today's tour of the factory, I need to go over a few safety rules. The tour will take about forty minutes, and we'll end in the shipping area. Please stay inside the yellow lines on the floor at all times. Hard hats must be worn in the production area, and you'll find them in the bins on your right. And finally, no photographs, please. Some of our equipment designs are confidential. Now, let's start with the assembly line.",
+      "Good morning. Before we begin today's tour of the factory, I need to go over a few safety rules. The tour will take about forty minutes, and we'll end in the shipping area. Please stay inside the yellow lines on the floor at all times. Our team has worked here for twenty years without a serious accident, and we'd like to keep it that way. Hard hats must be worn in the production area, and you'll find them in the bins on your right. And finally, no photographs, please. Some of our equipment designs are confidential. Now, let's start with the assembly line.",
       [
         q("e2-l-86", "Where are the listeners?", ["In a factory", "In a museum", "At a construction site", "At a photo studio"], "A", "lugar", "Recorrido por la fábrica."),
         q("e2-l-87", "What are listeners asked to wear?", ["Gloves", "Protective helmets", "Safety glasses", "Name tags"], "B", "paráfrasis", "'Hard hats' = cascos."),
