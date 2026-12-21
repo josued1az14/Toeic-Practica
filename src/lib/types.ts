@@ -112,6 +112,8 @@ export interface Exercise {
   explanation: string;
   /** Puntaje meta en Práctica (todo es nivel TOEIC): 600 directas, 785 paráfrasis y trampas, 900 inferencias y gráficos. */
   level?: 600 | 785 | 900;
+  /** Habilidad (misma etiqueta que en los exámenes): sirve para dar un ejercicio nuevo tras un error. */
+  skill?: string;
 }
 
 export interface Lesson {

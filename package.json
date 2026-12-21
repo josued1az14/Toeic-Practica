@@ -7,7 +7,10 @@
     "build": "next build",
     "start": "npx serve@latest out",
     "check:content": "tsx scripts/check-content.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "audit": "tsx scripts/audit-exams.ts",
+    "report": "tsx scripts/progress-report.ts",
+    "new-exam": "tsx scripts/new-exam.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.0",

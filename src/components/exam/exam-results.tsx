@@ -236,8 +236,8 @@ export function ExamResults({ sections, mode, sessionId, repeat, interrupted, on
                             <Link href={lesson.href} className="text-primary underline underline-offset-4">
                               {lesson.title}
                             </Link>
-                            <Link href={practiceFor(s.part)} className="text-primary underline underline-offset-4">
-                              practicar Part {s.part}
+                            <Link href={practiceFor(s.part, skill)} className="text-primary underline underline-offset-4">
+                              ejercicios nuevos
                             </Link>
                           </li>
                         );

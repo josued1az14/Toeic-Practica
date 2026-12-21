@@ -1,4 +1,5 @@
 import type { VocabTopic } from "@/lib/types";
+import { mergeBank } from "./vocab-bank";
 import { extraTopics, extraWords, parseWords } from "./vocabulary-extra";
 
 const baseTopics: VocabTopic[] = [
@@ -117,10 +118,10 @@ const baseTopics: VocabTopic[] = [
 ];
 
 /** Temas originales + palabras extra + temas nuevos. */
-export const vocabTopics: VocabTopic[] = [
+export const vocabTopics: VocabTopic[] = mergeBank([
   ...baseTopics.map((t) => ({ ...t, words: [...t.words, ...parseWords(extraWords[t.slug] ?? "")] })),
   ...extraTopics.map((t) => ({ slug: t.slug, title: t.title, words: parseWords(t.words) })),
-];
+]);
 
 /** Id estable de cada tarjeta para el repaso espaciado. */
 export const cardId = (topic: string, term: string) => `${topic}:${term}`;

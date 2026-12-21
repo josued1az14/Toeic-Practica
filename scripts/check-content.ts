@@ -14,8 +14,13 @@ import type { Test } from "../src/lib/types";
 import { lessons } from "../src/data/lessons";
 import { vocabTopics } from "../src/data/vocabulary";
 import { practiceParts } from "../src/data/practice";
+import { exerciseBatches } from "../src/data/practice-bank";
+import { vocabBatches } from "../src/data/vocab-bank";
+import { parseWords } from "../src/data/vocabulary-extra";
+import { exampleUsesTerm, exerciseSignals, norm, questionSignals } from "./lib/item-checks";
 
 const errors: string[] = [];
+let legacyWarnings = 0;
 const fail = (msg: string) => errors.push(msg);
 const ids = new Set<string>();
 const letters = ["A", "B", "C", "D"];
@@ -57,6 +62,15 @@ for (const test of checked) {
   }
   const total = Object.values(perPart).reduce((a, b) => a + b, 0);
   if (test.variant === "exam") checkEtsDistribution(test);
+  // Calidad por ítem: bloquea en exámenes independientes y diagnóstico; en los simulacros viejos solo se cuenta
+  const strict = test.variant === "exam" || test.id.startsWith("diag-");
+  for (const set of test.sets)
+    for (const q of set.questions) {
+      const sig = questionSignals(q, set);
+      if (!sig.length) continue;
+      if (strict) fail(`${q.id}: ${sig.join("; ")}`);
+      else legacyWarnings++;
+    }
   checkAnswerPatterns(test);
   console.log(`\n${test.title}: ${total} preguntas`);
   console.log("  por parte:", Object.entries(perPart).map(([p, n]) => `P${p}=${n}`).join("  "));
@@ -202,6 +216,34 @@ const lessonSlugs = new Set(lessons.map((l) => l.slug));
 for (const p of practiceParts) if (!lessonSlugs.has(p.lesson)) fail(`Práctica Part ${p.part}: la lección "${p.lesson}" no existe`);
 const practiceCount = practiceParts.reduce((n, p) => n + p.exercises.length, 0);
 console.log(`\nAprender: ${lessons.length} lecciones · Práctica: ${practiceCount} ejercicios · Total ejercicios: ${exCount} · Vocabulario: ${words} palabras`);
+
+
+// ---------- Bancos nuevos (pasos 10–19): reglas más estrictas que el contenido anterior ----------
+{
+  // Vocabulario: sin repetidos en todo el sitio, campos completos y ejemplo que use la palabra
+  const legacyTerms = new Map<string, string>();
+  for (const t of vocabTopics) for (const w of t.words) if (!legacyTerms.has(norm(w.term))) legacyTerms.set(norm(w.term), t.slug);
+  const bankTerms = new Set<string>();
+  for (const b of vocabBatches)
+    for (const t of b.topics)
+      for (const w of parseWords(t.words)) {
+        const key = norm(w.term);
+        if (!w.term || !w.pos || !w.es || !w.example) fail(`${b.id}/${t.slug}: palabra incompleta "${w.term}"`);
+        if (bankTerms.has(key)) fail(`${b.id}/${t.slug}: "${w.term}" repetida en el banco`);
+        bankTerms.add(key);
+        if (w.example && !exampleUsesTerm(w.term, w.example)) fail(`${b.id}/${t.slug}: el ejemplo de "${w.term}" no usa la palabra`);
+        if (w.example && w.example.split(/\s+/).length < 6) fail(`${b.id}/${t.slug}: ejemplo muy corto para "${w.term}"`);
+      }
+  // Ejercicios del banco: habilidad obligatoria y sin pistas de longitud
+  for (const b of exerciseBatches)
+    for (const list of Object.values(b.exercises))
+      for (const ex of list ?? []) {
+        if (!ex.skill) fail(`${ex.id}: falta la habilidad (skill)`);
+        const sig = exerciseSignals(ex);
+        if (sig.length) fail(`${ex.id}: ${sig.join("; ")}`);
+      }
+}
+console.log(`\nContenido anterior con señales de calidad (no bloquea): ${legacyWarnings}`);
 
 if (errors.length) {
   console.error(`\n✗ ${errors.length} problema(s):\n- ${errors.join("\n- ")}`);

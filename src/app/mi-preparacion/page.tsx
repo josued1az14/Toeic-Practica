@@ -334,7 +334,7 @@ export default function MiPreparacionPage() {
                     </span>
                     <span className="flex gap-4 text-sm font-semibold">
                       <Link href={l.href} className="text-primary underline underline-offset-4">Teoría</Link>
-                      <Link href={practiceFor(v.part)} className="text-primary underline underline-offset-4">Practicar</Link>
+                      <Link href={practiceFor(v.part, skill)} className="text-primary underline underline-offset-4">Practicar</Link>
                     </span>
                   </li>
                 );

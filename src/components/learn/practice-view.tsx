@@ -15,13 +15,21 @@ export function PracticeView() {
   const [part, setPart] = useState(practiceParts[0].part);
   const state = useProgress();
   const [level, setLevel] = useState<"all" | 600 | 785 | 900>("all");
-  // Enlace directo a una parte: /practica/?parte=5 (lo usa la hoja de respuestas del inicio)
+  const [skill, setSkill] = useState<string | null>(null);
+  // Enlace directo: /practica/?parte=5 (hoja de respuestas) o /practica/?parte=5&habilidad=conectores (tras un error)
   useEffect(() => {
-    const n = Number(new URLSearchParams(window.location.search).get("parte"));
+    const params = new URLSearchParams(window.location.search);
+    const n = Number(params.get("parte"));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- lectura única de la URL
     if (practiceParts.some((p) => p.part === n)) setPart(n as typeof part);
+    const h = params.get("habilidad");
+    if (h) setSkill(h);
   }, []);
   const current = practiceParts.find((p) => p.part === part) ?? practiceParts[0];
-  const visible = current.exercises.filter((e) => level === "all" || e.level === level);
+  const bySkill = skill ? current.exercises.filter((e) => e.skill === skill) : [];
+  // AP-05: primero los ejercicios de esa habilidad que aún no has resuelto
+  const freshBySkill = [...bySkill.filter((e) => !state.exercises[e.id]), ...bySkill.filter((e) => state.exercises[e.id])];
+  const visible = freshBySkill.length ? freshBySkill : current.exercises.filter((e) => level === "all" || e.level === level);
   const levelInfo = LEVELS.find((l) => l.value === level);
 
   return (
@@ -103,7 +111,18 @@ export function PracticeView() {
         </p>
       </div>
 
-      <ExerciseList key={`${current.part}-${level}`} exercises={visible} title={`${visible.length} ejercicios`} />
+      {freshBySkill.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-primary/40 bg-primary/5 p-4 text-sm">
+          <p>
+            Ejercicios nuevos de <strong>{skill}</strong>, la habilidad que fallaste: {freshBySkill.length}.
+          </p>
+          <Button size="sm" variant="outline" onClick={() => setSkill(null)}>
+            Ver toda la Part {current.part}
+          </Button>
+        </div>
+      )}
+
+      <ExerciseList key={`${current.part}-${level}-${skill ?? ""}`} exercises={visible} title={`${visible.length} ejercicios`} />
     </div>
   );
 }

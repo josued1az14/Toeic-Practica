@@ -47,7 +47,7 @@ export const diagnosticListening: Test = {
       ["m", "I saw Jin from finance at lunch. He said he'd send them this afternoon."],
       ["w", "Good. Then I'll have everything ready by tomorrow morning."],
     ], [
-      q("dg-l-14", "What are the speakers preparing for?", ["A client presentation", "A job interview", "A sales trip", "A team lunch"], "A", "tema", "La presentación del jueves."),
+      q("dg-l-14", "What are the speakers preparing for?", ["A client presentation", "An interview with a job candidate", "A sales trip", "A lunch for the whole team"], "A", "tema", "La presentación del jueves."),
       q("dg-l-15", "What is the woman waiting for?", ["A projector", "Some figures", "A client's approval", "A new laptop"], "B", "detalle", "Las cifras de ventas."),
       q("dg-l-16", "When will the woman finish her work?", ["This afternoon", "On Thursday", "Tomorrow morning", "Next week"], "C", "detalle", "'By tomorrow morning.'"),
     ]),
@@ -58,8 +58,8 @@ export const diagnosticListening: Test = {
       ["m", "Or we could each take turns watering them. That's free."],
     ], [
       q("dg-l-17", "What problem are the speakers discussing?", ["Some plants are in poor condition.", "The office is too cold.", "The cleaning crew is late.", "A contract has expired."], "A", "problema", "Las plantas se ven mal."),
-      q("dg-l-18", "What does the man say about the cleaning crew?", ["It will be replaced.", "It works at night.", "It charges too much.", "It no longer waters the plants."], "D", "paráfrasis", "Ya no está en su contrato."),
-      q("dg-l-19", "Why does the man say, \"That's free\"?", ["To accept the woman's offer", "To complain about the cost", "To point out an advantage of his idea", "To ask about a price"], "C", "intención", "Su idea no cuesta nada, a diferencia del servicio."),
+      q("dg-l-18", "What does the man say about the cleaning crew?", ["It will be replaced by a new company.", "It works at night.", "It charges more than other companies.", "It no longer waters the plants."], "D", "paráfrasis", "Ya no está en su contrato."),
+      q("dg-l-19", "Why does the man say, \"That's free\"?", ["To accept the offer the woman has made", "To complain about the cost of the plants", "To point out an advantage of his idea", "To ask about a price"], "C", "intención", "Su idea no cuesta nada, a diferencia del servicio."),
     ]),
 
     talk("dg-p4-1", V.W_AU,
@@ -67,13 +67,13 @@ export const diagnosticListening: Test = {
       [
         q("dg-l-20", "Where does the speaker most likely work?", ["At a car rental agency", "At a car repair shop", "At a gas station", "At a parking garage"], "B", "lugar", "Reparó los frenos del auto."),
         q("dg-l-21", "What did the speaker notice?", ["A broken light", "A low battery", "A worn tire", "A scratch on the door"], "C", "detalle", "Una llanta muy gastada."),
-        q("dg-l-22", "Why was the tire not replaced?", ["The listener had not approved it.", "It was out of stock.", "The shop was closing.", "It was too expensive."], "A", "razón", "'Since you didn't approve that.'"),
+        q("dg-l-22", "Why was the tire not replaced?", ["The listener had not approved it.", "The right size was out of stock.", "The shop was about to close for the day.", "It was too expensive."], "A", "razón", "'Since you didn't approve that.'"),
       ], INTRO.p4),
     talk("dg-p4-2", V.M_GB,
       "Good morning, everyone. As you know, we're moving to the new office on Fifth Avenue at the end of the month. Packing boxes will be delivered on Monday. Please label each box with your name and department. The movers will take everything on Friday afternoon, so make sure your desk is packed by noon that day.",
       [
         q("dg-l-23", "What is the main topic of the talk?", ["A new department", "An office move", "A product delivery", "A team building event"], "B", "tema", "La mudanza a la nueva oficina."),
-        q("dg-l-24", "What should listeners write on the boxes?", ["The new address", "The contents", "A box number", "Their name and department"], "D", "detalle", "Nombre y departamento."),
+        q("dg-l-24", "What should listeners write on the boxes?", ["The new address", "A list of the contents", "A number for each box", "Their name and department"], "D", "detalle", "Nombre y departamento."),
         q("dg-l-25", "By when must desks be packed?", ["Friday at noon", "Monday morning", "Friday evening", "The end of the month"], "A", "detalle", "'By noon that day' (viernes)."),
       ]),
   ],

@@ -37,7 +37,9 @@ export function lessonFor(skill: string, part: Part): { href: string; title: str
 }
 
 /** Práctica de la misma parte, con otras preguntas. */
-export const practiceFor = (part: Part) => `/practica/?parte=${part}`;
+/** Práctica de la parte; con habilidad, primero los ejercicios nuevos de esa habilidad (AP-05). */
+export const practiceFor = (part: Part, skill?: string) =>
+  `/practica/?parte=${part}${skill ? `&habilidad=${encodeURIComponent(skill)}` : ""}`;
 
 /** Tiempo de referencia por pregunta en Reading (segundos), para separar lentitud de baja precisión. */
 export const TARGET_SECONDS: Partial<Record<Part, number>> = { 5: 20, 6: 30, 7: 61 };

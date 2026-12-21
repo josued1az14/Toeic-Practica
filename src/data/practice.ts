@@ -1,4 +1,5 @@
 import type { Exercise, Part } from "@/lib/types";
+import { bankFor } from "./practice-bank";
 import { levelExercises } from "./practice-levels";
 
 /**
@@ -215,7 +216,7 @@ const baseParts: PracticePart[] = [
 /** Los ejercicios originales son meta 600; se suman los de 785 y 900 de practice-levels.ts. */
 export const practiceParts: PracticePart[] = baseParts.map((p) => ({
   ...p,
-  exercises: [...p.exercises.map((e) => ({ ...e, level: e.level ?? (600 as const) })), ...levelExercises[p.part]],
+  exercises: [...p.exercises.map((e) => ({ ...e, level: e.level ?? (600 as const) })), ...levelExercises[p.part], ...bankFor(p.part)],
 }));
 
 export const LEVELS = [
