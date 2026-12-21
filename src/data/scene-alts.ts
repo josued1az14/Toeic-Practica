@@ -26,6 +26,13 @@ const SCENES: Record<string, string> = {
   "e3-photo-4": "El vestíbulo de un edificio con un hombre, un trapeador y un letrero en el piso.",
   "e3-photo-5": "Una terraza de café con mesas, sillas y sombrillas.",
   "e3-photo-6": "Una recepción con un mostrador, un paquete, un hombre y una mujer.",
+  // Examen 4
+  "e4-photo-1": "Un jardín con un hombre, una carretilla y plantas.",
+  "e4-photo-2": "Una estación con un andén y un tren.",
+  "e4-photo-3": "Una tienda de ropa con una mujer, un saco y un espejo.",
+  "e4-photo-4": "Una biblioteca con estantes, libros y un carrito.",
+  "e4-photo-5": "Un parque con varias personas y una carpa blanca.",
+  "e4-photo-6": "Una cocina con una tabla de picar, verduras y un cuchillo.",
   // Diagnóstico
   "diag-photo-1": "Una oficina con un hombre, un escritorio y una computadora.",
   "diag-photo-2": "Un salón con sillas y un podio.",

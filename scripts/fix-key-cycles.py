@@ -2,7 +2,7 @@
 import re, sys
 STR = r'"(?:[^"\\]|\\.)*"'
 PAT = re.compile(r'q\("(?P<id>[^"]+)", (?P<prompt>undefined|' + STR + r'), \[(?P<opts>(?:' + STR + r'(?:, )?)+)\], "(?P<ans>[ABCD])"')
-NUMW = {"one","two","three","four","five","six","seven","eight","nine","ten","twelve"}
+NUMW = {"one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty","thirty","forty","fifty","sixty","hundred"}
 def fixed(prompt, opts):
     if "Look at the graphic" in prompt: return True
     t=[o[1:-1] for o in opts]
