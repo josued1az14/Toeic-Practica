@@ -7,8 +7,8 @@ Generado con `npm run report` el 2026-12-21. No se edita a mano.
 | Exámenes independientes de 200 | 10 | 10 | ████████████████████ 100 % |
 | Preguntas de examen inéditas | 2000 | 2,000 | ████████████████████ 100 % |
 | Palabras de vocabulario (sin repetir) | 2932 | 3,000 | ████████████████████ 98 % |
-| Ejercicios (lecciones y práctica) | 1232 | 1,500 | ████████████████░░░░ 82 % |
-| Ejercicios con habilidad (para errores) | 1000 | 1,250 | ████████████████░░░░ 80 % |
+| Ejercicios (lecciones y práctica) | 1482 | 1,500 | ████████████████████ 99 % |
+| Ejercicios con habilidad (para errores) | 1250 | 1,250 | ████████████████████ 100 % |
 
 ## Pasos
 
@@ -30,7 +30,7 @@ Generado con `npm run report` el 2026-12-21. No se edita a mano.
 - ✅ **Paso 16.** Ejercicios, lote 2 (~250)
 - ✅ **Paso 17.** Ejercicios, lote 3 (~250)
 - ✅ **Paso 18.** Ejercicios, lote 4 (~250)
-- ⬜ **Paso 19.** Ejercicios, lote 5 (~250)
+- ✅ **Paso 19.** Ejercicios, lote 5 (~250)
 - ⬜ **Paso 20.** Cierre: revisión general, accesibilidad, actas y PDF final
 
 ## Cómo se trabaja cada paso
