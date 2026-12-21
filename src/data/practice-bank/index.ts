@@ -1,4 +1,6 @@
 import type { Exercise, Part } from "@/lib/types";
+import { ejercicios1 } from "./lote-1";
+import { ejercicios2 } from "./lote-2";
 
 /**
  * Banco de ejercicios ampliado (pasos 15–19). Cada lote es un archivo con ejercicios por parte.
@@ -7,7 +9,7 @@ import type { Exercise, Part } from "@/lib/types";
  */
 export type ExerciseBatch = { id: string; exercises: Partial<Record<Part, Exercise[]>> };
 
-const BATCHES: ExerciseBatch[] = [];
+const BATCHES: ExerciseBatch[] = [ejercicios1, ejercicios2];
 
 export function bankFor(part: Part): Exercise[] {
   return BATCHES.flatMap((b) => b.exercises[part] ?? []);
