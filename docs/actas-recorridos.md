@@ -33,7 +33,9 @@ Medida en cada despliegue con `scripts/listening-timing.ts`: suma la duración r
 | Medición | Examen 1 | Examen 2 | Diagnóstico |
 | --- | --- | --- | --- |
 | 21 dic 2026, antes de los ajustes | 34.4 min | 34.2 min | 8.7 min |
-| Después de los ajustes | PENDIENTE | PENDIENTE | PENDIENTE |
+| 21 dic 2026, después de los ajustes | **43.5 min** (Part 1: 3.4 · Part 2: 10.1 · Part 3: 16.7 · Part 4: 13.3) | **43.2 min** (3.4 · 10.2 · 16.7 · 12.8) | 10.9 min |
+
+Los dos exámenes quedan dentro de la tolerancia de 43–47 min, sin audios faltantes y con un silencio máximo de 8 s (el tiempo para responder en Part 3 y 4).
 
 Ajustes hechos para acercarse a los 43–47 min de tolerancia interna:
 - Instrucciones de cada parte más completas y una apertura del Listening (redacción propia).
