@@ -43,7 +43,7 @@ export const exam1Listening: Test = {
       q("e1-l-14", "Would you like to sit by the window or the aisle?", ["Yes, I would.", "It's a nice view.", "The window, please."], "C", "pregunta de opciones", "Elige una de las dos opciones."),
       q("e1-l-15", "The printer on this floor is out of toner.", ["I'll order some more.", "Print two copies.", "On the fourth floor."], "A", "afirmación", "Reacciona al problema con una solución."),
       q("e1-l-16", "Which supplier did we choose for the office furniture?", ["Choose any color.", "It was delivered.", "The one with the lowest price."], "C", "WH: which", "Which pide cuál: el más barato."),
-      q("e1-l-17", "Do you know where Mr. Lopez's office is?", ["Second door on the left.", "He's on vacation this week.", "Yes, I know him well."], "A", "pregunta indirecta", "Pregunta por el lugar aunque empiece con 'Do you know'."),
+      q("e1-l-17", "Do you know where Mr. Lopez's office is?", ["Second door on the left.", "He's a very good manager.", "Yes, I know him well."], "A", "pregunta indirecta", "Pregunta por el lugar aunque empiece con 'Do you know'."),
       q("e1-l-18", "Let's take a short break before the next presentation.", ["It was broken last week.", "Good idea, I need some coffee.", "The next slide, please."], "B", "sugerencia", "Acepta la sugerencia. 'Broken' suena parecido a 'break'."),
       q("e1-l-19", "How often do you visit the Madrid branch?", ["About twice a year.", "By train.", "It opened in May."], "A", "WH: how often", "How often pide frecuencia."),
       q("e1-l-20", "Isn't the parking garage closed for repairs?", ["I parked the car.", "Only until noon.", "Close the door, please."], "B", "pregunta negativa", "Aclara: solo hasta mediodía."),
@@ -87,8 +87,8 @@ export const exam1Listening: Test = {
       ["m2", "My team likes it too, but a few people still can't log in from their phones."],
       ["w", "That's useful to know. I'll ask the vendor to send someone to fix the mobile access."],
     ], [
-      q("e1-l-38", "What are the speakers discussing?", ["A hiring plan", "A training budget", "A customer survey", "A new piece of software"], "D", "tema", "El nuevo software de horarios."),
-      q("e1-l-39", "What problem does the second man mention?", ["The software is expensive.", "Some staff cannot use it on mobile devices.", "Shifts are too long.", "The vendor is not responding."], "B", "problema", "'Can't log in from their phones' = no lo pueden usar en el celular."),
+      q("e1-l-38", "What are the speakers discussing?", ["A plan for hiring new staff", "A training budget", "The results of a customer survey", "A new piece of software"], "D", "tema", "El nuevo software de horarios."),
+      q("e1-l-39", "What problem does the second man mention?", ["The software is expensive.", "Some staff cannot use it on mobile devices.", "Some shifts are longer than planned.", "The vendor has not answered their e-mails."], "B", "problema", "'Can't log in from their phones' = no lo pueden usar en el celular."),
       q("e1-l-40", "What does the woman say she will do?", ["Hold a training session", "Cancel the contract", "Contact a vendor", "Buy new phones"], "C", "siguiente acción", "'I'll ask the vendor to send someone.'"),
     ], "Conversation with three speakers."),
     convo("e1-p3-4", [V.M_GB, V.W_US], [
@@ -148,7 +148,7 @@ export const exam1Listening: Test = {
       ["m", "I'll pull the online numbers and send them to you this afternoon."],
     ], [
       q("e1-l-56", "What are the speakers discussing?", ["Hiring new staff", "A supermarket opening", "Sales results", "Shipping costs"], "C", "tema", "Las cifras de ventas de la nueva línea de jugos."),
-      q("e1-l-57", "What does the man suggest?", ["Lowering prices", "Stopping online sales", "Opening a new store", "Changing where money is spent on ads"], "D", "paráfrasis", "Pasar parte del presupuesto de publicidad a redes sociales."),
+      q("e1-l-57", "What does the man suggest?", ["Lowering the prices of the juices", "Stopping online sales", "Opening a store near the supermarkets", "Changing where money is spent on ads"], "D", "paráfrasis", "Pasar parte del presupuesto de publicidad a redes sociales."),
       q("e1-l-58", "What will the man send this afternoon?", ["Online sales data", "A contract", "An advertisement", "A product sample"], "A", "detalle", "'I'll pull the online numbers and send them to you.'"),
     ]),
     convo("e1-p3-10", [V.M_GB, V.W_AU], [
@@ -159,7 +159,7 @@ export const exam1Listening: Test = {
     ], [
       q("e1-l-59", "What problem does the man have?", ["His computer is broken.", "His visitors are late.", "A flight was canceled.", "A room is not available."], "D", "problema", "La sala grande no está disponible."),
       q("e1-l-60", "Why does the man say, \"I have twelve visitors coming from the Seoul office\"?", ["To ask for travel advice", "To explain that he needs a large space", "To invite the woman to a meeting", "To complain about the board"], "B", "intención", "Necesita una sala para doce personas."),
-      q("e1-l-61", "What does the woman offer to do?", ["Contact the board", "Order lunch", "Check another room's availability", "Pick up the visitors"], "C", "ofrecimiento", "'I could check if it's free' (la sala de capacitación)."),
+      q("e1-l-61", "What does the woman offer to do?", ["Contact the board", "Order lunch for the visitors", "Check another room's availability", "Pick up the visitors at the airport"], "C", "ofrecimiento", "'I could check if it's free' (la sala de capacitación)."),
     ]),
     {
       ...convo("e1-p3-11", [V.W_US, V.M_CA], [
@@ -171,7 +171,7 @@ export const exam1Listening: Test = {
         q("e1-l-62", "What does the woman want to purchase?", ["A parking pass", "A bus ticket", "A gym membership", "An elevator key"], "A", "detalle", "'A monthly parking pass.'"),
         q("e1-l-63", "Look at the graphic. Which level will the woman most likely choose?", ["Level 1", "Level 2", "Level 3", "Level 4"], "B", "gráfico",
           "Quiere estar lo más cerca posible del elevador sin pasar de $120: Level 1 cuesta $150; Level 2 cuesta $115."),
-        q("e1-l-64", "Who will pay for the woman's parking?", ["Her employer", "She will pay herself.", "The garage", "A client"], "A", "inferencia", "'My company only reimburses up to $120': la empresa le devuelve el dinero."),
+        q("e1-l-64", "Who will pay for the woman's parking?", ["Her employer", "She will pay herself.", "The garage", "A client"], "A", "inferencia", "'My company only reimburses up to one hundred twenty dollars': la empresa le devuelve el dinero."),
       ]),
       passages: [psg("Graphic", "| Level | Distance to elevator | Monthly price\n| Level 1 | Next to elevator | $150\n| Level 2 | 1 minute | $115\n| Level 3 | 3 minutes | $90\n| Level 4 | 5 minutes | $70", ["Riverside Garage · Monthly Passes"])],
     },
@@ -204,19 +204,19 @@ export const exam1Listening: Test = {
       [
         q("e1-l-71", "Who most likely are the listeners?", ["New employees", "Hotel guests", "Kitchen inspectors", "Tour guides"], "A", "identidad", "'Welcome to your first day': son empleados nuevos."),
         q("e1-l-72", "What will the listeners do first?", ["Pick up uniforms", "Take a tour", "Eat lunch", "Meet the manager"], "B", "siguiente acción", "Primero el recorrido por el edificio."),
-        q("e1-l-73", "Where can the listeners get their name tags?", ["At the front desk", "In the laundry room", "In the human resources office", "In the staff room"], "C", "detalle", "En la oficina de recursos humanos del segundo piso."),
+        q("e1-l-73", "Where can the listeners get their name tags?", ["At the front desk of the hotel", "In the laundry room", "In the human resources office", "In the staff room on the first floor"], "C", "detalle", "En la oficina de recursos humanos del segundo piso."),
       ], INTRO.p4),
     talk("e1-p4-2", V.M_GB,
       "Hello, this is Gareth from Brightway Internet. I'm returning your call about the slow connection at your office. I've checked your account, and it looks like your router is more than seven years old. That's very likely the cause of the problem. We can send you a new router free of charge, since you've been a customer for so long. Please call me back to confirm your delivery address.",
       [
         q("e1-l-74", "Why is the speaker calling?", ["To respond to a complaint", "To sell a new service", "To schedule a visit", "To request a payment"], "A", "propósito", "Devuelve la llamada sobre la conexión lenta."),
-        q("e1-l-75", "What does the speaker say is causing the problem?", ["Bad weather", "An unpaid bill", "Too many users", "An old piece of equipment"], "D", "paráfrasis", "Un router de más de siete años = equipo viejo."),
+        q("e1-l-75", "What does the speaker say is causing the problem?", ["Bad weather in the area", "A bill that was not paid on time", "Too many users on the network", "An old piece of equipment"], "D", "paráfrasis", "Un router de más de siete años = equipo viejo."),
         q("e1-l-76", "Why is the new router free?", ["It is a promotion for new customers.", "The listener is a long-time customer.", "The old router is under warranty.", "The listener paid in advance."], "B", "razón", "'Since you've been a customer for so long.'"),
       ]),
     talk("e1-p4-3", V.W_AU,
       "Attention, shoppers. The store will be closing in fifteen minutes. Please bring your final purchases to the registers at the front of the store. And don't forget, our annual winter sale begins tomorrow at eight A.M. All coats and boots will be thirty percent off, and the first hundred customers will receive a free scarf.",
       [
-        q("e1-l-77", "What is the purpose of the announcement?", ["To tell customers the store will close soon", "To announce a new store", "To ask for help finding a child", "To introduce a manager"], "A", "propósito", "'The store will be closing in fifteen minutes.'"),
+        q("e1-l-77", "What is the purpose of the announcement?", ["To tell customers the store will close soon", "To announce the opening of a new store", "To ask for help finding a child", "To introduce the new store manager"], "A", "propósito", "'The store will be closing in fifteen minutes.'"),
         q("e1-l-78", "What will begin tomorrow?", ["A cooking class", "A sale", "A job fair", "A renovation"], "B", "detalle", "'Our annual winter sale begins tomorrow.'"),
         q("e1-l-79", "How can customers receive a free scarf?", ["By spending fifty dollars", "By joining a club", "By buying boots", "By arriving early"], "D", "paráfrasis", "Solo los primeros cien clientes: hay que llegar temprano."),
       ]),
@@ -225,7 +225,7 @@ export const exam1Listening: Test = {
       [
         q("e1-l-80", "What is the speaker mainly announcing?", ["A new office", "A design contest", "A remote work policy", "A salary increase"], "C", "tema", "Podrán trabajar desde casa dos días por semana."),
         q("e1-l-81", "What does the speaker say about the design team?", ["It will move to a new floor.", "It worked more efficiently.", "It needs new members.", "It missed a deadline."], "B", "paráfrasis", "'Their productivity actually went up.'"),
-        q("e1-l-82", "What must employees do on Mondays?", ["Submit reports", "Work from home", "Attend a meeting in the office", "Meet with clients"], "C", "detalle", "'Attend the Monday team meeting in person.'"),
+        q("e1-l-82", "What must employees do on Mondays?", ["Submit their weekly reports", "Work from home", "Attend a meeting in the office", "Meet with clients outside the office"], "C", "detalle", "'Attend the Monday team meeting in person.'"),
       ]),
     talk("e1-p4-5", V.W_CA,
       "You're listening to City Radio. Traffic is moving slowly on Highway Nine this morning because of construction near the airport exit. Two lanes are closed until about eleven o'clock. If you're heading to the airport, we recommend using River Road instead. It'll add a few minutes to your trip, but you'll avoid most of the delays. Next up, the weather.",

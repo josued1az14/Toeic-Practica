@@ -17,7 +17,7 @@ export const exam1Reading: Test = {
       q("e1-r-101", "Ms. Navarro ------- the quarterly report to the board last Friday.", ["presented", "presents", "has presented", "will present"], "A", "tiempos verbales", "'Last Friday' es un momento terminado → past simple."),
       q("e1-r-102", "All visitors must sign in at the front desk ------- entering the building.", ["during", "before", "until", "since"], "B", "preposiciones", "Antes de entrar: before + -ing."),
       q("e1-r-103", "The new software is ------- easier to use than the old system.", ["very", "more", "much", "most"], "C", "comparativos", "Para reforzar un comparativo se usa much: much easier."),
-      q("e1-r-104", "Please submit your expense reports ------- the end of the month.", ["at", "on", "in", "by"], "D", "preposiciones", "Fecha límite: by (a más tardar)."),
+      q("e1-r-104", "Please submit your expense reports ------- the end of the month.", ["until", "on", "in", "by"], "D", "preposiciones", "Fecha límite: by (a más tardar). Until indica duración, no límite."),
       q("e1-r-105", "The marketing team worked ------- to finish the campaign on time.", ["tirelessly", "tireless", "tiredness", "tired"], "A", "tipos de palabra", "Modifica al verbo worked → adverbio."),
       q("e1-r-106", "Mr. Okafor will be out of the office, so please contact his ------- with any questions.", ["assist", "assisted", "assistant", "assistance"], "C", "tipos de palabra", "Después del posesivo 'his' va un sustantivo de persona: assistant."),
       q("e1-r-107", "The conference room ------- for the training session tomorrow morning.", ["reserved", "has reserved", "is reserving", "has been reserved"], "D", "voz pasiva", "La sala no reserva; alguien la reservó → pasiva: has been reserved."),
@@ -31,7 +31,7 @@ export const exam1Reading: Test = {
       q("e1-r-115", "If the weather ------- good, the team lunch will be held on the terrace.", ["will be", "is", "would be", "was"], "B", "condicionales", "Primer condicional: if + presente, will en la otra parte."),
       q("e1-r-116", "Customers can return any item ------- thirty days of purchase.", ["within", "among", "between", "along"], "A", "preposiciones", "Dentro de un plazo: within thirty days."),
       q("e1-r-117", "The CEO thanked the staff for ------- hard work during the busy season.", ["they", "them", "theirs", "their"], "D", "pronombres", "Antes del sustantivo 'hard work' → posesivo: their."),
-      q("e1-r-118", "The new factory is expected to ------- production by 40 percent.", ["rise", "grow", "increase", "raise up"], "C", "vocabulario", "Increase + objeto (production). 'Rise' y 'grow' no llevan objeto aquí."),
+      q("e1-r-118", "The new factory is expected to ------- production by 40 percent.", ["rise", "arise", "increase", "raise up"], "C", "vocabulario", "Increase + objeto (production). Rise y arise no llevan objeto; raise up no se usa con cifras."),
       q("e1-r-119", "Neither the manager ------- her assistant was available for comment.", ["nor", "or", "and", "but"], "A", "conectores", "Neither... nor."),
       q("e1-r-120", "Applications will not be considered ------- they include two references.", ["whether", "unless", "despite", "because"], "B", "conectores", "No se consideran a menos que incluyan referencias: unless."),
       q("e1-r-121", "The price of the tickets ------- dinner and a guided tour.", ["include", "including", "are included", "includes"], "D", "concordancia", "El sujeto es 'the price' (singular) → includes."),
@@ -71,7 +71,7 @@ export const exam1Reading: Test = {
         "To all staff:\n\nAs part of our effort to reduce waste, the company will stop providing paper cups in the break rooms {{1}} next month. Each employee will receive a free reusable bottle with the company logo. {{2}}\n\nWe {{3}} that this small change will save more than 20,000 cups per year. Thank you for helping us make our office more {{4}}.\n\nFacilities Management",
         ["Memo"]),
       [
-        q("e1-r-139", undefined, ["begin", "began", "beginning", "begun"], "C", "preposiciones", "'Beginning next month' = a partir del próximo mes."),
+        q("e1-r-139", undefined, ["begin", "began", "beginning", "begun"], "C", "preposiciones", "Beginning next month = a partir del próximo mes; begin, began y begun no encajan antes de una fecha."),
         q("e1-r-140", undefined, ["Our coffee machine is broken.", "Paper is made from trees.", "The logo was designed in 2010.", "Bottles can be picked up at the reception desk."], "D", "insertar oración", "Explica dónde recoger la botella que se acaba de mencionar."),
         q("e1-r-141", undefined, ["estimate", "estimation", "estimated", "estimating"], "A", "formas verbales", "Sujeto 'We' + verbo en presente: estimate."),
         q("e1-r-142", undefined, ["environment", "environmentally", "environmentally friendly", "environmental"], "C", "vocabulario", "More + adjetivo: environmentally friendly (ecológico)."),
@@ -91,7 +91,7 @@ export const exam1Reading: Test = {
       psg("Notice", "**Elevator maintenance**\nThe east elevator will be out of service on Saturday, March 8, from 7 A.M. to 3 P.M. Please use the west elevator or the stairs. We apologize for any inconvenience.\n— Building Management"),
     ], [
       q("e1-r-147", "What is the purpose of the notice?", ["To announce a new elevator", "To close the building", "To inform people about temporary maintenance", "To ask people to use the stairs every day"], "C", "propósito", "Avisa que un elevador no funcionará unas horas."),
-      q("e1-r-148", "What are people asked to do on March 8?", ["Stay home", "Use another elevator or the stairs", "Call building management", "Arrive after 3 P.M."], "B", "detalle", "'Please use the west elevator or the stairs.'"),
+      q("e1-r-148", "What are people asked to do on March 8?", ["Work from home for the day", "Use another elevator or the stairs", "Call building management before arriving", "Arrive after 3 P.M."], "B", "detalle", "'Please use the west elevator or the stairs.'"),
     ]),
     reading("e1-p7-2", "Questions refer to the following text-message chain.", [
       psg("Text-message chain", "**Luis Ortega (2:14 P.M.)**: Are you still at the supplier's warehouse?\n\n**Kim Sato (2:15 P.M.)**: Yes, just finishing the inspection.\n\n**Luis Ortega (2:16 P.M.)**: Can you check if they have the blue fabric in stock? A client just asked.\n\n**Kim Sato (2:18 P.M.)**: They have about 200 meters. Want me to reserve it?\n\n**Luis Ortega (2:19 P.M.)**: Please do."),
@@ -102,8 +102,8 @@ export const exam1Reading: Test = {
     reading("e1-p7-3", "Questions refer to the following advertisement.", [
       psg("Advertisement", "**Ace Cleaning Services**\nOffice cleaning in the evenings or on weekends, so your work is never interrupted. Weekly and monthly plans available. New customers receive their first cleaning at half price. Call 555-0138 for a free quote."),
     ], [
-      q("e1-r-151", "What is indicated about Ace Cleaning Services?", ["It cleans homes only.", "It works outside regular office hours.", "It is a new company.", "It charges per hour."], "B", "paráfrasis", "En las noches o fines de semana = fuera del horario de oficina."),
-      q("e1-r-152", "What is offered to new customers?", ["A free cleaning", "A free monthly plan", "A discount on the first service", "Free cleaning products"], "C", "paráfrasis", "'At half price' = con descuento."),
+      q("e1-r-151", "What is indicated about Ace Cleaning Services?", ["It cleans homes only.", "It works outside regular office hours.", "It recently opened a new office.", "It charges customers by the hour."], "B", "paráfrasis", "En las noches o fines de semana = fuera del horario de oficina."),
+      q("e1-r-152", "What is offered to new customers?", ["A free cleaning", "A free month on any monthly plan", "A discount on the first service", "Free cleaning products for the office"], "C", "paráfrasis", "'At half price' = con descuento."),
     ]),
     reading("e1-p7-4", "Questions refer to the following e-mail.", [
       psg("E-mail", "Dear Mr. Haddad,\n\nThank you for staying at the Linden Hotel. We hope you enjoyed your visit. We noticed that you left a black umbrella in Room 412. We will keep it at the front desk for 30 days.\n\nIf you would like us to mail it to you, please reply with your address. There is no charge for this service.\n\nBest regards,\nFront Desk, Linden Hotel",
@@ -123,14 +123,14 @@ export const exam1Reading: Test = {
     reading("e1-p7-6", "Questions refer to the following article.", [
       psg("Article", "SPRINGFIELD — Local software company Nimbus Labs has moved into a new headquarters on Elm Street. — [1] — The four-story building, a former shoe factory, was renovated over two years. — [2] — It includes a rooftop garden, a gym, and a large open workspace. — [3] — Nimbus Labs, which started with five employees in a garage, now employs more than 300 people. — [4] —", ["Nimbus Labs Opens New Headquarters"]),
     ], [
-      q("e1-r-159", "What is the article mainly about?", ["A new shoe factory", "A company's move to a new building", "A software product", "A city park"], "B", "idea principal", "Se mudó a una nueva sede."),
+      q("e1-r-159", "What is the article mainly about?", ["The opening of a new shoe factory", "A company's move to a new building", "A software product", "Plans for a new city park"], "B", "idea principal", "Se mudó a una nueva sede."),
       q("e1-r-160", "What is indicated about the building?", ["It was built last year.", "It has two floors.", "It is shared with other companies.", "It used to be a factory."], "D", "detalle", "'A former shoe factory.'"),
       q("e1-r-161", "In which of the positions marked [1], [2], [3], and [4] does the following sentence best belong?\n\"The company plans to hire 100 more people this year.\"", POSITIONS, "D", "insertar oración", "Va después de la cifra de empleados actuales: posición [4]."),
     ]),
     reading("e1-p7-7", "Questions refer to the following online chat discussion.", [
       psg("Online chat", "**Grace Kim [9:02]**: Has anyone heard from the caterer for Friday's launch event?\n\n**Ben Torres [9:04]**: They called yesterday. They can't provide vegetarian options anymore.\n\n**Grace Kim [9:05]**: That's a problem. About a third of the guests asked for vegetarian meals.\n\n**Ana Silva [9:07]**: I know a restaurant nearby that does great vegetarian platters. I can call them.\n\n**Grace Kim [9:08]**: Perfect. Ben, can you update the guest list with the meal choices?"),
     ], [
-      q("e1-r-162", "What problem is being discussed?", ["A caterer cannot provide some food.", "A guest list was lost.", "An event was canceled.", "A restaurant is closed."], "A", "problema", "El servicio ya no ofrece opciones vegetarianas."),
+      q("e1-r-162", "What problem is being discussed?", ["A caterer cannot provide some food.", "A guest list was sent to the wrong person.", "The launch event was canceled by the client.", "A restaurant is closed."], "A", "problema", "El servicio ya no ofrece opciones vegetarianas."),
       q("e1-r-163", "At 9:05, what does Ms. Kim imply when she writes, \"That's a problem\"?", ["The caterer is too expensive.", "The event is too large.", "Ben made a mistake.", "Many guests will need vegetarian meals."], "D", "intención", "Un tercio de los invitados pidió comida vegetariana."),
       q("e1-r-164", "What will Ms. Silva most likely do?", ["Update a guest list", "Cancel the caterer", "Contact a restaurant", "Cook the food herself"], "C", "siguiente acción", "'I can call them.'"),
     ]),
@@ -147,7 +147,7 @@ export const exam1Reading: Test = {
     ], [
       q("e1-r-169", "What is the review mainly about?", ["A desk", "A furniture store", "An office chair", "A home office design"], "C", "idea principal", "Reseña de la silla ErgoMax."),
       q("e1-r-170", "What does Paolo say about the assembly?", ["It was difficult.", "It was quick.", "It required tools he didn't have.", "It was done by the store."], "B", "paráfrasis", "Unos quince minutos = rápido."),
-      q("e1-r-171", "What is NOT mentioned as a positive feature?", ["Comfort", "Back support", "Price", "Adjustable armrests"], "D", "NOT question", "Los descansabrazos no se pueden ajustar: es la queja."),
+      q("e1-r-171", "What is NOT mentioned as a positive feature?", ["Comfort during long workdays", "Back support", "Price compared to similar chairs", "Adjustable armrests"], "D", "NOT question", "Los descansabrazos no se pueden ajustar: es la queja."),
       q("e1-r-172", "What does Paolo suggest some people do?", ["Test the chair before buying", "Buy two chairs", "Contact the manufacturer", "Use a different desk"], "A", "sugerencia", "'Try the chair in a store first.'"),
     ]),
     reading("e1-p7-10", "Questions refer to the following memo.", [
@@ -164,10 +164,10 @@ export const exam1Reading: Test = {
         ["To: info@citylanguage.com", "From: Julia Moreno", "Date: August 25"]),
     ], [
       q("e1-r-176", "What is true about all the courses?", ["They are taught online.", "They last eight weeks.", "They are on weekends.", "They cost the same."], "B", "detalle", "'All courses last eight weeks.'"),
-      q("e1-r-177", "Why can't Ms. Moreno take the Presentations course?", ["It is too expensive.", "It is full.", "She works late on those days.", "It starts too early."], "C", "cruzar textos", "Presentations es lunes y miércoles, cuando ella trabaja tarde."),
+      q("e1-r-177", "Why can't Ms. Moreno take the Presentations course?", ["It costs more than she wants to pay.", "There are no seats left in it.", "She works late on those days.", "It starts too early."], "C", "cruzar textos", "Presentations es lunes y miércoles, cuando ella trabaja tarde."),
       q("e1-r-178", "Which course will Ms. Moreno most likely take?", ["Business Writing", "Presentations", "Negotiation", "None of them"], "A", "cruzar textos", "Quiere mejorar reportes y correos, y el martes/jueves le queda: Business Writing."),
       q("e1-r-179", "How much will Ms. Moreno most likely pay?", ["$225", "$250", "$270", "$280"], "A", "cruzar textos", "Escribe el 25 de agosto (antes del 1 de septiembre): 10 % de descuento sobre $250 = $225."),
-      q("e1-r-180", "In the advertisement, the word \"begin\" is closest in meaning to", ["open", "start", "found", "create"], "B", "sinónimo", "'All courses begin on September 15' = empiezan."),
+      q("e1-r-180", "In the advertisement, the word \"begin\" is closest in meaning to", ["open", "start", "found", "create"], "B", "sinónimo", "'All courses last eight weeks and begin on September 15': aquí begin = empezar."),
     ]),
     reading("e1-p7-12", "Questions refer to the following e-mails.", [
       psg("E-mail", "Hi Martin,\n\nOur team will be in Boston from June 3 to June 6 for the client workshops. Could you book a hotel near the Harbor Convention Center for six people? Our budget is $180 per person per night. Breakfast included would be ideal.\n\nThanks,\nRachel",
@@ -175,11 +175,11 @@ export const exam1Reading: Test = {
       psg("E-mail", "Hi Rachel,\n\nI found two options. The Bayview Inn is a five-minute walk from the convention center and costs $165 per night, breakfast included. The Clarendon is right next door but costs $210 per night without breakfast. I've reserved six rooms at the Bayview Inn for three nights. Let me know if anyone needs to arrive a day early.\n\nMartin",
         ["To: Rachel Wu", "From: Martin Cole", "Subject: RE: Boston trip", "Date: May 11"]),
     ], [
-      q("e1-r-181", "Why is Ms. Wu's team going to Boston?", ["To attend workshops with clients", "To open an office", "To interview candidates", "To visit a hotel"], "A", "propósito", "'For the client workshops.'"),
+      q("e1-r-181", "Why is Ms. Wu's team going to Boston?", ["To attend workshops with clients", "To open a new office in the city", "To interview candidates", "To inspect a hotel for a future event"], "A", "propósito", "'For the client workshops.'"),
       q("e1-r-182", "Why did Mr. Cole most likely choose the Bayview Inn?", ["It is closer to the convention center.", "It has more rooms.", "It fits the budget and includes breakfast.", "Ms. Wu stayed there before."], "C", "cruzar textos", "$165 (menos de $180) con desayuno; la otra cuesta $210 sin desayuno."),
       q("e1-r-183", "How many nights did Mr. Cole reserve?", ["Two", "Three", "Four", "Six"], "B", "detalle", "'For three nights.'"),
       q("e1-r-184", "What is indicated about the Clarendon?", ["It includes breakfast.", "It is fully booked.", "It is a five-minute walk away.", "It is next to the convention center."], "D", "detalle", "'Right next door' a la sede."),
-      q("e1-r-185", "What does Mr. Cole ask Ms. Wu to tell him?", ["Her budget", "If anyone wants to arrive earlier", "The names of the clients", "Her flight number"], "B", "detalle", "'Let me know if anyone needs to arrive a day early.'"),
+      q("e1-r-185", "What does Mr. Cole ask Ms. Wu to tell him?", ["The budget for the hotel rooms", "If anyone wants to arrive earlier", "The names of the clients", "The flight numbers of the team"], "B", "detalle", "'Let me know if anyone needs to arrive a day early.'"),
     ]),
     reading("e1-p7-13", "Questions refer to the following schedule, e-mail, and text message.", [
       psg("Schedule", "**Riverside Ferry · Weekday Schedule**\n| Departs Riverside | Arrives Port Ellis\n| 7:15 A.M. | 7:55 A.M.\n| 8:00 A.M. | 8:40 A.M.\n| 8:45 A.M. | 9:25 A.M.\n| 9:30 A.M. | 10:10 A.M.\n\nThe 8:00 A.M. ferry does not run on Fridays."),
@@ -187,10 +187,10 @@ export const exam1Reading: Test = {
         ["To: Ken Ito", "From: Nadia Fox", "Date: July 7"]),
       psg("Text message", "**From Ken Ito to Sara (July 10, 6:40 P.M.)**: I'm taking the early ferry to Port Ellis tomorrow for the Bellmont meeting. Can you send me the contract draft tonight so I can read it on the boat?"),
     ], [
-      q("e1-r-186", "What is the purpose of the e-mail?", ["To remind Mr. Ito of an appointment", "To cancel a meeting", "To sell ferry tickets", "To send a contract"], "A", "propósito", "'This is a reminder that your meeting...'."),
+      q("e1-r-186", "What is the purpose of the e-mail?", ["To remind Mr. Ito of an appointment", "To cancel a meeting with the legal team", "To sell ferry tickets", "To send a contract for Mr. Ito to sign"], "A", "propósito", "'This is a reminder that your meeting...'."),
       q("e1-r-187", "Which ferry will Mr. Ito most likely take?", ["7:15 A.M.", "8:00 A.M.", "8:45 A.M.", "9:30 A.M."], "A", "cruzar textos", "La reunión es el viernes a las 9:00. El de 8:00 no sale los viernes y el de 8:45 llega tarde: toma el de 7:15."),
       q("e1-r-188", "What does Mr. Ito ask Sara to do?", ["Book a ferry ticket", "Call Ms. Fox", "Attend the meeting", "Send him a document"], "D", "detalle", "Enviarle el borrador del contrato."),
-      q("e1-r-189", "What is suggested about Mr. Ito?", ["He works for Bellmont Law.", "He lives in Port Ellis.", "He plans to review a contract during his trip.", "He will drive to the meeting."], "C", "inferencia", "'So I can read it on the boat.'"),
+      q("e1-r-189", "What is suggested about Mr. Ito?", ["He works in the legal department of Bellmont Law.", "He lives in Port Ellis.", "He plans to review a contract during his trip.", "He will drive to Port Ellis instead of taking the ferry."], "C", "inferencia", "'So I can read it on the boat.'"),
       q("e1-r-190", "How long does the ferry trip take?", ["10 minutes", "30 minutes", "40 minutes", "1 hour"], "C", "tabla", "Cada viaje dura 40 minutos (7:15 → 7:55)."),
     ]),
     reading("e1-p7-14", "Questions refer to the following web page, form, and e-mail.", [
@@ -199,7 +199,7 @@ export const exam1Reading: Test = {
       psg("E-mail", "Hello,\n\nI just placed order #88213. I realized we also need 10 more boxes of printer paper, which would bring the subtotal to $1,040. Can I add them to the same order? We need everything by tomorrow because we're moving offices on Thursday.\n\nThanks,\nYuki Tanaka",
         ["To: orders@greenway.com", "From: Yuki Tanaka", "Subject: Order #88213"]),
     ], [
-      q("e1-r-191", "What is true about order #88213 as originally placed?", ["It qualified for free standard delivery.", "It qualified for a discount.", "It included furniture.", "It was paid in cash."], "A", "cruzar textos", "$950 es más de $500 (envío gratis) pero menos de $1,000 (sin descuento)."),
+      q("e1-r-191", "What is true about order #88213 as originally placed?", ["It qualified for free standard delivery.", "It qualified for a discount.", "It included a new printer.", "It was paid in cash at the time of delivery."], "A", "cruzar textos", "$950 es más de $500 (envío gratis) pero menos de $1,000 (sin descuento)."),
       q("e1-r-192", "Why did Ms. Tanaka choose express delivery?", ["It is free.", "Standard delivery is not available.", "The order is very large.", "She needs the items quickly."], "D", "inferencia", "'We need everything by tomorrow.'"),
       q("e1-r-193", "If more paper is added, what will Tanaka Design Studio receive?", ["A free printer", "Free express delivery", "A 5 percent discount", "A refund"], "C", "cruzar textos", "El subtotal pasaría a $1,040: más de $1,000 → 5 % de descuento."),
       q("e1-r-194", "What is Tanaka Design Studio planning to do?", ["Open a second store", "Move to a new office", "Hire new designers", "Cancel the order"], "B", "detalle", "'We're moving offices on Thursday.'"),

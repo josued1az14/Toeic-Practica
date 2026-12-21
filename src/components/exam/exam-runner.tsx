@@ -249,6 +249,11 @@ export function ExamRunner({ test, mode, timer, voiceRate, initial, interrupted,
               <li>Las explicaciones y transcripciones aparecen al entregar.</li>
             </ul>
           </li>
+          {missingAudio === 0 && (
+            <li className="rounded-lg bg-success/10 p-3 text-sm">
+              Los audios de esta sección están listos: suenan con las voces grabadas (Kokoro), no con la voz de tu dispositivo.
+            </li>
+          )}
           {missingAudio !== null && missingAudio > 0 && (
             <li className="space-y-2 rounded-lg bg-highlight/20 p-3 text-sm">
               <p>

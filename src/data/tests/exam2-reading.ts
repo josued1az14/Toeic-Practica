@@ -24,7 +24,7 @@ export const exam2Reading: Test = {
       q("e2-r-108", "Employees who wish to attend the seminar should ------- by Thursday.", ["register", "registration", "registered", "registers"], "A", "formas verbales", "Modal + forma base."),
       q("e2-r-109", "The building's ------- was delayed by several weeks of rain.", ["construct", "constructive", "construction", "constructively"], "C", "tipos de palabra", "Después del posesivo va un sustantivo."),
       q("e2-r-110", "Ms. Abe will ------- the team while Mr. Ruiz is on leave.", ["supervise", "supervisor", "supervision", "supervisory"], "A", "formas verbales", "Will + verbo base."),
-      q("e2-r-111", "Visitors are asked to turn off their phones ------- the performance.", ["while", "when", "until", "during"], "D", "preposiciones", "Con un sustantivo (the performance) → during."),
+      q("e2-r-111", "Visitors are asked to turn off their phones ------- the performance.", ["while", "when", "since", "during"], "D", "preposiciones", "Con un sustantivo (the performance) → during."),
       q("e2-r-112", "The products are tested ------- to ensure they meet safety standards.", ["regular", "regularly", "regularity", "regulate"], "B", "tipos de palabra", "Modifica al verbo → adverbio."),
       q("e2-r-113", "The accounting team ------- the audit by the time the director returns.", ["finishes", "finished", "will have finished", "has finished"], "C", "tiempos verbales", "Acción terminada antes de un momento futuro → future perfect."),
       q("e2-r-114", "We received ------- applications for the internship than last year.", ["much", "most", "many", "more"], "D", "comparativos", "'Than' pide comparativo: more."),
@@ -90,19 +90,19 @@ export const exam2Reading: Test = {
       psg("Text message", "**From: Marina Costa (11:05 A.M.)**\nHi Peter, the 1 P.M. client call has been moved to 3. The client's flight landed late. I've already updated the calendar invite. Can you still join?"),
     ], [
       q("e2-r-147", "Why was the call moved?", ["Peter is busy.", "The calendar was wrong.", "The client arrived late.", "Marina is sick."], "C", "razón", "El vuelo del cliente aterrizó tarde."),
-      q("e2-r-148", "What does Ms. Costa ask Peter?", ["To book a flight", "To update a calendar", "To call the client", "Whether he is available at the new time"], "D", "paráfrasis", "'Can you still join?'"),
+      q("e2-r-148", "What does Ms. Costa ask Peter?", ["To book a flight for the client", "To update a calendar", "To call the client before the meeting", "Whether he is available at the new time"], "D", "paráfrasis", "'Can you still join?'"),
     ]),
     reading("e2-p7-2", "Questions refer to the following coupon.", [
       psg("Coupon", "**Bella Pasta**\n20% off your total bill, Monday to Thursday.\nValid for dine-in only. Not valid with other offers or on holidays. Expires June 30."),
     ], [
-      q("e2-r-149", "When can the coupon be used?", ["Any day of the week", "Only on holidays", "On weekdays from Monday to Thursday", "Only on weekends"], "C", "detalle", "De lunes a jueves."),
+      q("e2-r-149", "When can the coupon be used?", ["Any day of the week", "Only on national holidays", "On weekdays from Monday to Thursday", "Only on Saturdays and Sundays"], "C", "detalle", "De lunes a jueves."),
       q("e2-r-150", "What is a condition of the coupon?", ["It is for takeout orders.", "It requires a membership.", "It can be used with other offers.", "Customers must eat at the restaurant."], "D", "paráfrasis", "'Dine-in only' = comer en el restaurante."),
     ]),
     reading("e2-p7-3", "Questions refer to the following online chat discussion.", [
       psg("Online chat", "**Hiro Tanaka [3:30]**: The projector in Room 5 isn't turning on. The training starts in ten minutes.\n\n**Lisa Grant [3:31]**: Did you check the power cable? Sometimes it gets loose.\n\n**Hiro Tanaka [3:33]**: That was it. Thanks!\n\n**Lisa Grant [3:33]**: No problem."),
     ], [
       q("e2-r-151", "What problem does Mr. Tanaka have?", ["A room is double-booked.", "Some equipment is not working.", "A trainer is late.", "He cannot find Room 5."], "B", "problema", "El proyector no enciende."),
-      q("e2-r-152", "At 3:33, what does Mr. Tanaka mean when he writes, \"That was it\"?", ["Ms. Grant's suggestion solved the problem.", "The training is over.", "He found the right room.", "He has no more questions."], "A", "intención", "El cable flojo era la causa."),
+      q("e2-r-152", "At 3:33, what does Mr. Tanaka mean when he writes, \"That was it\"?", ["Ms. Grant's suggestion solved the problem.", "The training session has already ended.", "He found the right room.", "He has no more questions about the training."], "A", "intención", "El cable flojo era la causa."),
     ]),
     reading("e2-p7-4", "Questions refer to the following notice.", [
       psg("Notice", "**Lost and Found**\nItems found in the Westfield Mall are kept at the customer service desk on the ground floor for 60 days. To claim an item, you must describe it and show a photo ID. Items not claimed after 60 days are donated to local charities."),
@@ -144,7 +144,7 @@ export const exam2Reading: Test = {
     reading("e2-p7-9", "Questions refer to the following memo.", [
       psg("Memo", "To: All Staff\nFrom: Human Resources\nSubject: Employee wellness program\n\nWe are pleased to introduce a new wellness program starting in March. All full-time employees will receive a free membership at FitLife Gym, located across the street. Part-time employees can join at half price.\n\nIn addition, a nutritionist will visit our office on the first Tuesday of every month to answer questions. Appointments are not necessary.\n\nTo get your gym card, please visit the HR office with your employee ID."),
     ], [
-      q("e2-r-169", "What is the memo mainly about?", ["A new gym opening", "Changes to working hours", "A program to support employee health", "A new HR manager"], "C", "idea principal", "Programa de bienestar."),
+      q("e2-r-169", "What is the memo mainly about?", ["The opening of a new gym across the street", "Changes to working hours", "A program to support employee health", "The arrival of a new HR manager"], "C", "idea principal", "Programa de bienestar."),
       q("e2-r-170", "What is indicated about part-time employees?", ["They cannot join the program.", "They get free memberships.", "They must visit the nutritionist.", "They receive a discount."], "D", "paráfrasis", "'At half price' = con descuento."),
       q("e2-r-171", "What is NOT mentioned about the nutritionist?", ["She works at FitLife Gym.", "She will visit monthly.", "Appointments are not required.", "She will answer questions."], "A", "NOT question", "No se dice que trabaje en el gimnasio."),
       q("e2-r-172", "How can employees get a gym card?", ["By e-mailing HR", "By visiting the gym", "By filling out an online form", "By going to the HR office"], "D", "detalle", "Ir a la oficina de RR. HH. con su gafete."),
@@ -162,8 +162,8 @@ export const exam2Reading: Test = {
         ["To: Kenji Ito", "From: Amelia Hart", "Date: April 10"]),
       psg("Invoice", "**Bright Events · Invoice #2291**\nClient: Kenji Ito, Sora Technologies\nDinner for 60 guests — $4,800\nTable flowers — $300\nLive music — $600\nAdditional guests (5, added May 4) — $450\n**Total: $6,150**"),
     ], [
-      q("e2-r-176", "What event is being planned?", ["A product launch", "A wedding", "A company anniversary dinner", "A music festival"], "C", "detalle", "La cena de aniversario."),
-      q("e2-r-177", "What is NOT included in the original agreement?", ["A meal", "Flowers", "Live music", "Transportation"], "D", "NOT question", "Transporte no se menciona."),
+      q("e2-r-176", "What event is being planned?", ["A product launch for a client", "A wedding celebration", "A company anniversary dinner", "A music festival"], "C", "detalle", "La cena de aniversario."),
+      q("e2-r-177", "What is NOT included in the original agreement?", ["A three-course meal", "Flowers for the tables", "Live music", "Transportation"], "D", "NOT question", "Transporte no se menciona."),
       q("e2-r-178", "What is suggested about the additional guests?", ["They were added before May 1.", "They were charged a late fee.", "They will not receive meals.", "They are company clients."], "B", "cruzar textos", "Se agregaron el 4 de mayo, después del 1: aplica el cargo extra."),
       q("e2-r-179", "How much was charged for each additional guest?", ["$90", "$80", "$10", "$450"], "A", "cruzar textos", "$4,800 / 60 = $80 + $10 extra = $90 × 5 = $450."),
       q("e2-r-180", "In the e-mail, the word \"note\" is closest in meaning to", ["write", "sign", "record", "be aware"], "D", "sinónimo", "'Please note' = tenga en cuenta."),
@@ -173,8 +173,8 @@ export const exam2Reading: Test = {
       psg("E-mail", "Hi Sam,\n\nCongratulations on the award! I read about it in the Hartford Times. I manage the café at Hartford Public Library, and we'd love to sell your bread. Once your Oak Street shop opens, it will be just a block from us, which would make daily deliveries easy. Could we meet to talk about it?\n\nBest,\nNora Kim",
         ["To: Sam Patel", "From: Nora Kim", "Subject: Partnership idea"]),
     ], [
-      q("e2-r-181", "What is indicated about Golden Crust?", ["It opened last year.", "It sells only cakes.", "It has won the competition before.", "It has five shops."], "C", "detalle", "Tercer año seguido."),
-      q("e2-r-182", "According to the article, why is Golden Crust's bread successful?", ["Its low prices", "Its long preparation process", "Its imported flour", "Its large bakery"], "B", "paráfrasis", "Fermentación lenta de 48 horas."),
+      q("e2-r-181", "What is indicated about Golden Crust?", ["It opened its first shop last year.", "It sells only cakes.", "It has won the competition before.", "It already has five shops in Hartford."], "C", "detalle", "Tercer año seguido."),
+      q("e2-r-182", "According to the article, why is Golden Crust's bread successful?", ["Its prices are lower than its competitors'", "Its long preparation process", "Its imported flour", "Its large and modern kitchen"], "B", "paráfrasis", "Fermentación lenta de 48 horas."),
       q("e2-r-183", "Why did Ms. Kim write to Mr. Patel?", ["To propose a business arrangement", "To order a cake", "To request an interview", "To invite him to a library event"], "A", "propósito", "Quiere vender su pan en el café."),
       q("e2-r-184", "What is suggested about the Hartford Public Library?", ["It will close in the fall.", "It has a bakery.", "It sponsored the competition.", "It is near Oak Street."], "D", "cruzar textos", "La tienda de Oak Street quedará a una cuadra."),
       q("e2-r-185", "When will deliveries most likely begin?", ["Immediately", "Next year", "After the new shop opens", "After the competition"], "C", "inferencia", "Las entregas serían fáciles una vez que abra la nueva tienda (otoño)."),
@@ -199,7 +199,7 @@ export const exam2Reading: Test = {
     ], [
       q("e2-r-191", "What is included in all membership plans?", ["Coffee and Internet", "Free parking", "Unlimited meeting room hours", "A private desk"], "A", "detalle", "Café e Internet."),
       q("e2-r-192", "Which plan did Ms. Walsh most likely choose?", ["Flex", "Regular", "Unlimited", "A custom plan"], "B", "cruzar textos", "Trabaja entre semana y necesita unas 4 horas de sala: Regular (5 h). Flex no cubre días ni horas."),
-      q("e2-r-193", "What is suggested about Ms. Walsh?", ["She works at night.", "She manages a design firm.", "She meets clients at the coworking space.", "She needs 24-hour access."], "C", "cruzar textos", "Aparece reservando la sala de juntas."),
+      q("e2-r-193", "What is suggested about Ms. Walsh?", ["She usually works at night.", "She manages a design firm.", "She meets clients at the coworking space.", "She needs access to the space 24 hours a day."], "C", "cruzar textos", "Aparece reservando la sala de juntas."),
       q("e2-r-194", "How many meeting room hours has Ms. Walsh booked during the week of March 3?", ["1", "1.5", "2.5", "4"], "C", "tabla", "1 h el lunes + 1.5 h el jueves = 2.5 h."),
       q("e2-r-195", "What can members do free of charge?", ["Bring a guest once a day", "Use the room all weekend", "Print documents", "Store packages"], "A", "detalle", "'One guest per day free of charge.'"),
     ]),
@@ -212,9 +212,9 @@ export const exam2Reading: Test = {
     ], [
       q("e2-r-196", "Why did the hotel send the first e-mail?", ["To cancel a booking", "To request payment", "To ask for a review", "To offer an upgrade"], "D", "propósito", "Ofrece una habitación con vista al mar."),
       q("e2-r-197", "How much extra did Ms. Duarte most likely pay in total for the upgrade?", ["$30", "$60", "$90", "$120"], "C", "cruzar textos", "Tres noches (14–17) × $30 = $90."),
-      q("e2-r-198", "What did Ms. Duarte ask about?", ["Airport transportation", "Front desk availability at night", "Breakfast times", "Parking"], "B", "detalle", "Si habría alguien en recepción a medianoche."),
+      q("e2-r-198", "What did Ms. Duarte ask about?", ["Airport transportation", "Front desk availability at night", "The hours when breakfast is served", "Parking at the hotel"], "B", "detalle", "Si habría alguien en recepción a medianoche."),
       q("e2-r-199", "What is indicated about Ms. Duarte's arrival?", ["It was earlier than planned.", "It was on March 15.", "No one was at the hotel.", "It was later than she expected."], "D", "cruzar textos", "Pensaba llegar a medianoche y llegó a la 1:30."),
-      q("e2-r-200", "What did Ms. Duarte dislike?", ["The room view", "The staff", "The breakfast hours", "The price"], "C", "detalle", "El desayuno termina temprano."),
+      q("e2-r-200", "What did Ms. Duarte dislike?", ["The room view", "The staff at the front desk", "The breakfast hours", "The price of the upgrade"], "C", "detalle", "El desayuno termina temprano."),
     ]),
   ],
 };

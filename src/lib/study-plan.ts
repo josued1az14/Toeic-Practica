@@ -132,8 +132,21 @@ export function weekPlan(state: ProgressState, minutesPerDay: number, start = ne
     const date = new Date(start);
     date.setHours(0, 0, 0, 0);
     date.setDate(date.getDate() + i);
-    return { date, tasks: pending[i] ?? tasks };
+    return { date, tasks: pending[i] ?? fit(tasks, m) };
   });
+}
+
+/**
+ * El último bloque del día toma los minutos que quedan después del redondeo de los anteriores,
+ * así ningún día pasa del tiempo elegido (con 45 min: 15 + 20 + 10, no 15 + 20 + 15).
+ */
+function fit(tasks: PlanTask[], minutes: number): PlanTask[] {
+  if (tasks.length < 2) return tasks;
+  const head = tasks.slice(0, -1);
+  const used = head.reduce((n, t) => n + t.minutes, 0);
+  const rest = minutes - used;
+  if (rest < 5) return fit(head, minutes);
+  return [...head, { ...tasks[tasks.length - 1], minutes: rest }];
 }
 
 /** Minutos de un día del plan; sirve para avisar cuando un día pasa del tiempo elegido. */

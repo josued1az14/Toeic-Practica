@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, RotateCcw, Volume2, X } from "lucide-react";
+import { Check, Mic, RotateCcw, Square, Trash2, Volume2, X } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { dictation, minimalPairs, numbers, type ChoiceItem, type DictationItem } from "@/data/listening-lab";
+import { accentPairs, connected, dictation, minimalPairs, numbers, shadowing, type ChoiceItem, type DictationItem } from "@/data/listening-lab";
 import { activity } from "@/lib/activity";
 import { playScript, stopSpeech } from "@/lib/speech";
 import type { Speaker } from "@/lib/types";
@@ -268,6 +268,200 @@ function ChoiceDrill({ items, rate }: { items: ChoiceItem[]; rate: number }) {
   );
 }
 
+/** Grabación opcional y local: no se envía a ningún servidor y se borra al cambiar de frase. */
+function useRecorder() {
+  const [url, setUrl] = useState<string | null>(null);
+  const [recording, setRecording] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const rec = useRef<MediaRecorder | null>(null);
+  const clear = () => {
+    setUrl((u) => {
+      if (u) URL.revokeObjectURL(u);
+      return null;
+    });
+  };
+  const start = async () => {
+    setError(null);
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const chunks: Blob[] = [];
+      const r = new MediaRecorder(stream);
+      r.ondataavailable = (e) => chunks.push(e.data);
+      r.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        clear();
+        setUrl(URL.createObjectURL(new Blob(chunks, { type: r.mimeType })));
+      };
+      rec.current = r;
+      r.start();
+      setRecording(true);
+    } catch {
+      setError("No se pudo usar el micrófono. Puedes practicar igual, repitiendo en voz alta sin grabar.");
+    }
+  };
+  const stop = () => {
+    rec.current?.stop();
+    setRecording(false);
+  };
+  return { url, recording, error, start, stop, clear };
+}
+
+function Shadowing({ rate }: { rate: number }) {
+  const [index, setIndex] = useState(0);
+  const [showText, setShowText] = useState(false);
+  const [consent, setConsent] = useState(false);
+  const recorder = useRecorder();
+  const timer = useTimer();
+  const item = shadowing[index % shadowing.length];
+
+  useEffect(() => () => stopSpeech(), []);
+
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">
+        Escucha la frase y repítela al mismo tiempo que el audio, imitando el ritmo y la entonación. Repite hasta que te salga
+        sin leer.
+      </p>
+      <Progress index={index % shadowing.length} total={shadowing.length} missed={0} />
+      <div className="flex flex-wrap items-center gap-3">
+        <Button onClick={() => play(item.speaker, item.text, rate)}>
+          <Volume2 /> Escuchar
+        </Button>
+        <Button variant="outline" onClick={() => setShowText((v) => !v)}>
+          {showText ? "Ocultar texto" : "Ver texto"}
+        </Button>
+        <span className="text-sm text-muted-foreground">
+          {item.hint} · acento {item.speaker.accent}
+        </span>
+      </div>
+      {showText && <p className="rounded-lg border p-4 text-[17px] leading-relaxed">{item.text}</p>}
+
+      <div className="space-y-3 rounded-lg border border-dashed p-4">
+        <p className="text-sm font-semibold">Grabarte para comparar (opcional)</p>
+        {!consent ? (
+          <div className="space-y-2 text-sm text-muted-foreground">
+            <p>
+              Si te grabas, el audio se queda solo en este navegador: no se envía a ningún lado y se borra al pasar a la
+              siguiente frase. Puedes practicar sin grabarte.
+            </p>
+            <Button size="sm" variant="outline" onClick={() => setConsent(true)}>
+              <Mic /> Entendido, quiero grabarme
+            </Button>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-3">
+            {recorder.recording ? (
+              <Button size="sm" variant="destructive" onClick={recorder.stop}>
+                <Square /> Detener
+              </Button>
+            ) : (
+              <Button size="sm" variant="outline" onClick={() => void recorder.start()}>
+                <Mic /> Grabar
+              </Button>
+            )}
+            {recorder.url && (
+              <>
+                <audio controls src={recorder.url} className="h-9 max-w-full" />
+                <Button size="sm" variant="ghost" onClick={recorder.clear}>
+                  <Trash2 /> Borrar
+                </Button>
+              </>
+            )}
+            {recorder.error && <p className="w-full text-sm text-destructive">{recorder.error}</p>}
+          </div>
+        )}
+      </div>
+
+      <Button
+        onClick={() => {
+          timer.log();
+          timer.reset();
+          recorder.clear();
+          setShowText(false);
+          setIndex((i) => i + 1);
+        }}
+      >
+        Siguiente frase
+      </Button>
+    </div>
+  );
+}
+
+function Accents({ rate }: { rate: number }) {
+  const [index, setIndex] = useState(0);
+  const [picked, setPicked] = useState<number | null>(null);
+  const [score, setScore] = useState(0);
+  const timer = useTimer();
+  const item = accentPairs[index % accentPairs.length];
+  // Orden fijo pero distinto por frase: así no siempre la británica es la segunda
+  const gbFirst = index % 2 === 0;
+  const voices = gbFirst ? [item.gb, item.us] : [item.us, item.gb];
+  const gbIndex = gbFirst ? 0 : 1;
+
+  useEffect(() => () => stopSpeech(), []);
+
+  return (
+    <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">
+        La misma frase con dos acentos. ¿Cuál es la voz británica? Aquí solo hay voces de EE. UU. y Reino Unido: el motor de voz
+        no tiene voces auténticas de Australia ni de Canadá.
+      </p>
+      <p className="text-sm text-muted-foreground tabular-nums">
+        {(index % accentPairs.length) + 1} de {accentPairs.length} · {score} correctas
+      </p>
+      <p className="rounded-lg border p-4 text-[17px] leading-relaxed">{item.text}</p>
+      <div className="flex flex-wrap gap-3">
+        {voices.map((v, k) => (
+          <Button key={k} variant="outline" onClick={() => play(v, item.text, rate)}>
+            <Volume2 /> Voz {k + 1}
+          </Button>
+        ))}
+      </div>
+      <fieldset className="space-y-2">
+        <legend className="mb-2 font-semibold">¿Cuál es británica?</legend>
+        <div className="flex gap-2">
+          {[0, 1].map((k) => (
+            <button
+              key={k}
+              type="button"
+              disabled={picked !== null}
+              onClick={() => {
+                setPicked(k);
+                timer.log();
+                if (k === gbIndex) setScore((n) => n + 1);
+              }}
+              className={cn(
+                "rounded-lg border px-5 py-2.5 font-semibold",
+                picked !== null && k === gbIndex && "border-success bg-success/10",
+                picked === k && k !== gbIndex && "border-destructive bg-destructive/10"
+              )}
+            >
+              Voz {k + 1}
+            </button>
+          ))}
+        </div>
+      </fieldset>
+      {picked !== null && (
+        <div className="space-y-3 rounded-lg border p-4">
+          <p className="text-sm">
+            {picked === gbIndex ? "Correcto. " : `Era la voz ${gbIndex + 1}. `}
+            {item.hint}
+          </p>
+          <Button
+            onClick={() => {
+              setPicked(null);
+              timer.reset();
+              setIndex((i) => i + 1);
+            }}
+          >
+            Siguiente
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function ListeningLab() {
   const [rate, setRate] = useState(0.95);
   return (
@@ -287,10 +481,13 @@ export function ListeningLab() {
         ))}
       </div>
       <Tabs defaultValue="dictado" className="gap-5">
-        <TabsList className="grid h-auto w-full grid-cols-3">
+        <TabsList className="grid h-auto w-full grid-cols-3 sm:grid-cols-6">
           <TabsTrigger value="dictado" className="px-1 text-xs sm:text-sm">Dictado</TabsTrigger>
-          <TabsTrigger value="numeros" className="px-1 text-xs sm:text-sm">Números y fechas</TabsTrigger>
-          <TabsTrigger value="pares" className="px-1 text-xs sm:text-sm">Sonidos parecidos</TabsTrigger>
+          <TabsTrigger value="numeros" className="px-1 text-xs sm:text-sm">Números</TabsTrigger>
+          <TabsTrigger value="pares" className="px-1 text-xs sm:text-sm">Sonidos</TabsTrigger>
+          <TabsTrigger value="enlazada" className="px-1 text-xs sm:text-sm">Enlazada</TabsTrigger>
+          <TabsTrigger value="shadowing" className="px-1 text-xs sm:text-sm">Shadowing</TabsTrigger>
+          <TabsTrigger value="acentos" className="px-1 text-xs sm:text-sm">Acentos</TabsTrigger>
         </TabsList>
         <TabsContent value="dictado">
           <Dictation rate={rate} />
@@ -300,6 +497,15 @@ export function ListeningLab() {
         </TabsContent>
         <TabsContent value="pares">
           <ChoiceDrill items={minimalPairs} rate={rate} />
+        </TabsContent>
+        <TabsContent value="enlazada">
+          <ChoiceDrill items={connected} rate={rate} />
+        </TabsContent>
+        <TabsContent value="shadowing">
+          <Shadowing rate={rate} />
+        </TabsContent>
+        <TabsContent value="acentos">
+          <Accents rate={rate} />
         </TabsContent>
       </Tabs>
     </div>

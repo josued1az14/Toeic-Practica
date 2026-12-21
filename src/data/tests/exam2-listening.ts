@@ -55,7 +55,7 @@ export const exam2Listening: Test = {
       q("e2-l-26", "How soon can you send the estimate?", ["It's estimated at ten.", "As soon as I arrived.", "By the end of the day."], "C", "WH: how soon", "How soon pide un plazo: al final del día."),
       q("e2-l-27", "Who should I call about the broken copier?", ["The facilities extension is 214.", "I made fifty copies.", "It broke last week."], "A", "WH: who", "Da a quién llamar (la extensión)."),
       q("e2-l-28", "Are these the final designs or just drafts?", ["I designed them.", "They're drafts for now.", "Yes, they are."], "B", "pregunta de opciones", "Elige una opción; 'Yes' no sirve."),
-      q("e2-l-29", "I heard the company is opening an office in Lima.", ["The office is open.", "I didn't hear anything.", "Yes, early next year."], "C", "afirmación", "Confirma la noticia con un detalle."),
+      q("e2-l-29", "I heard the company is opening an office in Lima.", ["The office is open.", "Lima is a big city.", "Yes, early next year."], "C", "afirmación", "Confirma la noticia con un detalle."),
       q("e2-l-30", "Has anyone ordered lunch for the trainees?", ["I'm about to.", "The trainees are new.", "Lunch was delicious."], "A", "pregunta de sí/no", "Lo va a hacer en un momento."),
       q("e2-l-31", "What time does the store close tonight?", ["It's very close.", "At nine on weekdays.", "Tonight's sale."], "B", "WH: what time", "What time pide una hora: las nueve entre semana."),
     ]),
@@ -97,7 +97,7 @@ export const exam2Listening: Test = {
       ["m", "Take the elevators behind the security desk. You'll need a visitor pass, so let me print one for you."],
     ], [
       q("e2-l-41", "Who most likely is the man?", ["A lawyer", "An elevator technician", "A building receptionist", "A delivery driver"], "C", "identidad", "Orienta a la visitante e imprime un pase: recepción."),
-      q("e2-l-42", "What does the man say about some elevators?", ["They are broken.", "They do not reach the eighth floor.", "They are for staff only.", "They are being cleaned."], "B", "detalle", "Solo llegan al sexto piso."),
+      q("e2-l-42", "What does the man say about some elevators?", ["They are not working today.", "They do not reach the eighth floor.", "They can only be used by building staff.", "They are being cleaned."], "B", "detalle", "Solo llegan al sexto piso."),
       q("e2-l-43", "What will the man do next?", ["Print a pass", "Call Mr. Grant", "Walk the woman upstairs", "Check her ID"], "A", "siguiente acción", "'Let me print one for you.'"),
     ]),
     convo("e2-p3-5", [V.M_AU, V.W_GB], [
@@ -194,7 +194,7 @@ export const exam2Listening: Test = {
       ["w", "There's a subway station two blocks away. Would you like to see it on Saturday?"],
     ], [
       q("e2-l-68", "What is the man interested in?", ["Buying a car", "Selling a house", "Renting an apartment", "Getting a subway pass"], "C", "tema", "Pregunta por un departamento disponible."),
-      q("e2-l-69", "What is included in the rent?", ["Electricity", "Parking", "Furniture", "Internet service"], "D", "detalle", "Agua e Internet."),
+      q("e2-l-69", "What is included in the rent?", ["Electricity and gas", "A parking space", "Furniture", "Internet service"], "D", "detalle", "Agua e Internet."),
       q("e2-l-70", "What does the woman offer to do?", ["Show the property", "Lower the rent", "Send photos", "Pick the man up"], "A", "ofrecimiento", "'Would you like to see it on Saturday?'"),
     ]),
 
@@ -271,9 +271,9 @@ export const exam2Listening: Test = {
     talk("e2-p4-10", V.W_GB,
       "This is Business Today. Maple Electronics announced this morning that it will close its factory in Dayton by the end of the year and move production to a larger plant in Ohio's capital. The company says the move will cut costs and reduce delivery times. Employees in Dayton will be offered positions at the new plant, along with help paying for relocation.",
       [
-        q("e2-l-98", "What has Maple Electronics announced?", ["A factory relocation", "A new product", "A merger", "Lower prices"], "A", "tema", "Cerrará una fábrica y moverá la producción."),
+        q("e2-l-98", "What has Maple Electronics announced?", ["A factory relocation", "A new product", "A merger with another company", "Lower prices on its products"], "A", "tema", "Cerrará una fábrica y moverá la producción."),
         q("e2-l-99", "According to the company, what is one benefit of the change?", ["More stores", "Faster deliveries", "Better products", "Higher salaries"], "B", "paráfrasis", "'Reduce delivery times.'"),
-        q("e2-l-100", "What will Dayton employees be offered?", ["Early retirement", "A bonus", "Jobs at the new location", "Training courses"], "C", "detalle", "Puestos en la nueva planta y ayuda para mudarse."),
+        q("e2-l-100", "What will Dayton employees be offered?", ["Early retirement", "A bonus at the end of the year", "Jobs at the new location", "Training courses in Dayton"], "C", "detalle", "Puestos en la nueva planta y ayuda para mudarse."),
       ]),
   ],
 };

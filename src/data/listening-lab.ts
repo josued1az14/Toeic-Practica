@@ -68,4 +68,44 @@ export const minimalPairs: ChoiceItem[] = [
   { id: "lab-m12", speaker: V.M_US, text: "Our sales rose by ten percent.", question: "¿Qué palabra oíste?", options: ["rose", "rows"], answer: 0, explanation: "Rose y rows suenan igual: decide el contexto. 'Sales rose' = las ventas subieron." },
 ];
 
-export const labLines = [...dictation, ...numbers, ...minimalPairs].map((i) => ({ speaker: i.speaker, text: i.text }));
+/** Shadowing: escuchar y repetir al mismo tiempo, imitando ritmo y entonación. */
+export const shadowing: DictationItem[] = [
+  { id: "lab-s1", speaker: V.W_US, text: "I'm calling to confirm your appointment for tomorrow at ten.", hint: "Llamada de confirmación" },
+  { id: "lab-s2", speaker: V.M_GB, text: "Unfortunately, the item you ordered is out of stock.", hint: "Atención al cliente" },
+  { id: "lab-s3", speaker: V.W_AU, text: "Could you send me the final version by the end of the day?", hint: "Petición" },
+  { id: "lab-s4", speaker: V.M_US, text: "We've decided to move the launch to early next month.", hint: "Cambio de fecha" },
+  { id: "lab-s5", speaker: V.W_GB, text: "Please make sure you sign in at the front desk.", hint: "Instrucción" },
+  { id: "lab-s6", speaker: V.M_CA, text: "The new system should save us a lot of time.", hint: "Opinión" },
+  { id: "lab-s7", speaker: V.W_CA, text: "Let me check whether the conference room is available.", hint: "Ofrecimiento" },
+  { id: "lab-s8", speaker: V.M_AU, text: "Thanks for waiting. Your table is ready now.", hint: "Restaurante" },
+  { id: "lab-s9", speaker: V.W_US, text: "If you have any questions, don't hesitate to contact me.", hint: "Cierre de correo" },
+  { id: "lab-s10", speaker: V.M_GB, text: "I'm afraid the director is in a meeting until three.", hint: "Recepción" },
+];
+
+/** Habla enlazada: las palabras se unen y algunas casi desaparecen (want to → wanna, did you → didja). */
+export const connected: ChoiceItem[] = [
+  { id: "lab-c1", speaker: V.M_US, text: "Did you get a chance to look at it?", question: "¿Qué frase oíste?", options: ["Did you get a chance to look at it?", "Did she get a chance to look at it?", "Do you get a chance to look at it?"], answer: 0, explanation: "Did you se une como «didju». Got a / get a se unen: «geta»." },
+  { id: "lab-c2", speaker: V.W_GB, text: "I'd like to set up a meeting.", question: "¿Qué frase oíste?", options: ["I like to set up a meeting.", "I'd like to set up a meeting.", "I'd like to sit up at the meeting."], answer: 1, explanation: "La d de I'd casi no suena: escucha el ritmo «aid-laik»." },
+  { id: "lab-c3", speaker: V.M_AU, text: "What are you going to do about it?", question: "¿Qué frase oíste?", options: ["What do you do about it?", "What are you going to do about it?", "What were you doing about it?"], answer: 1, explanation: "Going to se reduce a algo como «gonna»; what are you, a «whaddaya»." },
+  { id: "lab-c4", speaker: V.W_CA, text: "Let me know if you need anything else.", question: "¿Qué frase oíste?", options: ["Let me know if you need anything else.", "Let me know if you needed anything.", "Let's know if you need anything else."], answer: 0, explanation: "Let me suena «lemme» y need anything se une: «needanything»." },
+  { id: "lab-c5", speaker: V.M_GB, text: "We should have called them earlier.", question: "¿Qué frase oíste?", options: ["We should call them earlier.", "We should have called them earlier.", "We could have called them earlier."], answer: 1, explanation: "Should have suena «shoulda». El participio called confirma el pasado." },
+  { id: "lab-c6", speaker: V.W_US, text: "I'm not sure what time it starts.", question: "¿Qué frase oíste?", options: ["I'm not sure what time it starts.", "I'm not sure what time it started.", "I'm sure what time it starts."], answer: 0, explanation: "What time se une: la t de what casi no suena. La s final de starts sí se oye." },
+  { id: "lab-c7", speaker: V.M_CA, text: "Can you hand me that folder?", question: "¿Qué frase oíste?", options: ["Can you hand me that folder?", "Can't you hand me that folder?", "Can you hand in that folder?"], answer: 0, explanation: "Can se reduce («k'n»); can't conserva la vocal fuerte. Hand me suena «hanme»." },
+  { id: "lab-c8", speaker: V.W_AU, text: "It's been a while since we last met.", question: "¿Qué frase oíste?", options: ["It's been a while since we last met.", "It's been awhile since we met last week.", "It was a while since we last met."], answer: 0, explanation: "It's been se une («itsbin») y last met pierde la t de last." },
+];
+
+/** El mismo texto con dos acentos; sirve para reconocerlos (las voces son de EE. UU. y Reino Unido). */
+export const accentPairs = [
+  { id: "lab-a1", text: "The schedule for the new project is on the shared drive.", us: V.W_US, gb: V.W_GB, hint: "schedule: «SKE-dʒul» en EE. UU., «SHE-djul» en Reino Unido." },
+  { id: "lab-a2", text: "Can I ask a quick question about the advertisement?", us: V.M_US, gb: V.M_GB, hint: "ask: a abierta y larga en Reino Unido; advertisement lleva el acento en otra sílaba (ad-VER-tis-ment)." },
+  { id: "lab-a3", text: "We'll need a better water heater for the laboratory.", us: V.W2_US, gb: V.W_GB, hint: "better y water: la t suena como una d suave en EE. UU." },
+  { id: "lab-a4", text: "Either option is fine, but the garage is closer.", us: V.M_US, gb: V.M2_GB, hint: "either («I-dher» / «EE-dher») y garage cambian según el país." },
+];
+
+export const labLines = [
+  ...[...dictation, ...numbers, ...minimalPairs, ...shadowing, ...connected].map((i) => ({ speaker: i.speaker, text: i.text })),
+  ...accentPairs.flatMap((a) => [
+    { speaker: a.us, text: a.text },
+    { speaker: a.gb, text: a.text },
+  ]),
+];

@@ -52,7 +52,7 @@ export default function PracticaPage() {
             badge="Nuevo"
             title="Laboratorio de listening"
             description="Dictado de frases, números y fechas, y palabras que suenan parecido, con tres velocidades y acentos distintos."
-            meta="36 audios · repite solo lo que fallaste"
+            meta="6 ejercicios · 62 audios · repite solo lo que fallaste"
           />
         </TabsContent>
 

@@ -49,6 +49,9 @@ jobs:
           pip install --quiet kokoro-onnx soundfile
           python scripts/generate-audio.py audio-jobs.json
 
+      - name: Medir duración del Listening (AU-01)
+        continue-on-error: true
+        run: npx tsx scripts/listening-timing.ts
       - run: npm run build
         env:
           PAGES_BASE_PATH: ${{ steps.pages.outputs.base_path }}
