@@ -51,6 +51,12 @@ const SCENES: Record<string, string> = {
   "e7-photo-4": "Un garaje con dos escaleras de mano.",
   "e7-photo-5": "Una oficina con dos hombres y un escritorio.",
   "e7-photo-6": "Una calle con árboles y autos.",
+  "e8-photo-1": "Una habitación con un hombre, un rodillo y una pared.",
+  "e8-photo-2": "El vestíbulo de un hotel con un carrito y maletas.",
+  "e8-photo-3": "Un supermercado con una mujer, un carrito y estantes.",
+  "e8-photo-4": "Una terraza con mesas, sillas y sombrillas.",
+  "e8-photo-5": "Una obra con dos personas con casco y un plano.",
+  "e8-photo-6": "La orilla de un lago con kayaks y un estante.",
   // Diagnóstico
   "diag-photo-1": "Una oficina con un hombre, un escritorio y una computadora.",
   "diag-photo-2": "Un salón con sillas y un podio.",

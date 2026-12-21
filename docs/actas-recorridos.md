@@ -61,3 +61,7 @@ Recorrido automático: Listening avanza solo por las 100 preguntas (0 clics), Re
 ## Examen 6 (21 dic 2026)
 
 Recorrido automático: Listening avanza solo por las 100 preguntas (0 clics), Reading empieza solo con 74:58, sin explicaciones visibles, entrega automática única, 2 intentos guardados con la misma sesión, sin errores de página. Duración medida del Listening: **43.6 min** (Part 1: 3.3 · Part 2: 10.4 · Part 3: 17.0 · Part 4: 12.9), sin audios faltantes.
+
+## Examen 7 (21 dic 2026)
+
+Recorrido automático: Listening avanza solo por las 100 preguntas (0 clics), Reading empieza solo con 74:58, sin explicaciones visibles, entrega automática única, 2 intentos guardados con la misma sesión, sin errores de página. Duración medida del Listening: **43.9 min** (Part 1: 3.4 · Part 2: 10.6 · Part 3: 16.9 · Part 4: 13.1), sin audios faltantes.
