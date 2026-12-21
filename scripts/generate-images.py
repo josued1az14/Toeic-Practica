@@ -791,6 +791,8 @@ def bar_chart(label, title, bars, vmax, fmt):
 
 scenes["e1-chart"] = bar_chart("Customer satisfaction by area: price 4.3, product quality 4.5, delivery speed 3.9, customer support 2.1",
     "Customer Satisfaction (1–5)", [("Price", 4.3), ("Product quality", 4.5), ("Delivery speed", 3.9), ("Customer support", 2.1)], 5, lambda v: f"{v:.1f}")
+scenes["e3-chart"] = bar_chart("Percentage of waste recycled: January 20, February 24, March 28, April 41, May 44",
+    "Waste Recycled (%)", [("January", 20), ("February", 24), ("March", 28), ("April", 41), ("May", 44)], 50, lambda v: f"{v}%")
 scenes["e2-chart"] = bar_chart("Monthly web site visits: July 42,000; August 31,000; September 48,000; October 55,000",
     "Web Site Visits", [("July", 42000), ("August", 31000), ("September", 48000), ("October", 55000)], 60000, lambda v: f"{v:,}")
 
