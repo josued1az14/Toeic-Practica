@@ -34,6 +34,8 @@ const photoEx = (image: string, e: Exercise): Exercise => ({
   image: `/images/${image}.svg`,
   imageAlt: e.prompt.replace(/^Foto:\s*/, ""),
   prompt: "Mira la foto y escucha las cuatro frases. ¿Cuál la describe mejor?",
+  // Misma etiqueta que en los exámenes: con o sin personas en la foto (AP-05)
+  skill: e.skill ?? (/No hay personas/.test(e.prompt) ? "fotografía: estado" : "fotografía: acción"),
 });
 
 const L4 = ["A", "B", "C", "D"];

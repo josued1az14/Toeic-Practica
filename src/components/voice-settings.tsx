@@ -50,7 +50,7 @@ function NaturalVoicesCard() {
       <CardContent className="space-y-4">
         <div className="flex items-center justify-between gap-4 rounded-xl border p-4">
           <div className="space-y-1">
-            <p className="font-semibold">Usar voces naturales</p>
+            <p id="natural-voices-label" className="font-semibold">Usar voces naturales</p>
             <p className="text-sm text-muted-foreground">
               {available === null
                 ? "Revisando…"
@@ -60,6 +60,7 @@ function NaturalVoicesCard() {
             </p>
           </div>
           <Switch
+            aria-labelledby="natural-voices-label"
             checked={on && available !== false}
             disabled={!available}
             onCheckedChange={(v) => {
