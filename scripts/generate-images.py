@@ -805,6 +805,8 @@ scenes["e8-chart"] = bar_chart("Monthly electricity use in thousands of kilowatt
     "Electricity Use (thousand kWh)", [("January", 44), ("February", 52), ("March", 39), ("April", 35)], 60, lambda v: f"{v}")
 scenes["e9-chart"] = bar_chart("Preferred training methods: online courses 45 percent, in-person workshops 30 percent, short videos 17 percent, one-on-one coaching 8 percent",
     "Preferred Training Method (%)", [("Online courses", 45), ("Workshops", 30), ("Short videos", 17), ("Coaching", 8)], 50, lambda v: f"{v}%")
+scenes["e10-chart"] = bar_chart("Sales by quarter in millions of dollars: first quarter 1.2, second 1.6, third 1.9, fourth 2.6",
+    "Sales by Quarter ($ millions)", [("Q1", 1.2), ("Q2", 1.6), ("Q3", 1.9), ("Q4", 2.6)], 3, lambda v: f"{v:.1f}")
 scenes["e2-chart"] = bar_chart("Monthly web site visits: July 42,000; August 31,000; September 48,000; October 55,000",
     "Web Site Visits", [("July", 42000), ("August", 31000), ("September", 48000), ("October", 55000)], 60000, lambda v: f"{v:,}")
 

@@ -4,8 +4,8 @@ Generado con `npm run report` el 2026-12-21. No se edita a mano.
 
 | Contenido | Ahora | Meta | Avance |
 | --- | ---: | ---: | --- |
-| Exámenes independientes de 200 | 9 | 10 | ██████████████████░░ 90 % |
-| Preguntas de examen inéditas | 1800 | 2,000 | ██████████████████░░ 90 % |
+| Exámenes independientes de 200 | 10 | 10 | ████████████████████ 100 % |
+| Preguntas de examen inéditas | 2000 | 2,000 | ████████████████████ 100 % |
 | Palabras de vocabulario (sin repetir) | 673 | 3,000 | ████░░░░░░░░░░░░░░░░ 22 % |
 | Ejercicios (lecciones y práctica) | 232 | 1,500 | ███░░░░░░░░░░░░░░░░░ 15 % |
 | Ejercicios con habilidad (para errores) | 0 | 1,250 | ░░░░░░░░░░░░░░░░░░░░ 0 % |
@@ -20,7 +20,7 @@ Generado con `npm run report` el 2026-12-21. No se edita a mano.
 - ✅ **Paso 6.** Examen 7 (200 preguntas)
 - ✅ **Paso 7.** Examen 8 (200 preguntas)
 - ✅ **Paso 8.** Examen 9 (200 preguntas)
-- ⬜ **Paso 9.** Examen 10 (200 preguntas)
+- ✅ **Paso 9.** Examen 10 (200 preguntas)
 - ⬜ **Paso 10.** Vocabulario, lote 1 (~460 palabras)
 - ⬜ **Paso 11.** Vocabulario, lote 2 (~460 palabras)
 - ⬜ **Paso 12.** Vocabulario, lote 3 (~460 palabras)

@@ -69,3 +69,7 @@ Recorrido automático: Listening avanza solo por las 100 preguntas (0 clics), Re
 ## Examen 8 (21 dic 2026)
 
 Recorrido automático: Listening avanza solo por las 100 preguntas (0 clics), Reading empieza solo con 74:58, sin explicaciones visibles, entrega automática única, 2 intentos guardados con la misma sesión, sin errores de página. Duración medida del Listening: **43.5 min** (Part 1: 3.4 · Part 2: 10.3 · Part 3: 16.6 · Part 4: 13.2), sin audios faltantes.
+
+## Examen 9 (21 dic 2026)
+
+Recorrido automático: Listening avanza solo por las 100 preguntas (0 clics), Reading empieza solo con 74:58, sin explicaciones visibles, entrega automática única, 2 intentos guardados con la misma sesión, sin errores de página. Duración medida del Listening: **43.8 min** (Part 1: 3.4 · Part 2: 10.2 · Part 3: 16.8 · Part 4: 13.3), sin audios faltantes.
