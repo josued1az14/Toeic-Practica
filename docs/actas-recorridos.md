@@ -45,3 +45,7 @@ Ajustes hechos para acercarse a los 43–47 min de tolerancia interna:
 ## Lo que esta acta no cubre
 
 Una persona debe escuchar un recorrido real con audífonos para detectar solapamientos o cortes, y probar en iPhone y Android. Ver el PDF «Lo que no puedo hacer».
+
+## Examen 3 (21 dic 2026)
+
+Recorrido automático: Listening avanza solo por las 100 preguntas (0 clics), Reading empieza solo con 74:58, sin explicaciones visibles, entrega automática única, 2 intentos guardados con la misma sesión, sin errores de página. Duración medida del Listening: **46.0 min** (Part 1: 3.5 · Part 2: 10.6 · Part 3: 17.8 · Part 4: 14.2), sin audios faltantes.
