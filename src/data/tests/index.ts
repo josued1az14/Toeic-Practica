@@ -16,6 +16,8 @@ import { exam4Listening } from "./exam4-listening";
 import { exam4Reading } from "./exam4-reading";
 import { exam5Listening } from "./exam5-listening";
 import { exam5Reading } from "./exam5-reading";
+import { exam6Listening } from "./exam6-listening";
+import { exam6Reading } from "./exam6-reading";
 import { mergeTests } from "./full";
 import { reading1 } from "./reading-1";
 import { reading2 } from "./reading-2";
@@ -60,6 +62,7 @@ export const fullExams: FullExam[] = [
   { id: "3", title: "Examen 3", independent: true, listening: exam3Listening, reading: exam3Reading },
   { id: "4", title: "Examen 4", independent: true, listening: exam4Listening, reading: exam4Reading },
   { id: "5", title: "Examen 5", independent: true, listening: exam5Listening, reading: exam5Reading },
+  { id: "6", title: "Examen 6", independent: true, listening: exam6Listening, reading: exam6Reading },
   {
     id: "a",
     independent: false,

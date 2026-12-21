@@ -4,8 +4,8 @@ Generado con `npm run report` el 2026-12-21. No se edita a mano.
 
 | Contenido | Ahora | Meta | Avance |
 | --- | ---: | ---: | --- |
-| Exámenes independientes de 200 | 5 | 10 | ██████████░░░░░░░░░░ 50 % |
-| Preguntas de examen inéditas | 1000 | 2,000 | ██████████░░░░░░░░░░ 50 % |
+| Exámenes independientes de 200 | 6 | 10 | ████████████░░░░░░░░ 60 % |
+| Preguntas de examen inéditas | 1200 | 2,000 | ████████████░░░░░░░░ 60 % |
 | Palabras de vocabulario (sin repetir) | 673 | 3,000 | ████░░░░░░░░░░░░░░░░ 22 % |
 | Ejercicios (lecciones y práctica) | 232 | 1,500 | ███░░░░░░░░░░░░░░░░░ 15 % |
 | Ejercicios con habilidad (para errores) | 0 | 1,250 | ░░░░░░░░░░░░░░░░░░░░ 0 % |
@@ -16,7 +16,7 @@ Generado con `npm run report` el 2026-12-21. No se edita a mano.
 - ✅ **Paso 2.** Examen 3 (200 preguntas)
 - ✅ **Paso 3.** Examen 4 (200 preguntas)
 - ✅ **Paso 4.** Examen 5 (200 preguntas)
-- ⬜ **Paso 5.** Examen 6 (200 preguntas)
+- ✅ **Paso 5.** Examen 6 (200 preguntas)
 - ⬜ **Paso 6.** Examen 7 (200 preguntas)
 - ⬜ **Paso 7.** Examen 8 (200 preguntas)
 - ⬜ **Paso 8.** Examen 9 (200 preguntas)

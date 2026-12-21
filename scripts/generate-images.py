@@ -797,6 +797,8 @@ scenes["e4-chart"] = bar_chart("Sales by region in thousands of dollars: North 5
     "Sales by Region ($ thousands)", [("North", 520), ("East", 410), ("South", 360), ("West", 150)], 600, lambda v: f"{v}")
 scenes["e5-chart"] = bar_chart("Customer complaints by topic: waiting time 120, billing errors 85, deliveries 40, product quality 15",
     "Customer Complaints (last quarter)", [("Waiting time", 120), ("Billing errors", 85), ("Deliveries", 40), ("Product quality", 15)], 140, lambda v: f"{v}")
+scenes["e6-chart"] = bar_chart("How employees travel to work: drive alone 50 percent, bus 25 percent, carpool 15 percent, bicycle 10 percent",
+    "How Employees Get to Work (%)", [("Drive alone", 50), ("Bus", 25), ("Carpool", 15), ("Bicycle", 10)], 60, lambda v: f"{v}%")
 scenes["e2-chart"] = bar_chart("Monthly web site visits: July 42,000; August 31,000; September 48,000; October 55,000",
     "Web Site Visits", [("July", 42000), ("August", 31000), ("September", 48000), ("October", 55000)], 60000, lambda v: f"{v:,}")
 
