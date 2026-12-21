@@ -1,6 +1,10 @@
 import type { VocabTopic } from "@/lib/types";
 import { parseWords } from "../vocabulary-extra";
 import { lote1 } from "./lote-1";
+import { lote2 } from "./lote-2";
+import { lote3 } from "./lote-3";
+import { lote4 } from "./lote-4";
+import { lote5 } from "./lote-5";
 
 /**
  * Banco de vocabulario ampliado (pasos 10–14). Cada lote es un archivo con temas en formato compacto
@@ -14,7 +18,7 @@ export interface VocabBatch {
   topics: { slug: string; title: string; words: string }[];
 }
 
-const BATCHES: VocabBatch[] = [lote1];
+const BATCHES: VocabBatch[] = [lote1, lote2, lote3, lote4, lote5];
 
 export function mergeBank(topics: VocabTopic[]): VocabTopic[] {
   const out = topics.map((t) => ({ ...t, words: [...t.words] }));

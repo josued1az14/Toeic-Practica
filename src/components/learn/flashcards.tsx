@@ -4,7 +4,6 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight, Shuffle, Volume2 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { NARRATOR, playScript } from "@/lib/speech";
 import type { VocabTopic, VocabWord } from "@/lib/types";
 import { VocabIcon } from "@/components/learn/vocab-icons";
@@ -86,47 +85,80 @@ function Deck({ topic }: { topic: VocabTopic }) {
 }
 
 export function Flashcards({ topics }: { topics: VocabTopic[] }) {
+  const [slug, setSlug] = useState(topics[0].slug);
+  const [query, setQuery] = useState("");
+  const topic = topics.find((t) => t.slug === slug) ?? topics[0];
+  const q = query.trim().toLowerCase();
+  const rows: { w: VocabWord; t: VocabTopic }[] = q
+    ? topics.flatMap((t) =>
+        t.words.filter((w) => w.term.toLowerCase().includes(q) || w.es.toLowerCase().includes(q)).map((w) => ({ w, t })),
+      )
+    : topic.words.map((w) => ({ w, t: topic }));
+
   return (
-    <Tabs defaultValue={topics[0].slug}>
-      <TabsList className="flex-nowrap overflow-x-auto [scrollbar-width:none]">
-        {topics.map((t) => (
-          <TabsTrigger key={t.slug} value={t.slug} className="flex-none">
-            {t.title}
-          </TabsTrigger>
-        ))}
-      </TabsList>
-      {topics.map((t) => (
-        <TabsContent key={t.slug} value={t.slug} className="space-y-6">
-          <Deck topic={t} />
-          <div className="overflow-x-auto rounded-xl border">
-            <table className="w-full min-w-[520px] text-sm">
-              <thead className="bg-muted">
-                <tr>
-                  <th className="px-3 py-2 text-left">Palabra</th>
-                  <th className="px-3 py-2 text-left">Tipo</th>
-                  <th className="px-3 py-2 text-left">Significado</th>
-                  <th className="px-3 py-2 text-left">Ejemplo</th>
+    <div className="space-y-6">
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="space-y-1 text-sm">
+          <span className="font-medium">Tema ({topics.length})</span>
+          <select
+            value={slug}
+            onChange={(e) => setSlug(e.target.value)}
+            className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+          >
+            {topics.map((t) => (
+              <option key={t.slug} value={t.slug}>
+                {t.title} · {t.words.length}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="space-y-1 text-sm">
+          <span className="font-medium">Buscar en todos los temas</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Palabra en inglés o en español"
+            className="h-10 w-full rounded-md border bg-background px-3 text-sm"
+          />
+        </label>
+      </div>
+      {!q && <Deck key={topic.slug} topic={topic} />}
+      {q && (
+        <p className="text-sm text-muted-foreground" aria-live="polite">
+          {rows.length === 0 ? "No hay palabras que coincidan." : `${rows.length} palabra${rows.length === 1 ? "" : "s"} encontradas.`}
+        </p>
+      )}
+      {rows.length > 0 && (
+        <div className="overflow-x-auto rounded-xl border">
+          <table className="w-full min-w-[520px] text-sm">
+            <thead className="bg-muted">
+              <tr>
+                <th className="px-3 py-2 text-left">Palabra</th>
+                <th className="px-3 py-2 text-left">Tipo</th>
+                <th className="px-3 py-2 text-left">Significado</th>
+                <th className="px-3 py-2 text-left">Ejemplo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(({ w, t }) => (
+                <tr key={`${t.slug}:${w.term}`} className="border-t">
+                  <td className="px-3 py-2 font-medium">
+                    <span className="flex items-center gap-2">
+                      <VocabIcon term={w.term} topic={t.slug} className="size-4 shrink-0 text-primary" />
+                      {w.term}
+                    </span>
+                    {q && <span className="block text-xs font-normal text-muted-foreground">{t.title}</span>}
+                  </td>
+                  <td className="px-3 py-2 text-muted-foreground">{POS_ES[w.pos]}</td>
+                  <td className="px-3 py-2">{w.es}</td>
+                  <td className="px-3 py-2 text-muted-foreground">{w.example}</td>
                 </tr>
-              </thead>
-              <tbody>
-                {t.words.map((w) => (
-                  <tr key={w.term} className="border-t">
-                    <td className="px-3 py-2 font-medium">
-                      <span className="flex items-center gap-2">
-                        <VocabIcon term={w.term} topic={t.slug} className="size-4 shrink-0 text-primary" />
-                        {w.term}
-                      </span>
-                    </td>
-                    <td className="px-3 py-2 text-muted-foreground">{POS_ES[w.pos]}</td>
-                    <td className="px-3 py-2">{w.es}</td>
-                    <td className="px-3 py-2 text-muted-foreground">{w.example}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </TabsContent>
-      ))}
-    </Tabs>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
   );
 }

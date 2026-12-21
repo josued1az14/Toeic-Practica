@@ -6,7 +6,7 @@ Generado con `npm run report` el 2026-12-21. No se edita a mano.
 | --- | ---: | ---: | --- |
 | Exámenes independientes de 200 | 10 | 10 | ████████████████████ 100 % |
 | Preguntas de examen inéditas | 2000 | 2,000 | ████████████████████ 100 % |
-| Palabras de vocabulario (sin repetir) | 1122 | 3,000 | ███████░░░░░░░░░░░░░ 37 % |
+| Palabras de vocabulario (sin repetir) | 2932 | 3,000 | ████████████████████ 98 % |
 | Ejercicios (lecciones y práctica) | 232 | 1,500 | ███░░░░░░░░░░░░░░░░░ 15 % |
 | Ejercicios con habilidad (para errores) | 0 | 1,250 | ░░░░░░░░░░░░░░░░░░░░ 0 % |
 
@@ -22,10 +22,10 @@ Generado con `npm run report` el 2026-12-21. No se edita a mano.
 - ✅ **Paso 8.** Examen 9 (200 preguntas)
 - ✅ **Paso 9.** Examen 10 (200 preguntas)
 - ✅ **Paso 10.** Vocabulario, lote 1 (~460 palabras)
-- ⬜ **Paso 11.** Vocabulario, lote 2 (~460 palabras)
-- ⬜ **Paso 12.** Vocabulario, lote 3 (~460 palabras)
-- ⬜ **Paso 13.** Vocabulario, lote 4 (~460 palabras)
-- ⬜ **Paso 14.** Vocabulario, lote 5 (~460 palabras)
+- ✅ **Paso 11.** Vocabulario, lote 2 (~460 palabras)
+- ✅ **Paso 12.** Vocabulario, lote 3 (~460 palabras)
+- ✅ **Paso 13.** Vocabulario, lote 4 (~460 palabras)
+- ✅ **Paso 14.** Vocabulario, lote 5 (~460 palabras)
 - ⬜ **Paso 15.** Ejercicios, lote 1 (~250)
 - ⬜ **Paso 16.** Ejercicios, lote 2 (~250)
 - ⬜ **Paso 17.** Ejercicios, lote 3 (~250)

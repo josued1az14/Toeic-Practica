@@ -45,6 +45,18 @@ const TOPIC_ICON: Record<string, LucideIcon> = {
   oficina: Briefcase, finanzas: Coins, "recursos-humanos": Users, viajes: Plane, "marketing-ventas": Megaphone,
   logistica: Truck, tecnologia: Laptop, eventos: UtensilsCrossed, contratos: Scale, vivienda: House, salud: Stethoscope,
   "atencion-cliente": Headset,
+  // temas del banco ampliado (pasos 10–14)
+  manufactura: Factory, restaurantes: Utensils, banca: PiggyBank, medios: Mic, construccion: Wrench, "medio-ambiente": Zap,
+  investigacion: ClipboardCheck, capacitacion: BookOpen, comercio: BadgePercent, seguros: ShieldCheck, gestion: Target,
+  hoteleria: Hotel, "verbos-clave": PenLine, "adjetivos-clave": PenLine, adverbios: PenLine, "phrasal-verbs": PenLine,
+  conectores: Share2, colocaciones: Handshake, "sustantivos-clave": PenLine, correspondencia: Paperclip, telefono: Headset,
+  "tiempo-plazos": CalendarClock, "cifras-tendencias": TrendingUp, negociacion: Handshake, liderazgo: Users,
+  "seguridad-laboral": TriangleAlert, "agricultura-alimentos": Utensils, "arte-cultura": Ticket, "ocio-bienestar": HeartPulse,
+  "transporte-urbano": MapPin, "gobierno-comunidad": Building2, "diseno-producto": Rocket, opiniones: Smile, clima: Compass,
+  carrera: Briefcase, presentaciones: Mic, "compras-proveedores": Receipt, "comercio-exterior": Map, "espacios-trabajo": Building2,
+  "viajes-negocios": Luggage, "familias-palabras": Languages, "servicios-profesionales": Handshake, "autos-talleres": Wrench,
+  turismo: Map, "marketing-digital": Megaphone, hogar: Sofa, "expresiones-trabajo": Briefcase, "reuniones-virtuales": Laptop,
+  contabilidad: Calculator, "celebraciones-oficina": Award, "locales-comerciales": Building2,
 };
 
 /** "promote" aparece en dos temas: en marketing significa promocionar. */
