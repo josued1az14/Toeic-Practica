@@ -1,9 +1,13 @@
 import { NARRATOR_ID } from "@/lib/exam";
+import { recordedAccent } from "@/lib/tts-voices";
 import type { AudioLine, Speaker } from "@/lib/types";
 
 export function Transcript({ lines, speakers = [] }: { lines: AudioLine[]; speakers?: Speaker[] }) {
   const label = (id: string) => (id === NARRATOR_ID ? "Narrator" : speakers.find((s) => s.id === id)?.label ?? id);
-  const accent = (id: string) => speakers.find((s) => s.id === id)?.accent;
+  const accent = (id: string) => {
+    const a = speakers.find((s) => s.id === id)?.accent;
+    return a ? recordedAccent(a) : undefined;
+  };
   return (
     <details className="rounded-lg bg-muted/60 p-3 text-sm" open>
       <summary className="cursor-pointer font-medium">Transcripción</summary>

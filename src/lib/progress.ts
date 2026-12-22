@@ -138,6 +138,10 @@ export const progress = {
     activity.add(0, 1);
     update((s) => ({ ...s, exercises: { ...s.exercises, [id]: correct } }));
   },
+  /** Resultado sin sumar actividad (el laboratorio ya la registra con su propio reloj). */
+  markResult(id: string, correct: boolean) {
+    update((s) => ({ ...s, exercises: { ...s.exercises, [id]: correct } }));
+  },
   setGoal(goal: Goal | null) {
     update((s) => ({ ...s, goal }));
   },

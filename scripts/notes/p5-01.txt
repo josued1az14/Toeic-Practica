@@ -1,0 +1,375 @@
+@pr5-1
+by = Marca la fecha límite: se entrega antes o, a más tardar, el viernes al mediodía.
+until = Expresa una acción que continúa hasta ese momento: «The office will remain open until noon».
+since = Señala el inicio de un período que llega hasta hoy: «since Monday».
+during = Sitúa algo dentro de un intervalo: «during the meeting». No marca un límite.
+@pr5-2
+rely = Verbo (confiar): no puede ir después de «very».
+reliable = Adjetivo: «very + adjetivo» describe a la asistente después de «is».
+reliably = Adverbio: modifica verbos, no puede describir a una persona después de «is».
+reliance = Sustantivo (dependencia): «very reliance» no es posible.
+@pr5-3
+works = Presente simple: no conecta un período que empezó en 2019 con hoy.
+worked = Pasado simple: no combina con «since», que llega hasta el presente.
+has worked = Present perfect: acción que empezó en 2019 y sigue. Es lo que pide «since».
+is working = Presente continuo: describe algo temporal ahora, no desde 2019.
+@pr5-4
+attend = Forma base: después de «was» no puede ir el infinitivo sin «to».
+attending = «Was attending» es activo; con «by more than 500 people» hace falta pasiva.
+attendance = Sustantivo (asistencia): no funciona como verbo después de «was».
+attended = Participio: «was attended by» forma la voz pasiva.
+@pr5-5
+if = Introduce una condición: «si tienes preguntas».
+despite = Preposición de contraste: va con sustantivo, no con «you have».
+during = Preposición de tiempo: va con un sustantivo («during the call»).
+unless = Significa «a menos que»: invertiría el sentido (contactar si NO tienes preguntas).
+@pr5-6
+confident = Adjetivo: describe sustantivos, no al verbo «spoke».
+confidence = Sustantivo: «spoke confidence» no es posible.
+confidently = Adverbio: dice cómo habló.
+confide = Verbo (confiar un secreto): ya hay verbo en la oración.
+@pr5-7
+Although = Conjunción: necesita sujeto y verbo («Although traffic was heavy»).
+Despite = Preposición de contraste: va con un sustantivo, «the heavy traffic».
+Because = Indica causa, no contraste; además necesita sujeto y verbo.
+Unless = «A menos que»: no expresa contraste y pide una oración.
+@pr5-8
+expensive = Adjetivo simple: «the expensive hotel in the city» no compara.
+more expensive = Comparativo: compara dos cosas y suele llevar «than».
+expensively = Adverbio: no puede describir al sustantivo «hotel».
+most expensive = Superlativo: «the most… in the city» compara con todos.
+@pr5-9
+receive = Forma plural: «each» es singular y pide «-s».
+receives = Singular: concuerda con «each employee».
+receiving = Gerundio: la oración necesita un verbo conjugado.
+have received = «Have» es plural: con «each» sería «has received».
+@pr5-10
+within = «Dentro de» un plazo: en tres días hábiles o menos.
+among = «Entre» varios elementos de un grupo, no un plazo.
+along = «A lo largo de» un camino o una línea.
+between = «Entre» dos puntos: «between Monday and Friday».
+@pr5-11
+move = Forma base: después de «suggest» va -ing o «that».
+moving = Suggest + -ing: «suggested moving».
+to moving = «Suggest to» no se usa con verbo.
+moved = Pasado: no puede seguir directamente a otro verbo conjugado.
+@pr5-12
+who = Pronombre sujeto: no expresa posesión.
+whom = Pronombre objeto: no expresa posesión.
+whose = Posesivo: «the manager whose office» = el gerente cuya oficina.
+which = Para cosas: no indica de quién es la oficina.
+@pr5-13
+which = Para cosas, no para personas.
+whose = Posesivo: necesitaría un sustantivo después («whose language»).
+what = No introduce una cláusula relativa después de un sustantivo.
+who = Para personas y como sujeto de «can speak».
+@pr5-14
+expand = Expandir: se amplían las operaciones a otra región.
+expect = Esperar: «expect its operations to South America» no tiene sentido.
+expose = Exponer: no encaja con operaciones de una empresa.
+explain = Explicar: no se «explica» algo hacia una región.
+@pr5-15
+will have = Después de «if» en una condición real no se usa «will».
+had = Pasado: sería el segundo condicional y la otra parte pediría «would».
+having = Gerundio: la cláusula con «if» necesita un verbo conjugado.
+have = Presente: «if + presente» en el primer condicional.
+@pr5-785-1
+notify = Lleva primero a la persona: «notify Mr. Shaw of any errors».
+report = «Report something to someone»: «report any errors to Mr. Shaw».
+inform = Lleva primero a la persona: «inform Mr. Shaw of the errors».
+tell = Lleva primero a la persona: «tell Mr. Shaw about the errors».
+@pr5-785-2
+regardless = «Regardless of» = sin importar: abierto a todos sin importar el departamento.
+regarding = Significa «acerca de» y no lleva «of» después.
+regarded = Participio de «regard»: «regarded of» no existe.
+regard = «In regard to» sí existe, pero «regard of» no.
+@pr5-785-3
+at = Indica un nivel final: «rose to 15 percent» o «stood at 15 percent».
+for = No expresa la cantidad de un cambio.
+by = La cantidad del cambio: «rose by 15 percent».
+of = Se usa con el sustantivo: «a rise of 15 percent», no con el verbo.
+@pr5-785-4
+are submitted = Indicativo: después de «ask that» se usa la forma base.
+will be submitted = Futuro: el subjuntivo después de «ask that» no lleva «will».
+submitting = Gerundio: la cláusula con «that» necesita verbo.
+be submitted = Forma base (subjuntivo) en pasiva: «that all reports be submitted».
+@pr5-900-1
+the team met = Orden normal: «not only» al inicio exige invertir.
+did the team meet = Inversión con auxiliar: «Not only did the team meet the deadline».
+the team did meet = Énfasis sin inversión: con «not only» al inicio sigue faltando el auxiliar delante.
+met the team = Invierte el verbo principal, no el auxiliar: no es correcto.
+@pr5-900-2
+experience = «Should you + forma base» = «If you experience».
+experienced = Participio: después de «should» va la forma base.
+experiencing = Gerundio: «should experiencing» no existe.
+to experience = «Should» es modal y no lleva «to».
+@pr5-900-3
+whereas = Contrasta dos hechos («mientras que»), no marca un límite de tiempo.
+so that = Expresa propósito («para que»), no tiempo.
+until = «Hasta que»: el contrato sigue vigente hasta que alguien lo termine.
+by the time = «Para cuando»: pide una acción completada antes, no algo que sigue.
+@pr5-900-4
+for = «Subject for» no es una expresión correcta.
+on = «Subject on» no se usa.
+with = «Subject with» no se usa.
+to = Expresión fija «subject to» = sujeto a, depende de.
+@b1-p5-001
+reliably = Adverbio: después de «very» y unido a «easy» por «and» hace falta un adjetivo.
+reliance = Sustantivo: no puede ir después de «very».
+reliable = Adjetivo, paralelo a «easy»: fácil de instalar y muy confiable.
+rely = Verbo: no puede describir al software.
+@b1-p5-002
+until = La acción seguiría hasta fin de mes; aquí hay una fecha límite.
+since = Marca el inicio de un período, no un límite.
+among = «Entre» varios: no se usa con fechas.
+by = Fecha límite: a más tardar a fin de mes.
+@b1-p5-003
+launches = Presente: «last Friday» pide pasado.
+launched = Pasado simple con «last Friday».
+will launch = Futuro: contradice «last Friday».
+launching = Gerundio: falta un verbo conjugado.
+@b1-p5-004
+speedy = Adjetivo: después de «the» y antes de «of» va un sustantivo.
+speed = Sustantivo: «the speed of our delivery service».
+speedily = Adverbio: no puede ser el objeto de «appreciate».
+speeds up = Verbo: no puede ir después de «the».
+@b1-p5-005
+reserved = Participio: «must be reserved» es pasiva.
+reserve = Forma base: «must be reserve» no es correcto.
+reserving = «Must be reserving» es activo y la sala no reserva nada.
+reservation = Sustantivo: «be reservation» no tiene sentido.
+@b1-p5-006
+nor = Pareja fija: «neither… nor».
+or = Va con «either», no con «neither».
+and = Va con «both», no con «neither».
+but = Va con «not only… but also», no con «neither».
+@b1-p5-007
+between = «Entre» dos puntos: no forma la expresión de distancia.
+among = «Entre» los miembros de un grupo.
+within = «Within walking distance of» = a poca distancia a pie de.
+across = «Al otro lado de»: «across walking distance» no se usa.
+@b1-p5-008
+works = Presente simple: no une seis años pasados con hoy.
+is working = Presente continuo: temporal, no un período de seis años.
+work = Forma plural: el sujeto es singular.
+has worked = Present perfect con «for six years» hasta hoy.
+@b1-p5-009
+relevant = Adjetivo antes del sustantivo «experience».
+relevance = Sustantivo: «relevance experience» no es posible.
+relevantly = Adverbio: no describe sustantivos.
+relevancy = Sustantivo, igual que relevance.
+@b1-p5-010
+mistaken = Adjetivo o participio: no modifica al verbo «was delivered».
+mistake = Sustantivo o verbo: no encaja después del verbo.
+mistakes = Plural del sustantivo: no describe cómo se entregó.
+mistakenly = Adverbio: por error.
+@b1-p5-011
+Although = Conjunción: necesita sujeto y verbo después.
+Despite = Preposición de contraste + sustantivo («the heavy rain»).
+Because = Causa, no contraste: el concierto siguió a pesar de la lluvia.
+Unless = «A menos que»: no expresa contraste.
+@b1-p5-012
+faster = Comparativo con «than».
+fast = Forma simple: no compara con «than».
+fastest = Superlativo: va con «the» y no con «than».
+more fast = Los adjetivos cortos forman el comparativo con -er.
+@b1-p5-013
+whose = Posesivo: el empleado cuyo auto.
+who = Pronombre sujeto: no expresa posesión.
+which = Para cosas: no expresa de quién es el auto.
+whom = Objeto de persona: no expresa posesión.
+@b1-p5-014
+mandate = Sustantivo o verbo: «is mandate» no describe la sesión.
+mandating = «Is mandating» sería que la sesión obliga a algo.
+mandatory = Adjetivo: obligatoria.
+mandated by = Necesitaría un agente después de «by»: «mandated by law».
+@b1-p5-015
+arrived = Pasado: la otra parte usa «will start» (primer condicional).
+arrives = Presente después de «if»: primer condicional.
+will arrive = No se usa «will» después de «if» en una condición.
+arriving = Gerundio: falta un verbo conjugado.
+@b1-p5-016
+him = Pronombre objeto: no puede ir delante de un sustantivo.
+he = Pronombre sujeto: no va delante de «assistant».
+his = Posesivo antes del sustantivo: su asistente.
+himself = Reflexivo: no va delante de un sustantivo.
+@b1-p5-017
+several = Varios: con plurales contables como volunteers.
+much = Para incontables: «much water».
+a little = Para incontables: «a little time».
+every = Va con singular: «every volunteer».
+@b1-p5-018
+effect = Sustantivo: «take effect» = entrar en vigor.
+affect = Verbo (afectar): «take affect» es un error común.
+effective = Adjetivo: «become effective» sí, «take effective» no.
+effectively = Adverbio: no completa «take».
+@b1-p5-019
+wearing = «Be required + -ing» no es correcto.
+to wear = «Be required to + forma base».
+wear = Falta «to».
+worn = Participio: no sigue a «required».
+@b1-p5-020
+overwhelmingly = Adverbio: intensifica al adjetivo «positive».
+overwhelming = Adjetivo: no puede modificar a otro adjetivo.
+overwhelm = Verbo: no encaja antes de «positive».
+overwhelmed = Participio: describe cómo se siente alguien, no modifica a «positive».
+@b1-p5-021
+on = Días de la semana: «on Mondays».
+in = Meses, años o partes del día: «in May».
+at = Horas: «at noon».
+by = Fecha límite, no un día habitual.
+@b1-p5-022
+postponing = Suggest + -ing.
+to postpone = «Suggest to + verbo» no se usa.
+postpone = Forma base sin «that»: no sigue directamente a «suggested».
+postponed = Pasado: no puede ir después de otro verbo conjugado.
+@b1-p5-023
+have = Plural: «each of» toma verbo singular.
+having = Gerundio: falta un verbo conjugado.
+has = Singular con «each of the rooms».
+are having = Plural y continuo: no describe una característica permanente.
+@b1-p5-024
+more = Comparativo: «the more popular item in our store» no se usa.
+much = Intensifica comparativos («much more»), no forma superlativos.
+many = Cuantificador de plurales: no va antes de un adjetivo.
+most = «The most popular» = el más popular.
+@b1-p5-025
+or = Alternativa: con tarjeta o en efectivo.
+nor = Va con «neither» o con una negación.
+so = Introduce una consecuencia, no una alternativa.
+yet = Introduce contraste («pero»).
+@b1-p5-026
+careful = Adjetivo: no modifica al participio «organized».
+carefully = Adverbio: organizados cuidadosamente.
+care = Sustantivo o verbo: no encaja antes del participio.
+cared = Participio de otro verbo: «cared organized» no tiene sentido.
+@b1-p5-027
+detail = Singular: «several» pide plural.
+detailed = Adjetivo o participio: «several detailed» deja la frase sin sustantivo.
+detailing = Gerundio: no funciona como sustantivo plural.
+details = Sustantivo plural después de «several».
+@b1-p5-028
+had = Past perfect: la presentación empezó antes de que llegáramos.
+has = Present perfect: no combina con «by the time we arrived» en pasado.
+have = Plural y presente: no concuerda.
+was = «Was already started» sería pasiva; la presentación empezó sola.
+@b1-p5-029
+with = Expresión fija «with the help of».
+by = Indica el agente («written by three interns»), no «the help».
+from = «From the help of» no se usa.
+of = «Of the help of» no se usa.
+@b1-p5-030
+pleasantly = Adverbio: intensifica al adjetivo «surprised».
+pleasant = Adjetivo: no modifica a otro adjetivo.
+pleasure = Sustantivo: no encaja antes de «surprised».
+please = Verbo o palabra de cortesía: no modifica al adjetivo.
+@b1-p5-031
+for = «Responsible for + -ing».
+of = «Responsible of» es un error común.
+to = «Responsible to» indica ante quién respondes, no la tarea.
+with = No forma la colocación.
+@b1-p5-032
+so much = Pide un sustantivo o «that»: no va antes de «to».
+enough = Adjetivo + enough + to: lo bastante grande para.
+too = Va antes del adjetivo («too small to»), no después.
+very = Va antes del adjetivo y no conecta con «to».
+@b1-p5-033
+at = «Impressed at» se oye poco: la colocación estándar es «by» o «with».
+on = No forma colocación con «impressed».
+by = «Impressed by» = impresionado por.
+for = No forma colocación con «impressed».
+@b1-p5-034
+increase = Presente: «since last year» pide present perfect.
+have increased = Present perfect con «since».
+increasing = Gerundio: falta verbo conjugado.
+are increased = Pasiva: las ventas suben solas, nadie las «aumenta».
+@b1-p5-035
+during = Va con sustantivo («during the night»), no con «you leave».
+since = Desde un momento: no tiene sentido aquí.
+before = Antes de salir.
+until = «Hasta que salgas»: las puertas deben estar cerradas antes, no hasta.
+@b1-p5-036
+largest = Superlativo: necesitaría «the largest».
+large than = Falta -er: sería «larger than».
+larger = Comparativo: una sala más grande que la original.
+largely = Adverbio: «en gran parte».
+@b1-p5-037
+large = Adjetivo: no modifica a «due to».
+larger = Comparativo: no hay comparación.
+largeness = Sustantivo: no encaja.
+largely = Adverbio: «largely due to» = en gran parte debido a.
+@b1-p5-038
+supervised = «Will be + participio»: pasiva.
+supervise = Forma base: «will be supervise» no es correcto.
+supervising = Activo: los becarios no supervisan, son supervisados.
+supervisor = Sustantivo: no funciona como verbo.
+@b1-p5-039
+So = Introduce una consecuencia, no una condición.
+Although = Contraste: no tiene sentido aquí.
+If = Condición: si necesitas ayuda.
+Because = Causa: «porque necesitas ayuda, presiona» suena a orden lógica errónea.
+@b1-p5-040
+was = Inversión: «Not only was the project finished early».
+it was = Orden normal: «not only» al inicio exige invertir.
+did = «Did the project finished» no es correcto: la pasiva usa «was».
+has = «Has the project finished» cambia el tiempo y no es pasiva.
+@b1-p5-041
+select = Verbo o adjetivo: «a wide select of» no es correcto.
+selective = Adjetivo: «a wide selective of» no tiene sustantivo.
+selection = Sustantivo: «a wide selection of» = una gran variedad de.
+selected = Participio: no funciona como sustantivo.
+@b1-p5-042
+closely = Adverbio: trabajan en estrecha colaboración.
+close = Adjetivo o adverbio de distancia física: «work close» no expresa colaboración.
+closed = Participio: no modifica al verbo.
+closure = Sustantivo (cierre): no encaja.
+@b1-p5-043
+because = Conjunción: necesita sujeto y verbo después.
+although = Contraste: no hay contraste.
+unless = Condición negativa: no tiene sentido.
+because of = Preposición de causa + sustantivo.
+@b1-p5-044
+repairing = «Need + -ing» tiene sentido pasivo: necesita ser reparada.
+repair it = Repite «it»: el sujeto ya es «the printer».
+to repairing = «Need to» va con forma base, no con -ing.
+repaired it = Pasado + «it»: no encaja después de «needs».
+@b1-p5-045
+considered = Pasado: «at its next meeting» habla del futuro.
+has considered = Present perfect: no combina con «next meeting».
+considering = Gerundio: falta verbo conjugado.
+will consider = Futuro con «at its next meeting».
+@b1-p5-046
+many = Para plurales contables: «information» es incontable.
+few = Para plurales contables.
+more = Funciona con incontables: «more information».
+several = Para plurales contables.
+@b1-p5-047
+whose = Posesivo: pediría un sustantivo después.
+which = Para cosas, no para personas.
+what = No introduce una relativa después de un sustantivo.
+who = Personas como sujeto de «have».
+@b1-p5-048
+careful = Adjetivo: no modifica al verbo «read».
+carefully = Adverbio: lee con cuidado.
+care = Sustantivo o verbo: no encaja al final.
+careless = Adjetivo con el sentido contrario.
+@b1-p5-049
+at = Indica un punto o nivel, no la cantidad que se reduce.
+by = Cantidad del cambio: reducir en 20 minutos.
+of = Va con sustantivos: «a reduction of 20 minutes».
+on = No expresa una cantidad de cambio.
+@b1-p5-050
+be = Forma base después de «insist that».
+is = Indicativo: después de «insist that» se usa la forma base.
+was = Pasado: el subjuntivo no cambia con el tiempo.
+will be = Futuro: el subjuntivo no lleva «will».
+@b1-p5-051
+construction = Sustantivo después de «the».
+construct = Verbo: no va después de «the».
+constructive = Adjetivo (constructivo): sin sustantivo.
+constructed = Participio: no funciona como sujeto.
+@b1-p5-052
+between = Entre dos momentos: necesitaría «and».
+among = Entre los miembros de un grupo.
+alongside = Al lado de: no expresa tiempo.
+throughout = Durante toda la temporada.

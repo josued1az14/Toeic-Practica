@@ -90,6 +90,10 @@ export function ExamConfigForm({ tests, fullExams, onStart }: Props) {
   const exposure = picked.length ? exposureOf(picked, attempts) : 0;
   const hasListening = picked.some((t) => t.section === "listening");
   const hasReading = picked.some((t) => t.section === "reading");
+  // El tiempo de Reading sale de la prueba elegida: 75 min en el examen completo, 38 en un simulacro de 50.
+  const readingMinutes = picked.find((t) => t.section === "reading")?.minutes;
+  const listeningMinutes = picked.find((t) => t.section === "listening")?.minutes;
+  const readingText = readingMinutes ? `Reading con ${readingMinutes} min que no se detienen` : "Reading con el reloj de la prueba, que no se detiene";
 
   return (
     <Form {...form}>
@@ -154,7 +158,7 @@ export function ExamConfigForm({ tests, fullExams, onStart }: Props) {
                                   value={t.id}
                                   selected={field.value === t.id}
                                   title={t.title}
-                                  detail={`${t.description} ${count(t)} preguntas.`}
+                                  detail={`${t.description} ${count(t)} preguntas · ${t.section === "reading" ? `${t.minutes} min` : `≈ ${t.minutes} min de audio`}.`}
                                 />
                               ))}
                           </div>
@@ -171,7 +175,7 @@ export function ExamConfigForm({ tests, fullExams, onStart }: Props) {
                         {tests
                           .filter((t) => t.variant === "challenge")
                           .map((t) => (
-                            <Choice key={t.id} value={t.id} selected={field.value === t.id} title={t.title} detail={`${count(t)} preguntas.`} />
+                            <Choice key={t.id} value={t.id} selected={field.value === t.id} title={t.title} detail={`${count(t)} preguntas · ${t.section === "reading" ? `${t.minutes} min` : `≈ ${t.minutes} min de audio`}.`} />
                           ))}
                       </div>
                     </TabsContent>
@@ -206,7 +210,7 @@ export function ExamConfigForm({ tests, fullExams, onStart }: Props) {
                     {
                       v: "examen",
                       t: "Simulacro estricto",
-                      d: "Audio continuo sin pausas ni repeticiones, Reading con 75 min que no se detienen. Cuenta para tu puntaje.",
+                      d: `Audio continuo sin pausas ni repeticiones, ${readingText}. Cuenta para tu puntaje.`,
                     },
                     {
                       v: "practica",
@@ -276,6 +280,22 @@ export function ExamConfigForm({ tests, fullExams, onStart }: Props) {
               </FormItem>
             )}
           />
+        )}
+
+        {picked.length > 0 && (
+          <div role="status" className="flex gap-3 rounded-lg border bg-card p-4 text-sm">
+            <Timer className="mt-0.5 size-4 shrink-0 text-primary" />
+            <p>
+              <strong>Tiempo de esta prueba:</strong>{" "}
+              {[
+                hasListening && `Listening ≈ ${listeningMinutes ?? 45} min de audio`,
+                hasReading && `Reading ${readingMinutes} min${mode === "practica" ? " si dejas el cronómetro encendido" : ""}`,
+              ]
+                .filter(Boolean)
+                .join(" · ")}
+              .
+            </p>
+          </div>
         )}
 
         {mode === "examen" && picked.length > 0 && (

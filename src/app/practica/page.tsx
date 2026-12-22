@@ -6,6 +6,7 @@ import { HashTabs } from "@/components/hash-tabs";
 import { HubCard } from "@/components/hub-card";
 import { PracticeView } from "@/components/learn/practice-view";
 import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { labLines } from "@/data/listening-lab";
 import { reviewTopics } from "@/data/review-topics";
 import { wordLists } from "@/data/word-lists";
 
@@ -52,7 +53,7 @@ export default function PracticaPage() {
             badge="Nuevo"
             title="Laboratorio de listening"
             description="Dictado de frases, números y fechas, y palabras que suenan parecido, con tres velocidades y acentos distintos."
-            meta="6 ejercicios · 62 audios · repite solo lo que fallaste"
+            meta={`6 ejercicios · ${labLines.length} audios · tus fallos pasan a «Mis errores»`}
           />
         </TabsContent>
 

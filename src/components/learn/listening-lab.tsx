@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { accentPairs, connected, dictation, minimalPairs, numbers, shadowing, type ChoiceItem, type DictationItem } from "@/data/listening-lab";
 import { activity } from "@/lib/activity";
+import { progress } from "@/lib/progress";
+import { recordedAccent } from "@/lib/tts-voices";
 import { playScript, stopSpeech } from "@/lib/speech";
 import type { Speaker } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -118,7 +120,7 @@ function Dictation({ rate }: { rate: number }) {
           <Volume2 /> Escuchar
         </Button>
         <span className="text-sm text-muted-foreground">
-          Tema: {item.hint} · acento {item.speaker.accent}
+          Tema: {item.hint} · voz de {recordedAccent(item.speaker.accent)}
         </span>
       </div>
       <label className="block space-y-1.5">
@@ -147,6 +149,11 @@ function Dictation({ rate }: { rate: number }) {
             {Math.round(result.score * 100)} % de las palabras. Las subrayadas son las que faltaron: escucha otra vez y fíjate
             en cómo se unen con la palabra anterior.
           </p>
+          {item.tip && (
+            <p className="text-sm">
+              <strong>Pronunciación:</strong> {item.tip}
+            </p>
+          )}
           <Button
             onClick={() => {
               if (result.score < 1) setMissed((m) => [...m, item]);
@@ -164,8 +171,11 @@ function Dictation({ rate }: { rate: number }) {
           variant="outline"
           disabled={!typed.trim()}
           onClick={() => {
-            setResult(compare(item.text, typed));
+            const r = compare(item.text, typed);
+            setResult(r);
             timer.log();
+            // Va a «Mis errores» si faltó más de una palabra de cada diez
+            progress.markResult(item.id, r.score >= 0.9);
           }}
         >
           Comprobar
@@ -214,7 +224,7 @@ function ChoiceDrill({ items, rate }: { items: ChoiceItem[]; rate: number }) {
         <Button onClick={() => play(item.speaker, item.text, rate)}>
           <Volume2 /> Escuchar
         </Button>
-        <span className="text-sm text-muted-foreground">acento {item.speaker.accent}</span>
+        <span className="text-sm text-muted-foreground">voz de {recordedAccent(item.speaker.accent)}</span>
       </div>
       <fieldset className="space-y-2">
         <legend className="mb-2 font-semibold">{item.question}</legend>
@@ -229,6 +239,7 @@ function ChoiceDrill({ items, rate }: { items: ChoiceItem[]; rate: number }) {
                 onClick={() => {
                   setPicked(k);
                   timer.log();
+                  progress.markResult(item.id, k === item.answer);
                   if (k === item.answer) setCorrect((c) => c + 1);
                   else setMissed((m) => [...m, item]);
                 }}
@@ -331,10 +342,19 @@ function Shadowing({ rate }: { rate: number }) {
           {showText ? "Ocultar texto" : "Ver texto"}
         </Button>
         <span className="text-sm text-muted-foreground">
-          {item.hint} · acento {item.speaker.accent}
+          {item.hint} · voz de {recordedAccent(item.speaker.accent)}
         </span>
       </div>
-      {showText && <p className="rounded-lg border p-4 text-[17px] leading-relaxed">{item.text}</p>}
+      {showText && (
+        <div className="space-y-2 rounded-lg border p-4">
+          <p className="text-[17px] leading-relaxed">{item.text}</p>
+          {item.tip && (
+            <p className="text-sm text-muted-foreground">
+              <strong className="text-foreground">Pronunciación:</strong> {item.tip}
+            </p>
+          )}
+        </div>
+      )}
 
       <div className="space-y-3 rounded-lg border border-dashed p-4">
         <p className="text-sm font-semibold">Grabarte para comparar (opcional)</p>
@@ -429,6 +449,7 @@ function Accents({ rate }: { rate: number }) {
                 setPicked(k);
                 timer.log();
                 if (k === gbIndex) setScore((n) => n + 1);
+                progress.markResult(item.id, k === gbIndex);
               }}
               className={cn(
                 "rounded-lg border px-5 py-2.5 font-semibold",

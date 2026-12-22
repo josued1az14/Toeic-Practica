@@ -114,6 +114,8 @@ export interface Exercise {
   level?: 600 | 785 | 900;
   /** Habilidad (misma etiqueta que en los exámenes): sirve para dar un ejercicio nuevo tras un error. */
   skill?: string;
+  /** Por qué cada opción es correcta o no (mismo orden que options). Se muestra al responder. */
+  notes?: string[];
 }
 
 export interface Lesson {

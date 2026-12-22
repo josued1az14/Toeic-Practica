@@ -10,8 +10,9 @@ export default function ErroresPage() {
       <div className="space-y-2">
         <h1 className="text-3xl font-extrabold sm:text-4xl">Mis errores</h1>
         <p className="text-muted-foreground">
-          Las preguntas que fallaste en los simulacros. Respóndelas otra vez y, cuando las domines, quítalas de la lista.
-          Si vuelves a hacer el simulacro y la contestas bien, se quita sola.
+          Todo lo que fallaste en un solo lugar: simulacros, diagnóstico, práctica por parte, lecciones y laboratorio. Respóndelo
+          aquí mismo, lee por qué cada opción es correcta o no, abre la regla y prueba un ejercicio parecido. Cuando aciertes, se
+          quita de la lista.
         </p>
       </div>
       <MistakesView />

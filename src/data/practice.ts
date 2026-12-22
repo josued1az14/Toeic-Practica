@@ -1,6 +1,7 @@
 import type { Exercise, Part } from "@/lib/types";
 import { bankFor } from "./practice-bank";
 import { levelExercises } from "./practice-levels";
+import { OPTION_NOTES } from "./option-notes";
 
 /**
  * Práctica por parte: ejercicios cortos y propios para cada parte del examen.
@@ -216,9 +217,15 @@ const baseParts: PracticePart[] = [
 ];
 
 /** Los ejercicios originales son meta 600; se suman los de 785 y 900 de practice-levels.ts. */
+/** Explicación por opción (scripts/notes): se une por el texto de la opción, porque el banco reordena las opciones. */
+const withNotes = (e: Exercise): Exercise => {
+  const n = OPTION_NOTES[e.id];
+  return n ? { ...e, notes: e.options.map((o) => n[o] ?? "") } : e;
+};
+
 export const practiceParts: PracticePart[] = baseParts.map((p) => ({
   ...p,
-  exercises: [...p.exercises.map((e) => ({ ...e, level: e.level ?? (600 as const) })), ...levelExercises[p.part], ...bankFor(p.part)],
+  exercises: [...p.exercises.map((e) => ({ ...e, level: e.level ?? (600 as const) })), ...levelExercises[p.part], ...bankFor(p.part)].map(withNotes),
 }));
 
 export const LEVELS = [

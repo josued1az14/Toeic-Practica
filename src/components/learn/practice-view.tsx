@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Headphones, BookOpenText, Lightbulb } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { ExerciseList } from "@/components/learn/exercise-list";
+import { PracticeSessionPanel } from "@/components/learn/practice-session";
 import { PartGuide } from "@/components/learn/part-guide";
 import { LEVELS, practiceParts } from "@/data/practice";
 import { useProgress } from "@/lib/progress";
@@ -16,6 +16,7 @@ export function PracticeView() {
   const state = useProgress();
   const [level, setLevel] = useState<"all" | 600 | 785 | 900>("all");
   const [skill, setSkill] = useState<string | null>(null);
+  const [focusId, setFocusId] = useState<string | null>(null);
   // Enlace directo: /practica/?parte=5 (hoja de respuestas) o /practica/?parte=5&habilidad=conectores (tras un error)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -24,12 +25,11 @@ export function PracticeView() {
     if (practiceParts.some((p) => p.part === n)) setPart(n as typeof part);
     const h = params.get("habilidad");
     if (h) setSkill(h);
+    const ej = params.get("ej");
+    if (ej) setFocusId(ej);
   }, []);
   const current = practiceParts.find((p) => p.part === part) ?? practiceParts[0];
-  const bySkill = skill ? current.exercises.filter((e) => e.skill === skill) : [];
-  // AP-05: primero los ejercicios de esa habilidad que aún no has resuelto
-  const freshBySkill = [...bySkill.filter((e) => !state.exercises[e.id]), ...bySkill.filter((e) => state.exercises[e.id])];
-  const visible = freshBySkill.length ? freshBySkill : current.exercises.filter((e) => level === "all" || e.level === level);
+  const pool = current.exercises.filter((e) => level === "all" || e.level === level);
   const levelInfo = LEVELS.find((l) => l.value === level);
 
   return (
@@ -41,7 +41,11 @@ export function PracticeView() {
           return (
             <button
               key={p.part}
-              onClick={() => setPart(p.part)}
+              onClick={() => {
+                setPart(p.part);
+                setSkill(null);
+                setFocusId(null);
+              }}
               className={cn(
                 "flex flex-col items-center gap-1 rounded-lg border bg-card p-2 text-sm transition-colors hover:border-foreground/40",
                 part === p.part && "border-primary bg-primary text-primary-foreground hover:border-primary [&_svg]:text-primary-foreground [&_span]:text-primary-foreground/80"
@@ -111,18 +115,18 @@ export function PracticeView() {
         </p>
       </div>
 
-      {freshBySkill.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-primary/40 bg-primary/5 p-4 text-sm">
-          <p>
-            Ejercicios nuevos de <strong>{skill}</strong>, la habilidad que fallaste: {freshBySkill.length}.
-          </p>
-          <Button size="sm" variant="outline" onClick={() => setSkill(null)}>
-            Ver toda la Part {current.part}
-          </Button>
-        </div>
-      )}
-
-      <ExerciseList key={`${current.part}-${level}-${skill ?? ""}`} exercises={visible} title={`${visible.length} ejercicios`} />
+      <PracticeSessionPanel
+        part={current.part}
+        pool={pool}
+        all={current.exercises}
+        levelLabel={levelInfo ? levelInfo.label.toLowerCase() : "todos los niveles"}
+        skill={skill}
+        focusId={focusId}
+        onClearSkill={() => {
+          setSkill(null);
+          setFocusId(null);
+        }}
+      />
     </div>
   );
 }

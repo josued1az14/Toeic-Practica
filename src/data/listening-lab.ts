@@ -11,6 +11,8 @@ export interface DictationItem {
   text: string;
   /** Pista en español: de qué trata la frase. */
   hint: string;
+  /** Comentario de pronunciación: qué se une, qué se reduce y dónde cae el acento. */
+  tip?: string;
 }
 
 export interface ChoiceItem {
@@ -24,18 +26,18 @@ export interface ChoiceItem {
 }
 
 export const dictation: DictationItem[] = [
-  { id: "lab-d1", speaker: V.W_US, text: "The shuttle to the airport leaves every twenty minutes.", hint: "Transporte" },
-  { id: "lab-d2", speaker: V.M_GB, text: "Could you forward me the minutes from this morning's meeting?", hint: "Una petición en la oficina" },
-  { id: "lab-d3", speaker: V.W_AU, text: "We're running low on paper, so I've placed another order.", hint: "Material de oficina" },
-  { id: "lab-d4", speaker: V.M_CA, text: "Applicants should submit their résumés by the end of the week.", hint: "Contratación" },
-  { id: "lab-d5", speaker: V.W_GB, text: "The renovation should be finished before the holiday season.", hint: "Obras" },
-  { id: "lab-d6", speaker: V.M_US, text: "I'd like to reschedule my appointment for Thursday afternoon.", hint: "Citas" },
-  { id: "lab-d7", speaker: V.W_CA, text: "Our quarterly sales were higher than we had expected.", hint: "Resultados" },
-  { id: "lab-d8", speaker: V.M_AU, text: "Please make sure the lights are off when you leave the lab.", hint: "Instrucciones" },
-  { id: "lab-d9", speaker: V.W_US, text: "The keynote speaker's flight has been delayed by two hours.", hint: "Un evento" },
-  { id: "lab-d10", speaker: V.M_GB, text: "Have you had a chance to look over the revised contract?", hint: "Documentos" },
-  { id: "lab-d11", speaker: V.W_AU, text: "The warehouse will be closed for inventory on Saturday.", hint: "Avisos" },
-  { id: "lab-d12", speaker: V.M_CA, text: "Customers who sign up today receive free shipping for a year.", hint: "Promoción" },
+  { id: "lab-d1", speaker: V.W_US, text: "The shuttle to the airport leaves every twenty minutes.", hint: "Transporte", tip: "«Shuttle to the» se encadena: la t de to casi desaparece. En EE. UU., twenty suena como «twenny»." },
+  { id: "lab-d2", speaker: V.M_GB, text: "Could you forward me the minutes from this morning's meeting?", hint: "Una petición en la oficina", tip: "Minutes (actas) se pronuncia «MI-nits», con la i corta, no como el adjetivo minute (diminuto). «Could you» suena «couldja»." },
+  { id: "lab-d3", speaker: V.W_AU, text: "We're running low on paper, so I've placed another order.", hint: "Material de oficina", tip: "«Running low» se une: «runninlow». «I've placed» suena «aivpleist»: la v de I've es suave pero se oye." },
+  { id: "lab-d4", speaker: V.M_CA, text: "Applicants should submit their résumés by the end of the week.", hint: "Contratación", tip: "Résumés: «RE-zu-meis», con acento en la primera sílaba. «End of the» se une: «endofthe»." },
+  { id: "lab-d5", speaker: V.W_GB, text: "The renovation should be finished before the holiday season.", hint: "Obras", tip: "«Should be» se reduce a «shudbi». Renovation lleva el acento en NA: «re-no-VEI-shon»." },
+  { id: "lab-d6", speaker: V.M_US, text: "I'd like to reschedule my appointment for Thursday afternoon.", hint: "Citas", tip: "«I'd like to» suena casi «aidlaikta». Thursday afternoon: el acento fuerte cae en THURS y en NOON." },
+  { id: "lab-d7", speaker: V.W_CA, text: "Our quarterly sales were higher than we had expected.", hint: "Resultados", tip: "Quarterly: «KWOR-ter-li». «Than we had» se reduce: «thanwi'd». Expected termina en «-tid»." },
+  { id: "lab-d8", speaker: V.M_AU, text: "Please make sure the lights are off when you leave the lab.", hint: "Instrucciones", tip: "«Make sure the» se une: «meik-shur-the». Lights are off: la s de lights se encadena con are: «lait-sar-off»." },
+  { id: "lab-d9", speaker: V.W_US, text: "The keynote speaker's flight has been delayed by two hours.", hint: "Un evento", tip: "Keynote speaker's: el acento va en KEY. «Has been» se reduce a «hazbin»; delayed termina en una d suave." },
+  { id: "lab-d10", speaker: V.M_GB, text: "Have you had a chance to look over the revised contract?", hint: "Documentos", tip: "«Have you had a» se reduce mucho: «havya-hada». Revised: «ri-VAIZD», con la d final apenas marcada." },
+  { id: "lab-d11", speaker: V.W_AU, text: "The warehouse will be closed for inventory on Saturday.", hint: "Avisos", tip: "Warehouse: «WER-haus». Inventory: «IN-ven-to-ri» en EE. UU.; en Reino Unido se oye «IN-ven-tri»." },
+  { id: "lab-d12", speaker: V.M_CA, text: "Customers who sign up today receive free shipping for a year.", hint: "Promoción", tip: "«Sign up» se une: «sainup». Free shipping: dos palabras con acento; la i de shipping es corta." },
 ];
 
 export const numbers: ChoiceItem[] = [
@@ -70,16 +72,16 @@ export const minimalPairs: ChoiceItem[] = [
 
 /** Shadowing: escuchar y repetir al mismo tiempo, imitando ritmo y entonación. */
 export const shadowing: DictationItem[] = [
-  { id: "lab-s1", speaker: V.W_US, text: "I'm calling to confirm your appointment for tomorrow at ten.", hint: "Llamada de confirmación" },
-  { id: "lab-s2", speaker: V.M_GB, text: "Unfortunately, the item you ordered is out of stock.", hint: "Atención al cliente" },
-  { id: "lab-s3", speaker: V.W_AU, text: "Could you send me the final version by the end of the day?", hint: "Petición" },
-  { id: "lab-s4", speaker: V.M_US, text: "We've decided to move the launch to early next month.", hint: "Cambio de fecha" },
-  { id: "lab-s5", speaker: V.W_GB, text: "Please make sure you sign in at the front desk.", hint: "Instrucción" },
-  { id: "lab-s6", speaker: V.M_CA, text: "The new system should save us a lot of time.", hint: "Opinión" },
-  { id: "lab-s7", speaker: V.W_CA, text: "Let me check whether the conference room is available.", hint: "Ofrecimiento" },
-  { id: "lab-s8", speaker: V.M_AU, text: "Thanks for waiting. Your table is ready now.", hint: "Restaurante" },
-  { id: "lab-s9", speaker: V.W_US, text: "If you have any questions, don't hesitate to contact me.", hint: "Cierre de correo" },
-  { id: "lab-s10", speaker: V.M_GB, text: "I'm afraid the director is in a meeting until three.", hint: "Recepción" },
+  { id: "lab-s1", speaker: V.W_US, text: "I'm calling to confirm your appointment for tomorrow at ten.", hint: "Llamada de confirmación", tip: "Calling to confirm: el acento fuerte cae en CON-FIRM y en TEN. Imita la subida y bajada al final." },
+  { id: "lab-s2", speaker: V.M_GB, text: "Unfortunately, the item you ordered is out of stock.", hint: "Atención al cliente", tip: "Unfortunately empieza suave y sube en FOR. «Out of stock» se une: «aurastok» en EE. UU." },
+  { id: "lab-s3", speaker: V.W_AU, text: "Could you send me the final version by the end of the day?", hint: "Petición", tip: "Pregunta de sí o no: la entonación sube al final, en DAY. «Could you send me» suena «couldja-sen-mi»." },
+  { id: "lab-s4", speaker: V.M_US, text: "We've decided to move the launch to early next month.", hint: "Cambio de fecha", tip: "«We've decided to» se une: «wivdisaididta». Next month: la t de next casi no suena: «nex-month»." },
+  { id: "lab-s5", speaker: V.W_GB, text: "Please make sure you sign in at the front desk.", hint: "Instrucción", tip: "«Make sure you» suena «meikshuryu». Sign in se encadena: «sainin». El acento cae en FRONT DESK." },
+  { id: "lab-s6", speaker: V.M_CA, text: "The new system should save us a lot of time.", hint: "Opinión", tip: "«Should save us a lot of» fluye sin pausas: «shudseivasalotta». Acentúa NEW, SAVE y TIME." },
+  { id: "lab-s7", speaker: V.W_CA, text: "Let me check whether the conference room is available.", hint: "Ofrecimiento", tip: "«Let me» se reduce a «lemme». Whether suena igual que weather. Available: «a-VEI-la-bl»." },
+  { id: "lab-s8", speaker: V.M_AU, text: "Thanks for waiting. Your table is ready now.", hint: "Restaurante", tip: "Dos frases cortas con pausa en medio. «Your table is» se une: «yortei-blis». Acento en READY y NOW." },
+  { id: "lab-s9", speaker: V.W_US, text: "If you have any questions, don't hesitate to contact me.", hint: "Cierre de correo", tip: "«Don't hesitate to» se reduce: la t de don't casi no suena. Acento en QUES-tions y CON-tact." },
+  { id: "lab-s10", speaker: V.M_GB, text: "I'm afraid the director is in a meeting until three.", hint: "Recepción", tip: "«I'm afraid» abre con tono amable. «In a meeting» se une: «inamiting». Termina firme en THREE." },
 ];
 
 /** Habla enlazada: las palabras se unen y algunas casi desaparecen (want to → wanna, did you → didja). */
@@ -100,6 +102,12 @@ export const accentPairs = [
   { id: "lab-a2", text: "Can I ask a quick question about the advertisement?", us: V.M_US, gb: V.M_GB, hint: "ask: a abierta y larga en Reino Unido; advertisement lleva el acento en otra sílaba (ad-VER-tis-ment)." },
   { id: "lab-a3", text: "We'll need a better water heater for the laboratory.", us: V.W2_US, gb: V.W_GB, hint: "better y water: la t suena como una d suave en EE. UU." },
   { id: "lab-a4", text: "Either option is fine, but the garage is closer.", us: V.M_US, gb: V.M2_GB, hint: "either («I-dher» / «EE-dher») y garage cambian según el país." },
+  { id: "lab-a5", text: "Our new tomato supplier can deliver on Tuesday.", us: V.W_US, gb: V.W_GB, hint: "tomato: «to-MEI-to» en EE. UU. y «to-MAA-to» en Reino Unido. Tuesday empieza con «tu» en EE. UU. y con «chu» o «tiu» en Reino Unido." },
+  { id: "lab-a6", text: "I can't find the data for the last quarter.", us: V.M_US, gb: V.M_GB, hint: "can't: a abierta y larga («kaant») en Reino Unido. data: «DEI-ta» en los dos, pero la t es suave en EE. UU. («dei-da»)." },
+  { id: "lab-a7", text: "The car park is just around the corner from the hotel.", us: V.W2_US, gb: V.W_GB, hint: "La r después de vocal (car, park, corner) suena en EE. UU. y desaparece en Reino Unido: «kaa paak», «KO-na»." },
+  { id: "lab-a8", text: "We were hoping to get a better route to the airport.", us: V.M_US, gb: V.M2_GB, hint: "route: «raut» o «ruut» en EE. UU., siempre «ruut» en Reino Unido. better: «BE-der» frente a «BE-ta»." },
+  { id: "lab-a9", text: "Could you leave the documents on my desk at half past four?", us: V.W_US, gb: V.W_GB, hint: "half y past: a larga en Reino Unido («haaf paast»). En EE. UU. es más corta y abierta, como en «cat»." },
+  { id: "lab-a10", text: "The new financial advisor will start in the autumn.", us: V.M_US, gb: V.M_GB, hint: "financial: «fai-NAN-shal» o «fi-NAN-shal». La o de autumn es abierta en Reino Unido; en EE. UU. también se dice «fall»." },
 ];
 
 export const labLines = [

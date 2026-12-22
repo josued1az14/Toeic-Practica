@@ -1,0 +1,350 @@
+@b4-p5-038
+announce = Activo: los ganadores no anuncian.
+announcing = Gerundio.
+has announced = Singular y activo: el sujeto es plural.
+will be announced = Pasiva en futuro.
+@b4-p5-039
+Despite = Preposición: va con sustantivo, no con «it was raining».
+Because of = Causa + sustantivo.
+Even though = Contraste + oración.
+In spite = Incompleto: «in spite of».
+@b4-p5-040
+had = «Hardly had… when»: inversión con past perfect.
+has = Present perfect: no va con «went out» en pasado.
+did = «Did the meeting begun» no es correcto.
+was = «Was begun» sería pasiva.
+@b4-p5-041
+commitment = Sustantivo después de «its».
+commit = Verbo.
+committed = Participio.
+committing = Gerundio: poco natural después de «its… to quality».
+@b4-p5-042
+hardly = Significa «apenas»: cambia el sentido.
+hardness = Sustantivo.
+hard = Adverbio: trabajaron duro.
+harden = Verbo (endurecer).
+@b4-p5-043
+because = Necesita una oración.
+due to = Causa + sustantivo.
+so that = Propósito.
+although = Contraste.
+@b4-p5-044
+to rewrite = «Make someone» no lleva «to» en activa.
+rewriting = Gerundio: no va después de «make someone».
+rewritten = Participio: sería «had the report rewritten».
+rewrite = Make someone + forma base.
+@b4-p5-045
+opened = Pasado: «in two weeks» es futuro.
+will open = Futuro con «in two weeks».
+has opened = Present perfect.
+opening = Gerundio.
+@b4-p5-046
+much = Para incontables.
+many = Para contables: muchas razones.
+a little = Para incontables.
+less = Para incontables y comparativo.
+@b4-p5-047
+whose = Posesivo.
+which = Para cosas.
+whom = Objeto de persona: conociste al hombre.
+where = Lugar.
+@b4-p5-048
+gentle = Adjetivo.
+gentleness = Sustantivo.
+gently = Adverbio: con cuidado.
+gentler = Comparativo.
+@b4-p5-049
+for = No forma la colocación.
+to = «Access to».
+at = No forma la colocación.
+with = No forma la colocación.
+@b4-p5-050
+takes = Indicativo: después de «recommend that» va la forma base.
+take = Forma base (subjuntivo).
+took = Pasado.
+taking = Gerundio.
+@b4-p5-051
+introduce = Verbo.
+introduction = Sustantivo: la introducción del software.
+introduced = Participio.
+introductory = Adjetivo (de introducción).
+@b4-p5-052
+in = No se usa con pisos.
+on = «On the third floor».
+at = Punto general.
+to = Dirección.
+@b4-p5-053
+nor = Va con «neither».
+and = Va con «both».
+but = Va con «not only».
+or = «Either… or».
+@b4-p5-054
+although = Contraste.
+unless = Condición negativa.
+so that = Propósito.
+thanks to = Gracias a + sustantivo.
+@b4-p5-055
+like = Plural: «everyone» es singular.
+liking = Gerundio.
+likes = Singular.
+are liking = Plural y continuo.
+@b4-p5-056
+lowering = «Refuse lowering» no se usa.
+lower = Falta «to».
+lowered = Pasado.
+to lower = Refuse to + forma base.
+@b4-p5-057
+completion = Sustantivo.
+completing = Después de «hope to» va la forma base.
+complete = Hope to + forma base.
+completed = Participio.
+@b4-p5-058
+slight = Adjetivo.
+slighter = Comparativo.
+slightly = Adverbio: ligeramente más altas.
+slightest = Superlativo.
+@b4-p5-059
+If = Condición: si llegas tarde.
+So = Consecuencia.
+But = Contraste.
+Though = Contraste: «aunque llegues tarde» no tiene sentido.
+@b4-p5-060
+theirselves = No existe.
+themselves = «Help oneself to» = servirse.
+their own = Necesita sustantivo.
+they each = No funciona como objeto.
+@b4-p5-061
+meets = Presente: «last Monday» pide pasado.
+will meet = Futuro.
+meeting = Gerundio.
+met = Pasado con «last Monday».
+@b4-p5-062
+surprising = Adjetivo.
+surprise = Sustantivo o verbo.
+surprised = Adjetivo de sentimiento.
+surprisingly = Adverbio: sorprendentemente cómodas.
+@b4-p5-063
+because of = Causa + sustantivo.
+in case = «Por si» la olvidas.
+instead of = «En lugar de».
+in spite of = Contraste + sustantivo.
+@b4-p5-064
+with = «Popular with» = popular entre.
+for = Indica razón.
+of = No forma la colocación.
+to = No forma la colocación.
+@b4-p5-065
+well = «Well ahead of».
+good = Adjetivo.
+goodly = No se usa así.
+better than = Comparativo sin segundo término.
+@b4-p5-066
+opening = Preposición «about» + -ing.
+open = Después de preposición va -ing.
+opened = Pasado.
+to open = No va después de «about».
+@b4-p5-067
+found = Verbo.
+founder = Sustantivo de persona: el fundador.
+founding = Adjetivo o gerundio.
+foundation of = Sustantivo + «of» de más.
+@b4-p5-068
+update = Forma base.
+updating = Activo.
+updates = Tercera persona.
+updated = Pasiva: serán actualizados.
+@b4-p5-069
+it's = Contracción de «it is».
+it = Pronombre: no posesivo.
+their own's = No existe.
+its = Posesivo de la tienda.
+@b4-p5-070
+in = «In the corner» es el interior de una esquina (de un cuarto).
+at to = Dos preposiciones juntas.
+by on = Dos preposiciones juntas.
+on = «On the corner of» dos calles.
+@b4-p5-071
+just = Acaba de llegar.
+yet = Va al final y en negativas o preguntas.
+ever = Preguntas o superlativos.
+since = Pide un punto de inicio.
+@b4-p5-072
+will lose = Futuro real: «were… to» es hipotético.
+lost = Pasado simple.
+would lose = Resultado hipotético.
+had lost = Past perfect.
+@b4-p5-073
+personalize = Verbo.
+personally = Adverbio.
+personalized = Adjetivo: servicio personalizado.
+personality = Sustantivo.
+@b4-p5-074
+on = Sobre una superficie.
+at = Punto general.
+to = Dirección.
+in = Dentro de un cajón.
+@b4-p5-075
+less = Incontable + comparativo: «less traffic than».
+fewer = Para contables.
+least = Superlativo.
+little = No es comparativo.
+@b4-p5-076
+appointed = Pasado.
+has appointed = Present perfect.
+appointing = Gerundio.
+will appoint = Futuro con «next month».
+@b4-p5-077
+filling out = Después de «please» va la forma base.
+fill out = Please + forma base.
+filled out = Pasado.
+fills out = Tercera persona.
+@b4-p5-078
+inform = Verbo.
+information = Sustantivo.
+informatively = Adverbio.
+informative = Adjetivo: presentación informativa.
+@b4-p5-079
+besides of = No se usa con «of».
+unless = Necesita una oración.
+except = Excepto el señor Lee.
+without that = No es correcto aquí.
+@b4-p5-080
+they should = Orden normal y «they» de más.
+do they = «They» sobra: el sujeto es «staff».
+they do = Orden normal.
+should = Inversión: «should staff share».
+@b5-p5-001
+high = Adjetivo.
+height = Sustantivo.
+highest = Superlativo.
+highly = Adverbio: muy organizado.
+@b5-p5-002
+until = Continuidad: aquí es una fecha límite.
+since = Inicio de un período.
+by = Fecha límite: a más tardar.
+among = Entre varios.
+@b5-p5-003
+find = Presente: «last month» pide pasado.
+found = Pasado con «last month».
+will find = Futuro.
+finding = Gerundio.
+@b5-p5-004
+purposeful = Adjetivo.
+purposely = Adverbio (a propósito).
+purpose = Sustantivo: el propósito de la reunión.
+purposes to = Plural + «to»: no concuerda con «is».
+@b5-p5-005
+sell = Activo.
+will be sold = Pasiva en futuro.
+selling = Gerundio.
+have sell = Falta el participio.
+@b5-p5-006
+neither = Va con «nor».
+both = Va con «and».
+either = «Either… or».
+whether = «Whether… or not».
+@b5-p5-007
+from = «From… to…».
+between = Va con «and».
+since = No va con «to» en un horario.
+at = Hora puntual.
+@b5-p5-008
+is being worked = Pasiva: el equipo trabaja, no es trabajado.
+has been working = Present perfect continuo con «since January».
+was been working = No existe.
+have been work = Falta -ing.
+@b5-p5-009
+excellence = Sustantivo.
+excellently = Adverbio.
+excellent = Adjetivo: excelente reputación.
+excel = Verbo.
+@b5-p5-010
+enthusiastic = Adjetivo.
+enthusiasm = Sustantivo.
+enthusiast = Sustantivo de persona.
+enthusiastically = Adverbio: habló con entusiasmo.
+@b5-p5-011
+Despite = Contraste + sustantivo: «the traffic».
+Although = Necesita una oración.
+Because = Causa + oración.
+Unless = Condición negativa.
+@b5-p5-012
+most = Superlativo.
+much = Intensifica comparativos, no los forma.
+many = Cuantificador.
+more = Comparativo con «than».
+@b5-p5-013
+whose = Posesivo: la mujer cuyo hijo.
+who = Sujeto.
+which = Para cosas.
+whom = Objeto.
+@b5-p5-014
+decision = Sustantivo después de «the».
+decide = Verbo.
+decisive = Adjetivo.
+decided = Participio.
+@b5-p5-015
+arrived = Pasado: la otra parte es «would have met».
+had arrived = Tercer condicional: if + past perfect.
+have arrived = Present perfect.
+would arrive = No se usa «would» después de «if».
+@b5-p5-016
+theirselves = No existe.
+their own = Necesita «on their own».
+them each = No es correcto.
+themselves = «By themselves» = solos.
+@b5-p5-017
+a little = Para incontables: «a little time».
+a few = Para contables.
+many = Para contables.
+several = Para contables.
+@b5-p5-018
+expansion = Sustantivo.
+expanding = Después de «want to» va la forma base.
+expanded = Participio.
+expand = Want to + forma base.
+@b5-p5-019
+wearing = «Reminded wearing» no se usa.
+to wear = Be reminded to + forma base.
+wear = Falta «to».
+worn = Participio.
+@b5-p5-020
+significantly = Adverbio: mucho mejores.
+significant = Adjetivo.
+significance = Sustantivo.
+signify = Verbo.
+@b5-p5-021
+among = Entre varios.
+between = «Between… and…».
+within = Dentro de.
+along = A lo largo de.
+@b5-p5-022
+meeting = Enjoy + -ing.
+to meet = «Enjoy to» no se usa.
+meet = Falta -ing.
+met = Pasado.
+@b5-p5-023
+have = Plural: «equipment» es incontable.
+are = Plural.
+were = Plural.
+has = Singular: «some of the equipment has been».
+@b5-p5-024
+best = Superlativo de good.
+better = Comparativo.
+good = Forma simple.
+most good = No se usa: el superlativo es «best».
+@b5-p5-025
+but = Contraste.
+or = Alternativa.
+so = Consecuencia: volvimos al día siguiente.
+yet = Contraste.
+@b5-p5-026
+were explained = Pasiva en pasado con «last week».
+explained = Activo: las reglas no explican.
+explaining = Gerundio.
+have explain = Falta el participio.
+@b5-p5-027
+qualify = Verbo.
+quality = Sustantivo: la calidad de los productos.
+qualified = Participio.
+qualifying = Gerundio.

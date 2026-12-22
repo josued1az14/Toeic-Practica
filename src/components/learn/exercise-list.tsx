@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { CircleCheck, RotateCcw, CircleX } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -16,8 +16,21 @@ import { isScene, sceneAlt } from "@/data/scene-alts";
 import { cn } from "@/lib/utils";
 
 
-function ExerciseItem({ ex, index }: { ex: Exercise; index: number }) {
-  const [chosen, setChosen] = useState<number | null>(null);
+export interface ExerciseItemProps {
+  ex: Exercise;
+  index: number;
+  /** Respuesta guardada (sesión de práctica). Si se pasa, el componente la usa como valor inicial. */
+  initialChosen?: number | null;
+  onAnswer?: (choice: number, correct: boolean) => void;
+  onReset?: () => void;
+  /** Contenido extra al responder (enlaces a la regla y a un ejercicio parecido). */
+  after?: ReactNode;
+  /** Sin tarjeta ni número: para mostrarlo dentro de otra tarjeta. */
+  bare?: boolean;
+}
+
+export function ExerciseItem({ ex, index, initialChosen = null, onAnswer, onReset, after, bare }: ExerciseItemProps) {
+  const [chosen, setChosen] = useState<number | null>(initialChosen);
   const done = chosen !== null;
   const correct = chosen === ex.answer;
   const lines = useMemo(() => (ex.audio ? exerciseLines(ex.audio) : null), [ex.audio]);
@@ -26,13 +39,13 @@ function ExerciseItem({ ex, index }: { ex: Exercise; index: number }) {
     if (done) return;
     setChosen(i);
     progress.markExercise(ex.id, i === ex.answer);
+    onAnswer?.(i, i === ex.answer);
   }
 
-  return (
-    <Card>
-      <CardContent className="space-y-3">
+  const body = (
+    <>
         <div className="flex gap-2">
-          <span className="min-w-6 font-display font-bold tabular-nums text-primary">{index + 1}</span>
+          {!bare && <span className="min-w-6 font-display font-bold tabular-nums text-primary">{index + 1}</span>}
           <div className="min-w-0 space-y-1">
             {ex.level && ex.level > 600 && (
               <span
@@ -91,13 +104,51 @@ function ExerciseItem({ ex, index }: { ex: Exercise; index: number }) {
             </div>
           </div>
         )}
+        {done && ex.notes && <OptionNotes ex={ex} chosen={chosen} />}
+        {done && after}
         {done && (
-          <Button variant="ghost" size="sm" onClick={() => setChosen(null)}>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => {
+              setChosen(null);
+              onReset?.();
+            }}
+          >
             <RotateCcw /> Intentar de nuevo
           </Button>
         )}
-      </CardContent>
+    </>
+  );
+  if (bare) return <div className="space-y-3">{body}</div>;
+  return (
+    <Card>
+      <CardContent className="space-y-3">{body}</CardContent>
     </Card>
+  );
+}
+
+/** Por qué cada opción es correcta o no: la regla aplicada a cada alternativa. */
+function OptionNotes({ ex, chosen }: { ex: Exercise; chosen: number | null }) {
+  return (
+    <div className="rounded-lg border p-3 text-sm">
+      <p className="mb-2 font-semibold">Por qué sí y por qué no</p>
+      <ul className="space-y-1.5">
+        {ex.options.map((o, i) =>
+          ex.notes?.[i] ? (
+            <li key={i} className={cn("leading-snug", i === chosen && i !== ex.answer && "rounded bg-destructive/8 px-1.5 py-1")}>
+              <span className={cn("font-semibold", i === ex.answer ? "text-success" : "text-foreground")}>
+                {LETTERS[i]}. {o}
+                {i === ex.answer ? " ✓" : i === chosen ? " (tu respuesta)" : ""}:
+              </span>{" "}
+              <span className="text-muted-foreground">
+                <RichText text={ex.notes[i]} />
+              </span>
+            </li>
+          ) : null
+        )}
+      </ul>
+    </div>
   );
 }
 

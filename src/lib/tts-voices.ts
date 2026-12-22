@@ -53,3 +53,11 @@ export function voiceFor(speaker: Speaker): string {
 
 /** Nombre del archivo MP3 de una línea: depende de la voz y del texto. */
 export const clipKey = (voice: string, text: string) => cyrb53(`${voice}|${text.trim()}`).toString(36);
+
+/**
+ * Acento que de verdad suena en la grabación. Los hablantes marcados AU y CA se graban con voces
+ * británicas y estadounidenses de Kokoro, así que la etiqueta visible dice lo que se escucha.
+ */
+export function recordedAccent(accent: Speaker["accent"]): "EE. UU." | "Reino Unido" {
+  return accent === "GB" || accent === "AU" ? "Reino Unido" : "EE. UU.";
+}
