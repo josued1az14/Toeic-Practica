@@ -91,3 +91,16 @@ Recorrido automático: Listening avanza solo por las 100 preguntas (0 clics), Re
 - Exámenes: 10 independientes, 2,000 preguntas; auditoría automática con 0 señales. Listening de 43.2 a 46.0 min en todos, sin audios faltantes.
 - Accesibilidad: revisión automática de 15 páginas en tema claro y oscuro a 390 px (imágenes con texto alternativo, controles con nombre, campos con etiqueta, un solo h1 por página). Se corrigió el interruptor de voces naturales, que no tenía nombre accesible. Sin errores de JavaScript.
 - Pendiente humano: escuchar los audios, probar en iPhone/Android y con lector de pantalla, segunda revisión independiente de las preguntas y validación del puntaje (ver «Informe final»).
+
+## Cuarta revisión (21 de diciembre de 2026)
+
+- **Mis errores unificado:** junta simulacros, diagnóstico, práctica, lecciones y laboratorio sin duplicados. Filtros por origen y parte; cada error se responde ahí con regla y ejercicio parecido. Recorrido: fallar en Part 5 → aparece en «Mis errores» → se resuelve en la misma página. ✓
+- **Sesiones de práctica:** 10/20/30/50, nuevas/falladas/aleatorias. Recorrido: 10 preguntas, responder 4, recargar → 4/10 respondidas. ✓
+- **Tiempo del simulacro corto:** «Simulacro 1 · Reading» muestra 38 min antes de empezar. ✓
+- **Explicación por opción:** 435 ejercicios de práctica y 300 preguntas de examen de Part 5 (scripts/notes → scripts/build-notes.py). ✓
+- **Part 1:** 24 fotos nuevas (Figma) y 24 ejercicios (lote-7); la práctica base usa fotos de 960 × 720. ✓
+- **Acentos:** etiquetas con el acento que suena (recordedAccent); 6 frases nuevas de acentos y 22 comentarios de pronunciación. ✓
+- **Examen aleatorio:** grupos completos en su posición original; recorrido de inicio en entrenamiento. ✓
+- **Diccionario contextual:** 2,811 entradas; no aparece en el simulacro estricto. ✓
+- **Lecciones sin conexión:** botón para guardar las 27 lecciones. ✓
+- Fuera de alcance (ver docs/respuesta-revision-4.pdf): voces AU/CA verificadas, tutor con IA, traducción, sincronización y validación humana.
