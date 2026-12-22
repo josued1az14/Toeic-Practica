@@ -32,7 +32,8 @@ const withImage = (image: string, alt: string, e: Exercise): Exercise => ({ ...e
 /** Part 1: la descripción se vuelve el texto alternativo de la imagen. */
 const photoEx = (image: string, e: Exercise): Exercise => ({
   ...e,
-  image: `/images/${image}.svg`,
+  // Foto real (960 × 720) en lugar de la ilustración pequeña de antes
+  image: `/photos/${image}.jpg`,
   imageAlt: e.prompt.replace(/^Foto:\s*/, ""),
   prompt: "Mira la foto y escucha las cuatro frases. ¿Cuál la describe mejor?",
   // Misma etiqueta que en los exámenes: con o sin personas en la foto (AP-05)
