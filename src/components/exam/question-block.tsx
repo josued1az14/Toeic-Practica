@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useState } from "react";
+
 
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
@@ -91,6 +93,38 @@ export function QuestionBlock({ question, number, selected, onSelect, reveal, hi
           <p className="mt-2 text-xs text-muted-foreground">Habilidad: {question.skill}</p>
         </div>
       )}
+      {reveal && part === 5 && <ExamOptionNotes question={question} selected={selected} />}
+    </div>
+  );
+}
+
+/** Por qué cada opción es correcta o no (Part 5 de los exámenes). Las notas se cargan solo al revisar. */
+function ExamOptionNotes({ question, selected }: { question: Question; selected?: Choice }) {
+  const [notes, setNotes] = useState<Record<string, string> | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void import("@/data/exam-notes").then((m) => alive && setNotes(m.EXAM_NOTES[question.id] ?? null));
+    return () => {
+      alive = false;
+    };
+  }, [question.id]);
+  if (!notes) return null;
+  return (
+    <div className="rounded-lg border p-3 text-sm">
+      <p className="mb-2 font-semibold">Por qué sí y por qué no</p>
+      <ul className="space-y-1.5">
+        {question.options.map((o) =>
+          notes[o.text] ? (
+            <li key={o.id} className={cn("leading-snug", o.id === selected && o.id !== question.answer && "rounded bg-destructive/8 px-1.5 py-1")}>
+              <span className={cn("font-semibold", o.id === question.answer ? "text-success" : "text-foreground")}>
+                {o.id}. {o.text}
+                {o.id === question.answer ? " ✓" : o.id === selected ? " (tu respuesta)" : ""}:
+              </span>{" "}
+              <span className="text-muted-foreground">{notes[o.text]}</span>
+            </li>
+          ) : null
+        )}
+      </ul>
     </div>
   );
 }

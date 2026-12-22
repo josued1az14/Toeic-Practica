@@ -1,0 +1,500 @@
+@e7-r-121
+was = Singular: con «neither… nor» manda el sujeto más cercano, «employees».
+is = Singular y presente.
+has been = Singular.
+were = Plural, como «employees», el sujeto más cercano.
+@e7-r-122
+to = «Send something to someone».
+at = Lugar, no destinatario.
+for = Beneficiario, no destinatario del envío.
+on = No forma la colocación.
+@e7-r-123
+all = Va con plural.
+every = Va con singular: «every guest».
+many = Va con plural.
+most of = Necesita «the» y plural.
+@e7-r-124
+warm = Adjetivo.
+warmth = Sustantivo.
+warmly = Adverbio: recibida con calidez.
+warmer = Comparativo.
+@e7-r-125
+assign = Falta -ing.
+to assigning = No es correcto.
+assigned = Pasado.
+assigning = Consider + -ing.
+@e7-r-126
+purchase = Singular: «all» pide plural.
+purchases = Plural: todas las compras.
+purchasing = Gerundio.
+purchased = Participio.
+@e7-r-127
+besides = Además de.
+without = Sin.
+except = Excepto los lunes.
+unless = Necesita una oración.
+@e7-r-128
+did they announce = Inversión con «not until».
+they announced = Orden normal.
+they did announce = Énfasis sin inversión.
+announced they = Invierte el verbo principal.
+@e7-r-129
+intending = Activo.
+intent = Sustantivo o adjetivo (decidido).
+intention = Sustantivo.
+intended = «Be intended to» = tener como fin.
+@e7-r-130
+in order to = Propósito + verbo.
+such as = Ejemplos.
+provided that = Siempre que + oración.
+due to = Causa + sustantivo.
+@e8-r-101
+have been = Plural.
+has been = Singular: la máquina.
+being = Gerundio.
+be = Forma base.
+@e8-r-102
+in = Meses, años o partes del día.
+on = Días y fechas.
+at = Hora exacta.
+by = Fecha o hora límite.
+@e8-r-103
+significant = Adjetivo: progreso importante.
+significance = Sustantivo.
+significantly = Adverbio.
+signify = Verbo.
+@e8-r-104
+dramatic = Adjetivo.
+drama = Sustantivo.
+dramatize = Verbo.
+dramatically = Adverbio: aumentó mucho.
+@e8-r-105
+complete = Please + forma base.
+completion = Sustantivo.
+completely = Adverbio.
+completed = Participio.
+@e8-r-106
+convenient = Adjetivo.
+convenience = Sustantivo.
+conveniently = Adverbio: bien ubicado.
+convene = Verbo.
+@e8-r-107
+high = Forma simple.
+higher = Comparativo con «than».
+highest = Superlativo.
+highly = Adverbio.
+@e8-r-108
+of = Error común.
+to = Ante quién se responde.
+with = No forma la colocación.
+for = «Responsible for».
+@e8-r-109
+because of = Va con sustantivo.
+because = Causa + oración.
+due to = Va con sustantivo.
+despite = Contraste.
+@e8-r-110
+review = Forma base.
+reviewing = Activo.
+reviews = Tercera persona.
+reviewed = Pasiva: será revisada.
+@e8-r-111
+between = Entre dos opciones.
+among = Entre varias.
+within = Dentro de.
+through = A través de.
+@e8-r-112
+works = Presente simple.
+worked = Pasado: no va con «since».
+has worked = Present perfect con «since».
+is working = Temporal.
+@e8-r-113
+construct = Verbo.
+construction = Sustantivo.
+constructive = Adjetivo.
+constructed = Participio.
+@e8-r-114
+Would = No forma una condición al inicio.
+Could = No forma una condición al inicio.
+Should = «Should the shipment arrive» = si llega.
+Might = No forma una condición al inicio.
+@e8-r-115
+whose = Posesivo: cuya experiencia.
+who = Sujeto.
+which = Para cosas.
+whom = Objeto.
+@e8-r-116
+much = Para incontables.
+a little = Para incontables.
+every = Va con singular.
+several = Con plurales contables.
+@e8-r-117
+is = Indicativo.
+was = Pasado.
+be = Forma base después de «insist that».
+will be = El subjuntivo no lleva «will».
+@e8-r-118
+high = Adjetivo.
+height = Sustantivo.
+higher = Comparativo.
+highly = Adverbio: muy calificada.
+@e8-r-119
+although = Conjunción: no va entre punto y coma y coma.
+however = Adverbio conector: sin embargo.
+despite = Preposición.
+unless = Condición.
+@e8-r-120
+creative = Adjetivo: persona creativa.
+create = Verbo.
+creatively = Adverbio.
+creation = Sustantivo.
+@e8-r-121
+it is = Orden normal y «it» de más.
+is = Inversión: «Not only is the price lower».
+does = «Does the price lower» no es correcto.
+has = «Has the price lower» no es correcto.
+@e8-r-122
+at = «Designed at» no es la colocación.
+by = Indica quién lo diseñó.
+for = «Designed for» = pensado para.
+on = No forma la colocación.
+@e8-r-123
+its = Posesivo singular.
+it's = Contracción de «it is».
+their = Plural.
+his = Para un hombre.
+@e8-r-124
+temporary = Adjetivo.
+temporal = Adjetivo de otro significado (del tiempo).
+temporariness = Sustantivo.
+temporarily = Adverbio: de forma temporal.
+@e8-r-125
+delaying = Suggest + -ing.
+to delay = «Suggest to» no se usa.
+delay = Falta -ing.
+delayed = Pasado.
+@e8-r-126
+result = Singular: «several» pide plural.
+results = Plural.
+resulted = Pasado.
+resulting = Gerundio.
+@e8-r-127
+since = Desde.
+until = Hasta.
+while = Conjunción.
+after = Después de la fecha límite.
+@e8-r-128
+most confident = Superlativo: la estructura pide comparativo.
+confidence = Sustantivo.
+more confident = «The more…, the more + adjetivo».
+confidently = Adverbio: después de «become» va un adjetivo.
+@e8-r-129
+requiring = Activo.
+requirement = Sustantivo.
+require = Forma base.
+required = «Be required to».
+@e8-r-130
+until = Hasta el martes.
+by = Fecha límite.
+since = Desde.
+during = Dentro de un período.
+@e9-r-101
+is = Singular: «the list».
+are = Plural.
+were = Plural.
+have been = Plural.
+@e9-r-102
+on = No se usa con idiomas.
+in = Idiomas: «in English».
+at = No se usa con idiomas.
+by = No se usa con idiomas.
+@e9-r-103
+memory = Sustantivo.
+memorably = Adverbio.
+memorize = Verbo.
+memorable = Adjetivo: discurso memorable.
+@e9-r-104
+tireless = Adjetivo.
+tired = Adjetivo de estado.
+tirelessly = Adverbio: sin descanso.
+tiring = Adjetivo (cansado, que cansa).
+@e9-r-105
+expansion = Sustantivo.
+expanding = Gerundio.
+expansive = Adjetivo.
+expand = Plan to + forma base.
+@e9-r-106
+since = Desde.
+at = Lugar u hora.
+for = Propósito: cerrado por inventario.
+of = No forma la colocación.
+@e9-r-107
+lighter = Comparativo con «than».
+light = Forma simple.
+lightest = Superlativo.
+lightly = Adverbio.
+@e9-r-108
+presents = Presente.
+presented = Pasado con «yesterday».
+will present = Futuro.
+presenting = Gerundio.
+@e9-r-109
+Upon = «Upon + -ing» = al llegar.
+During = Va con sustantivo.
+While = «While arriving» describe algo en curso, no el momento de llegada.
+Since = Desde.
+@e9-r-110
+deliver = Forma base.
+delivering = Activo.
+delivery = Sustantivo.
+delivered = Pasiva.
+@e9-r-111
+more = Comparativo.
+most = Superlativo.
+much = No forma superlativos.
+many = Cuantificador.
+@e9-r-112
+has worked = Present perfect: no va con un momento futuro.
+works = Presente.
+will have worked = Future perfect.
+worked = Pasado.
+@e9-r-113
+admit = Verbo.
+admitted = Participio.
+admitting = Gerundio.
+admission = Sustantivo: entrada gratuita.
+@e9-r-114
+before = Antes de salir.
+during = Va con sustantivo.
+until = Hasta que.
+since = Desde.
+@e9-r-115
+which = Para cosas.
+whose = Posesivo.
+who = Personas como sujeto.
+what = No va después de una coma con antecedente.
+@e9-r-116
+few = Para contables.
+little = Para incontables: poco tiempo.
+many = Para contables.
+a few = Para contables.
+@e9-r-117
+can = Presente: la condición es hipotética.
+will = Primer condicional: no va con «had».
+could = Segundo condicional.
+have = No forma el resultado.
+@e9-r-118
+such = Va con sustantivo.
+so = «So + adjetivo + that».
+too = No va con «that».
+very = No forma la estructura.
+@e9-r-119
+In spite of = Contraste + sustantivo.
+Although = Necesita una oración.
+Even if = Condición + oración.
+Because = Causa.
+@e9-r-120
+positively = Adverbio.
+positivity = Sustantivo.
+position = Sustantivo (puesto).
+positive = Adjetivo: respuestas positivas.
+@e9-r-121
+have = Plural: «a number of» + plural.
+has = Singular: sería con «the number of».
+is = Singular.
+was = Singular.
+@e9-r-122
+for = «Apply for» = solicitar.
+with = No forma la colocación.
+to = «Apply to» = aplicarse a.
+at = No forma la colocación.
+@e9-r-123
+little = Para incontables.
+lot = «A lot» necesita «of».
+much = Para incontables.
+few = «A few tickets».
+@e9-r-124
+excellent = Adjetivo.
+excellently = Adverbio: muy bien organizada.
+excellence = Sustantivo.
+excel = Verbo.
+@e9-r-125
+making = Avoid + -ing.
+to make = «Avoid to» no se usa.
+make = Falta -ing.
+made = Pasado.
+@e9-r-126
+bonus = Singular sin artículo: necesita «a» o plural.
+bonuses = Plural.
+bonused = No existe.
+bonusing = No existe.
+@e9-r-127
+from = Va con «to».
+among = Entre varios.
+since = Desde.
+between = «Between… and…».
+@e9-r-128
+they were = Orden normal: «only after» al inicio exige inversión.
+they are = Orden normal y presente.
+were they = Inversión.
+are = Presente y falta sujeto.
+@e9-r-129
+by = Agente, no «the help».
+with = «With the help of».
+from = No forma la expresión.
+of = No forma la expresión.
+@e9-r-130
+immediately = Adverbio: de inmediato.
+immediate = Adjetivo.
+immediacy = Sustantivo.
+more immediate = Comparativo.
+@e10-r-101
+was = Singular: el sujeto es «the results».
+is = Singular.
+were = Plural.
+has been = Singular.
+@e10-r-102
+in = «In front of».
+at = No forma la expresión.
+on = No forma la expresión.
+by = No forma la expresión.
+@e10-r-103
+outstand = No se usa así.
+outstandingly = Adverbio.
+outstood = No existe en este uso.
+outstanding = Adjetivo: trabajo excelente.
+@e10-r-104
+consistent = Adjetivo.
+consistently = Adverbio: siempre más bajos.
+consistency = Sustantivo.
+consist = Verbo.
+@e10-r-105
+representative = Sustantivo o adjetivo.
+representation = Sustantivo.
+represent = Will + forma base.
+represented = Participio.
+@e10-r-106
+out of = Fuera de.
+free of = «Free of charge» = sin costo.
+instead of = En lugar de.
+in spite of = A pesar de.
+@e10-r-107
+most = Superlativo.
+much = No forma el comparativo.
+many = Cuantificador.
+more = Comparativo con «than».
+@e10-r-108
+was discussing = Pasado continuo interrumpido.
+discusses = Presente.
+has discussed = Present perfect.
+will discuss = Futuro.
+@e10-r-109
+due to = Va con sustantivo.
+despite = Contraste.
+although = Contraste.
+because = Causa + oración.
+@e10-r-110
+deliver = Forma base.
+delivering = Activo.
+delivered = Pasiva.
+delivery = Sustantivo.
+@e10-r-111
+busiest = Superlativo con «the».
+busier = Comparativo.
+busy = Forma simple.
+busily = Adverbio.
+@e10-r-112
+finished = Pasado.
+will have finished = Future perfect: terminado para cuando empiece.
+has finished = Present perfect.
+finishes = Presente.
+@e10-r-113
+reliable = Adjetivo.
+reliably = Adverbio.
+rely = Verbo.
+reliability = Sustantivo: la confiabilidad.
+@e10-r-114
+unless = A menos que.
+whether = Alternativa.
+if = Condición.
+though = Contraste.
+@e10-r-115
+who = Persona como sujeto.
+whom = Objeto.
+whose = Posesivo.
+which = Para cosas.
+@e10-r-116
+many = Para contables.
+enough = Suficiente espacio.
+few = Para contables.
+several = Para contables.
+@e10-r-117
+would have been held = Tercer condicional.
+would be held = Segundo condicional.
+will be held = Futuro real.
+was held = Pasado real.
+@e10-r-118
+thorough = Adjetivo.
+thoroughly = Adverbio: capacitados a fondo.
+thoroughness = Sustantivo.
+more thorough = Comparativo.
+@e10-r-119
+Despite = Preposición.
+Because of = Causa + sustantivo.
+However = Adverbio entre oraciones.
+Although = Contraste + oración.
+@e10-r-120
+technically = Adverbio.
+technician = Persona.
+technical = Adjetivo: problemas técnicos.
+technique = Sustantivo.
+@e10-r-121
+is = Singular con «everyone».
+are = Plural.
+were = Plural.
+have been = Plural.
+@e10-r-122
+in = Meses o años.
+at = Horas.
+by = Fecha límite.
+on = Fecha específica.
+@e10-r-123
+less = Para incontables.
+little = Para incontables.
+fewer = Contables + «than».
+few = No es comparativo.
+@e10-r-124
+quick = Adjetivo.
+quickly = Adverbio: respondieron rápido.
+quickness = Sustantivo.
+quicken = Verbo.
+@e10-r-125
+to open = «Consider to» no se usa.
+open = Falta -ing.
+opening = Consider + -ing.
+opened = Pasado.
+@e10-r-126
+visit = Sustantivo o verbo singular.
+visiting = Gerundio.
+visited = Participio.
+visitors = Plural: todos los visitantes.
+@e10-r-127
+for = Duración: dos horas.
+since = Desde.
+at = Hora puntual.
+on = Días.
+@e10-r-128
+they should = Orden normal y «they» de más.
+should = Inversión: «should employees share».
+do = «Do employees share» cambia el sentido de obligación.
+they do = Orden normal.
+@e10-r-129
+mandate = Sustantivo o verbo.
+mandatorily = Adverbio.
+mandating = Activo.
+mandatory = Adjetivo: obligatoria.
+@e10-r-130
+even though = Contraste.
+as long as = Siempre que guarden el recibo.
+so that = Propósito.
+in case = Por si.

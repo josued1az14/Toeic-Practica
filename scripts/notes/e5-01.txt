@@ -1,0 +1,300 @@
+@e1-r-101
+presented = Pasado simple con «last Friday», un momento terminado.
+presents = Presente: no va con «last Friday».
+has presented = Present perfect: no se usa con un momento pasado concreto.
+will present = Futuro: contradice «last Friday».
+@e1-r-102
+during = Va con un sustantivo («during the visit»), no con -ing.
+before = Antes de entrar: «before + -ing».
+until = Continuidad hasta un momento: firmar no dura hasta entrar.
+since = Inicio de un período: no tiene sentido aquí.
+@e1-r-103
+very = No intensifica comparativos: «very easier» es incorrecto.
+more = Repite el comparativo: «more easier».
+much = Refuerza comparativos: mucho más fácil.
+most = Superlativo: no va con «than».
+@e1-r-104
+until = Duración hasta un momento, no fecha límite.
+on = Va con días o fechas exactas: «on May 31».
+in = Va con meses o años: «in May».
+by = Fecha límite: a más tardar a fin de mes.
+@e1-r-105
+tirelessly = Adverbio: modifica a «worked».
+tireless = Adjetivo: describe sustantivos.
+tiredness = Sustantivo (cansancio).
+tired = Adjetivo de estado: no dice cómo trabajaron.
+@e1-r-106
+assist = Verbo: después de «his» va un sustantivo.
+assisted = Participio.
+assistant = Sustantivo de persona: su asistente.
+assistance = Sustantivo de cosa (ayuda): no se «contacta» a la ayuda.
+@e1-r-107
+reserved = Activo: la sala no reserva nada.
+has reserved = Activo: la sala sería quien reserva.
+is reserving = Activo y continuo.
+has been reserved = Pasiva: alguien ya la reservó.
+@e1-r-108
+Although = Conjunción: necesita sujeto y verbo.
+Despite = Preposición + sustantivo: «the heavy rain».
+Because = Causa, y necesita oración.
+However = Adverbio: va entre oraciones con punto o punto y coma.
+@e1-r-109
+are = Plural: «each of» es singular.
+were = Plural.
+have been = Plural.
+was = Singular en pasiva: fue entrevistado.
+@e1-r-110
+complimentary = Adjetivo: servicio gratuito.
+compliment = Sustantivo o verbo (elogio).
+complimenting = Gerundio: no describe al servicio.
+compliments = Plural del sustantivo.
+@e1-r-111
+see = «To» es preposición aquí: pide -ing.
+seeing = Look forward to + -ing.
+seen = Participio.
+be seen = Pasiva: cambia el sentido.
+@e1-r-112
+because = Necesita una oración.
+although = Contraste.
+due to = Causa + sustantivo: «a problem».
+so = Consecuencia.
+@e1-r-113
+who = Sujeto: no expresa posesión.
+which = Para cosas.
+whom = Objeto.
+whose = Posesivo: la empleada cuya propuesta.
+@e1-r-114
+decide = Verbo.
+decisive = Adjetivo.
+decision = Sustantivo: una decisión final.
+decisively = Adverbio.
+@e1-r-115
+will be = No se usa «will» después de «if».
+is = If + presente: primer condicional.
+would be = Condicional: no va después de «if».
+was = Pasado: la otra parte usa «will be held».
+@e1-r-116
+within = Dentro de un plazo.
+among = Entre varios elementos.
+between = Entre dos puntos: necesita «and».
+along = A lo largo de.
+@e1-r-117
+they = Sujeto.
+them = Objeto.
+theirs = Posesivo independiente.
+their = Posesivo antes del sustantivo «hard work».
+@e1-r-118
+rise = Verbo intransitivo: no lleva objeto.
+arise = Intransitivo (surgir).
+increase = Transitivo: aumentar la producción.
+raise up = «Raise» sin «up» sí; «raise up» no se usa con cifras.
+@e1-r-119
+nor = «Neither… nor».
+or = Va con «either».
+and = Va con «both».
+but = Va con «not only».
+@e1-r-120
+whether = Introduce una duda o alternativa.
+unless = A menos que incluyan referencias.
+despite = Preposición: no va con una oración.
+because = Causa: invierte el sentido.
+@e1-r-121
+include = Plural: «the price» es singular.
+including = Gerundio: falta verbo conjugado.
+are included = Plural y pasiva.
+includes = Singular con «the price».
+@e1-r-122
+shortly = «Shortly after» = poco después.
+short = Adjetivo.
+shorter = Comparativo.
+shortage = Sustantivo (escasez).
+@e1-r-123
+high = Adjetivo: no modifica al participio.
+height = Sustantivo.
+highly = Adverbio: muy capacitados.
+higher = Comparativo.
+@e1-r-124
+completion = Sustantivo.
+complete = Please + forma base.
+completely = Adverbio.
+completing = Gerundio.
+@e1-r-125
+had = Past perfect: empezó antes de que llegara el cliente.
+has = Present perfect: no va con un pasado de referencia.
+was = «Was started» sería pasiva.
+is = Presente.
+@e1-r-126
+during = Va con sustantivo, no con oración.
+by = Fecha límite.
+until = Hasta que terminen las renovaciones.
+since = Desde un momento pasado.
+@e1-r-127
+except = Preposición.
+exception = Sustantivo.
+exceptionally = Adverbio.
+exceptional = Adjetivo antes de «leadership».
+@e1-r-128
+review = Activo: el informe no revisa.
+be reviewed = Modal + be + participio: pasiva.
+reviewing = Gerundio.
+reviewed = Falta «be» después del modal.
+@e1-r-129
+addition = Sustantivo.
+additionally = Adverbio.
+add = Verbo.
+additional = Adjetivo: personal adicional.
+@e1-r-130
+postpones = Indicativo: después de «ask that» va la forma base.
+is postponed = Indicativo en pasiva.
+be postponed = Forma base en pasiva (subjuntivo).
+will postpone = El subjuntivo no lleva «will».
+@e2-r-101
+hold = Plural: el sujeto es singular.
+holding = Gerundio.
+to hold = Infinitivo: falta verbo conjugado.
+holds = Presente singular para un hábito.
+@e2-r-102
+for = Duración: «for ten years».
+from = Va con «to»: «from 2015 to 2020».
+since = Punto de inicio con present perfect.
+during = Va con un período nombrado.
+@e2-r-103
+careful = Adjetivo.
+carefully = Adverbio: lee con cuidado.
+care = Sustantivo o verbo.
+carefulness = Sustantivo.
+@e2-r-104
+someone = Alguien concreto con experiencia.
+anyone = Cualquiera: se usa en preguntas o negativas.
+everyone = Todos: no puede dirigir una sucursal.
+no one = Nadie: no tiene sentido.
+@e2-r-105
+commit = Verbo.
+committed = Participio o adjetivo.
+committing = Gerundio.
+commitment = Sustantivo: nuestro compromiso.
+@e2-r-106
+because of = Va con sustantivo.
+because = Causa + oración.
+despite = Contraste.
+so that = Propósito.
+@e2-r-107
+strong = Forma simple.
+stronger = Comparativo.
+strongest = Superlativo con «the… so far».
+more strong = Los adjetivos cortos usan -er.
+@e2-r-108
+register = Modal + forma base.
+registration = Sustantivo.
+registered = Participio.
+registers = Tercera persona: no va después de un modal.
+@e2-r-109
+construct = Verbo.
+constructive = Adjetivo.
+construction = Sustantivo después del posesivo.
+constructively = Adverbio.
+@e2-r-110
+supervise = Will + forma base.
+supervisor = Sustantivo de persona.
+supervision = Sustantivo.
+supervisory = Adjetivo.
+@e2-r-111
+while = Conjunción: necesita una oración.
+when = Conjunción: necesita una oración.
+since = No encaja con una función.
+during = Preposición + sustantivo.
+@e2-r-112
+regular = Adjetivo.
+regularly = Adverbio: probados con regularidad.
+regularity = Sustantivo.
+regulate = Verbo.
+@e2-r-113
+finishes = Presente simple: no expresa algo completado antes del regreso.
+finished = Pasado: el regreso es futuro.
+will have finished = Future perfect: habrá terminado para entonces.
+has finished = Present perfect: no va con un momento futuro.
+@e2-r-114
+much = Para incontables.
+most = Superlativo.
+many = No es comparativo.
+more = Comparativo con «than».
+@e2-r-115
+help = Sustantivo o verbo.
+helpful = Adjetivo: muy serviciales.
+helpfully = Adverbio.
+helping = Gerundio.
+@e2-r-116
+Should = «Should you need» = si necesitas.
+Would = No forma una condición al inicio.
+Unless = «A menos que»: no encaja con «you need».
+Whether = Introduce una alternativa.
+@e2-r-117
+despite = Preposición: no va con una oración.
+however = Adverbio entre oraciones.
+although = Contraste + oración.
+because of = Causa + sustantivo.
+@e2-r-118
+require = Forma base.
+required = «Be required to» = estar obligado a.
+requiring = Activo.
+requirement = Sustantivo.
+@e2-r-119
+so = «So + adjetivo + that».
+such = Va con sustantivo.
+too = No va con «that».
+very = No forma la estructura con «that».
+@e2-r-120
+him = Objeto: «handle them him» no tiene sentido.
+his = Posesivo: necesita un sustantivo.
+he = Sujeto.
+himself = Él mismo, en persona.
+@e2-r-121
+among = Entre varios.
+through = A través de.
+between = Entre dos lugares.
+across = Al otro lado de.
+@e2-r-122
+near = Adjetivo o preposición: no modifica a un número.
+nearest = Superlativo.
+nearness = Sustantivo.
+nearly = Adverbio: casi 20,000.
+@e2-r-123
+will be discussed = Pasiva en futuro.
+discusses = Activo y presente.
+will discuss = Activo: la propuesta no discute.
+is discussing = Activo y continuo.
+@e2-r-124
+of = «Responsible of» es un error común.
+for = «Responsible for».
+to = Indica ante quién se responde.
+with = No forma la colocación.
+@e2-r-125
+installation = Sustantivo: la instalación.
+install = Verbo.
+installer = Persona o programa que instala.
+installed = Participio.
+@e2-r-126
+would postpone = Segundo condicional: el contexto es pasado.
+will postpone = Futuro real.
+postponed = Pasado simple: falta «would have».
+would have postponed = Tercer condicional.
+@e2-r-127
+efficiently = Adverbio: después de «make… more» va un adjetivo.
+efficient = Adjetivo: más eficientes.
+efficiency = Sustantivo.
+efficiencies = Sustantivo plural.
+@e2-r-128
+both = Va con «and».
+neither = Va con «nor».
+either = «Either… or».
+whether = «Whether… or not».
+@e2-r-129
+significant = Adjetivo.
+significantly = Adverbio: aumentaron de forma notable.
+significance = Sustantivo.
+signify = Verbo.
+@e2-r-130
+is written = Indicativo.
+will be written = El subjuntivo no lleva «will».
+be written = Forma base en pasiva.
+writes = Activo: el informe no escribe.

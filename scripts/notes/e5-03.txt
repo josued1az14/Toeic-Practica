@@ -1,0 +1,350 @@
+@e5-r-111
+much = Para incontables.
+most = Superlativo.
+more = Comparativo con «than».
+many = No es comparativo.
+@e5-r-112
+approves = Presente: el contexto es pasado.
+approval = Sustantivo.
+approving = Gerundio.
+approved = Pasado simple.
+@e5-r-113
+information = Sustantivo.
+inform = Please + forma base.
+informative = Adjetivo.
+informed = Participio.
+@e5-r-114
+general = Adjetivo.
+generality = Sustantivo.
+generally = Adverbio: en general satisfechos.
+generalize = Verbo.
+@e5-r-115
+who = Sujeto: la candidata puede hablar.
+whom = Objeto.
+whose = Posesivo.
+what = No va después de un sustantivo.
+@e5-r-116
+with = No indica un medio de envío.
+on = No se usa con «express mail».
+at = Lugar o momento.
+by = Medio: por correo exprés.
+@e5-r-117
+had set = Past perfect: antes de que llegaran.
+set = Pasado simple: no marca que fue antes.
+have set = Present perfect.
+will set = Futuro.
+@e5-r-118
+easy = Adjetivo simple: «make it easy» es posible, pero se compara con antes.
+easiest = Superlativo.
+easily = Adverbio: después de «make it» va un adjetivo.
+easier = Adjetivo comparativo: más fácil que antes.
+@e5-r-119
+in case of = Va con sustantivo.
+as long as = Siempre que + oración.
+instead of = En lugar de.
+because of = Causa + sustantivo.
+@e5-r-120
+contribute = Verbo.
+contributed = Participio.
+contribution = Sustantivo: su contribución.
+contributor = Persona que contribuye.
+@e5-r-121
+meet = Plural.
+meeting = Gerundio.
+have met = Plural.
+meets = Singular con «neither of».
+@e5-r-122
+by = Fecha límite.
+until = «Until further notice».
+since = Desde.
+for = Duración.
+@e5-r-123
+another = Otra sesión, singular.
+other = Necesita plural o artículo: «other sessions».
+others = Pronombre: no va antes de un sustantivo.
+the others = Pronombre plural.
+@e5-r-124
+careful = Adjetivo.
+care = Sustantivo o verbo.
+carefully = Adverbio: con cuidado.
+cared = Pasado.
+@e5-r-125
+opening = «Expected to» pide forma base.
+open = Be expected to + forma base.
+opened = Participio.
+opens = Tercera persona.
+@e5-r-126
+neither = Va con «nor».
+no = Va con sustantivo sin artículo: «no transfers» rompería el paralelismo.
+not = «But not» = pero no.
+none = Pronombre.
+@e5-r-127
+weekly = Adjetivo o adverbio: no va con «a».
+weekend = Fin de semana.
+weeks = Plural: no va con «a».
+week = «Seven days a week».
+@e5-r-128
+has = Inversión: «Rarely has the company missed».
+it has = Orden normal y con «it» de más.
+had it = «It» sobra.
+does = «Does the company missed» no es correcto.
+@e5-r-129
+during = Va con sustantivo.
+between = Entre dos cosas.
+among = Entre varios.
+before = Antes de que se hagan.
+@e5-r-130
+entitle = Forma base.
+entitling = Activo.
+entitled = «Be entitled to» = tener derecho a.
+entitlement = Sustantivo.
+@e6-r-101
+receive = Plural.
+receives = Singular con «each of».
+receiving = Gerundio.
+have received = Plural.
+@e6-r-102
+on = Sobre una superficie.
+at = Punto general: «at the hotel».
+to = Dirección.
+in = Dentro de un salón.
+@e6-r-103
+minor = Adjetivo: cambios menores.
+minority = Sustantivo.
+minorly = No se usa.
+minors = Sustantivo plural (menores de edad).
+@e6-r-104
+until = Duración.
+within = Dentro de un plazo, no una fecha.
+by = Fecha límite.
+since = Desde.
+@e6-r-105
+since = Punto de inicio.
+for = Duración: «for six years».
+during = Dentro de un período.
+from = Va con «to».
+@e6-r-106
+patient = Adjetivo.
+patiently = Adverbio: con paciencia.
+patience = Sustantivo.
+patients = Sustantivo plural (pacientes).
+@e6-r-107
+Although = Necesita una oración.
+Because = Causa.
+Despite = Contraste + sustantivo.
+Unless = Condición negativa.
+@e6-r-108
+reserved = Participio.
+reserving = Gerundio.
+reservation = Sustantivo.
+reserve = Ask someone to + forma base.
+@e6-r-109
+introduced = Will be + participio.
+introduce = Forma base.
+introducing = Activo.
+introduction = Sustantivo.
+@e6-r-110
+between = Entre dos momentos.
+among = Entre varios.
+within = Dentro de un plazo.
+along = A lo largo de.
+@e6-r-111
+good = Forma simple.
+best = Superlativo de good con «ever».
+better = Comparativo.
+well = Adverbio.
+@e6-r-112
+works = Presente simple.
+is worked = Pasiva: no tiene sentido.
+will work = Futuro.
+has been working = Present perfect continuo con «since».
+@e6-r-113
+prove = Verbo.
+proof = Sustantivo: comprobante de compra.
+proven = Participio.
+proving = Gerundio.
+@e6-r-114
+by = Fecha límite.
+during = Va con sustantivo.
+until = Hasta que terminen.
+despite = Contraste.
+@e6-r-115
+which = Para cosas.
+whose = Posesivo.
+whom = Objeto.
+who = Personas como sujeto.
+@e6-r-116
+wide = Adjetivo: una amplia gama.
+widely = Adverbio.
+width = Sustantivo.
+widen = Verbo.
+@e6-r-117
+will arrive = No se usa «will» después de «if».
+arrives = If + presente.
+arrived = Pasado.
+arriving = Gerundio.
+@e6-r-118
+help = Sustantivo o verbo.
+helpfully = Adverbio.
+helped = Pasado.
+helpful = Adjetivo: muy serviciales.
+@e6-r-119
+despite = Preposición.
+during = Preposición.
+while = Une dos oraciones: mientras que.
+because of = Causa + sustantivo.
+@e6-r-120
+required = Adjetivo: curso obligatorio.
+require = Verbo.
+requiring = Activo.
+requirement = Sustantivo.
+@e6-r-121
+they = Sujeto.
+them = Objeto.
+their = Posesivo antes de «hard work».
+theirs = Posesivo independiente.
+@e6-r-122
+by = Aumentar en una cantidad.
+at = Nivel final.
+of = Va con sustantivo: «an increase of».
+with = No forma la colocación.
+@e6-r-123
+neither = Va con «nor».
+either = «Either… or».
+both = Va con «and».
+whether = Alternativa con «or not».
+@e6-r-124
+recent = Adjetivo.
+recency = Sustantivo.
+more recent = Comparativo.
+recently = Adverbio: actualizado recientemente.
+@e6-r-125
+expecting = Activo: él no espera.
+expected = Se espera que se jubile.
+expects = Tercera persona.
+expectation = Sustantivo.
+@e6-r-126
+additional = Adjetivo: personal adicional.
+addition = Sustantivo.
+additionally = Adverbio.
+add = Verbo.
+@e6-r-127
+into = Movimiento hacia dentro.
+onto = Movimiento hacia una superficie.
+over = Encima.
+from = Elegir entre varias opciones.
+@e6-r-128
+will meet = Futuro.
+met = Pasado.
+would have met = Tercer condicional.
+would meet = Segundo condicional.
+@e6-r-129
+loud = Adjetivo.
+loudness = Sustantivo.
+louder = Comparativo.
+loudly = Adverbio antes de «enough».
+@e6-r-130
+postponement = Sustantivo.
+postpone = Decide to + forma base.
+postponed = Participio.
+postponing = Gerundio.
+@e7-r-101
+are = Plural.
+be = Forma base.
+is = Singular: el departamento está.
+being = Gerundio.
+@e7-r-102
+rather than = «Prefer X rather than Y».
+instead = Necesita «of».
+other than = Excepto.
+more than = Comparación de cantidad.
+@e7-r-103
+affect = Verbo.
+effect = «Take effect» = entrar en vigor.
+effective = Adjetivo.
+effectively = Adverbio.
+@e7-r-104
+thorough = Adjetivo.
+thoroughness = Sustantivo.
+more thorough = Comparativo.
+thoroughly = Adverbio: a fondo.
+@e7-r-105
+for = «Famous for».
+of = No forma la colocación.
+with = No forma la colocación.
+about = No forma la colocación.
+@e7-r-106
+has led = Present perfect: no va con otra acción pasada.
+leads = Presente.
+will lead = Futuro.
+had led = Past perfect: antes del ascenso.
+@e7-r-107
+accommodation = Sustantivo.
+accommodate = «Too… to + forma base».
+accommodating = Gerundio o adjetivo.
+accommodated = Participio.
+@e7-r-108
+success = Sustantivo.
+successful = Adjetivo.
+successfully = Adverbio: con éxito.
+succeed = Verbo.
+@e7-r-109
+that = Afirmación, no pregunta.
+whether = Pregunta indirecta de sí o no.
+what = Pide algo que falta en la oración.
+which = Elección entre opciones.
+@e7-r-110
+since = Desde.
+between = Va con «and».
+during = Dentro de un período.
+from = «From… to…».
+@e7-r-111
+more = Comparativo.
+much = No forma superlativos.
+most = «Of all… the most».
+very = No va con «the… of all».
+@e7-r-112
+be delivered = Pasiva después del modal.
+deliver = Activo.
+delivering = Gerundio.
+have deliver = Falta el participio.
+@e7-r-113
+open = Verbo o adjetivo.
+opening = Sustantivo: la apertura.
+opened = Participio.
+opens = Tercera persona.
+@e7-r-114
+as long as = Condición.
+so that = Propósito.
+even though = Contraste.
+as soon as = En cuanto la reciba.
+@e7-r-115
+whose = Posesivo: cuya oficina.
+who = Sujeto.
+which = Para cosas.
+whom = Objeto.
+@e7-r-116
+availability = Sustantivo.
+avail = Poco común.
+available = Adjetivo: disponible.
+availably = No se usa.
+@e7-r-117
+moved = Pasado.
+moving = Gerundio.
+has moved = Activo y present perfect.
+will be moved = Futuro en pasiva.
+@e7-r-118
+family = Sustantivo.
+familiar = «Familiar with» = conocer bien.
+familiarly = Adverbio.
+familiarize = Verbo.
+@e7-r-119
+Despite = Preposición.
+Because of = Causa + sustantivo.
+Even though = Contraste + oración.
+In spite = Incompleto.
+@e7-r-120
+detailed = Adjetivo: explicación detallada.
+detail = Sustantivo.
+detailing = Gerundio.
+details = Plural.

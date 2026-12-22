@@ -1,5 +1,5 @@
 // Generado por scripts/build-notes.py desde scripts/notes/*.txt. No editar a mano.
-/** Por qué cada opción es correcta o no, por id de ejercicio y texto de la opción. */
+/** Por qué cada opción es correcta o no (práctica), por id de ejercicio y texto de la opción. */
 export const OPTION_NOTES: Record<string, Record<string, string>> = {
 "pr5-1": {
 "by": "Marca la fecha límite: se entrega antes o, a más tardar, el viernes al mediodía.",

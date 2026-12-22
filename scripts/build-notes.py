@@ -35,8 +35,14 @@ if len(sys.argv) > 1:
             if re.search(r"\b(opción|option) [A-D]\b|\b[A-D]\)", n):
                 print("cita letra", k, n); bad += 1
     print(f"{len(notes)} con notas de {len(items)}")
-out = "// Generado por scripts/build-notes.py desde scripts/notes/*.txt. No editar a mano.\n"
-out += "/** Por qué cada opción es correcta o no, por id de ejercicio y texto de la opción. */\n"
-out += "export const OPTION_NOTES: Record<string, Record<string, string>> = " + json.dumps(notes, ensure_ascii=False, indent=0) + ";\n"
-open(os.path.join(ROOT, "src/data/option-notes.ts"), "w", encoding="utf8").write(out)
+def write(path, name, data, doc):
+    out = "// Generado por scripts/build-notes.py desde scripts/notes/*.txt. No editar a mano.\n"
+    out += f"/** {doc} */\n"
+    out += f"export const {name}: Record<string, Record<string, string>> = " + json.dumps(data, ensure_ascii=False, indent=0) + ";\n"
+    open(os.path.join(ROOT, path), "w", encoding="utf8").write(out)
+
+exam = {k: v for k, v in notes.items() if re.match(r"^e\d+-r-", k)}
+practice = {k: v for k, v in notes.items() if k not in exam}
+write("src/data/option-notes.ts", "OPTION_NOTES", practice, "Por qué cada opción es correcta o no (práctica), por id de ejercicio y texto de la opción.")
+write("src/data/exam-notes.ts", "EXAM_NOTES", exam, "Por qué cada opción es correcta o no (Part 5 de los exámenes 1–10). Se carga solo al revisar.")
 sys.exit(1 if bad else 0)
