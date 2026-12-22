@@ -134,19 +134,20 @@ function OptionNotes({ ex, chosen }: { ex: Exercise; chosen: number | null }) {
     <div className="rounded-lg border p-3 text-sm">
       <p className="mb-2 font-semibold">Por qué sí y por qué no</p>
       <ul className="space-y-1.5">
-        {ex.options.map((o, i) =>
-          ex.notes?.[i] ? (
+        {ex.options.map((o, i) => {
+          const note = ex.notes?.[i];
+          return note ? (
             <li key={i} className={cn("leading-snug", i === chosen && i !== ex.answer && "rounded bg-destructive/8 px-1.5 py-1")}>
               <span className={cn("font-semibold", i === ex.answer ? "text-success" : "text-foreground")}>
                 {LETTERS[i]}. {o}
                 {i === ex.answer ? " ✓" : i === chosen ? " (tu respuesta)" : ""}:
               </span>{" "}
               <span className="text-muted-foreground">
-                <RichText text={ex.notes[i]} />
+                <RichText text={note} />
               </span>
             </li>
-          ) : null
-        )}
+          ) : null;
+        })}
       </ul>
     </div>
   );
