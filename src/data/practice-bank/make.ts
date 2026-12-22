@@ -54,8 +54,10 @@ const L4 = ["A", "B", "C", "D"];
  * Part 1: foto (public/photos/<image>.jpg) + [frase correcta, …3 distractores].
  * Las frases se escuchan ("A. … B. …") y no se imprimen, como en el examen.
  */
-export function p1(id: string, image: string, alt: string, opts: [string, string, string, string], explanation: string, level: Level = 600): Exercise {
-  const { options, answer } = place(id, opts);
+export function p1(id: string, image: string, alt: string, opts: [string, string, string, string], explanation: string, level: Level = 600, at?: number): Exercise {
+  // «at» fija la letra correcta cuando el reparto automático deja una letra con muy pocas respuestas
+  const placed = place(id, opts);
+  const { options, answer } = at === undefined ? placed : { options: [...opts.slice(1, at + 1), opts[0], ...opts.slice(at + 1)], answer: at };
   const audio = options.map((o, i) => `${L4[i]}. ${o}`).join(" ");
   const skill = /No hay personas/.test(alt) ? "fotografía: estado" : "fotografía: acción";
   return { id, prompt: "Mira la foto y escucha las cuatro frases. ¿Cuál la describe mejor?", options: L4, answer, explanation, audio, image: `/photos/${image}.jpg`, imageAlt: alt, skill, level };
