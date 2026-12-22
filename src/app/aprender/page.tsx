@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { HashTabs } from "@/components/hash-tabs";
 import { HubCard } from "@/components/hub-card";
+import { SaveAllLessons } from "@/components/learn/save-offline";
 import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { vocabTopics } from "@/data/vocabulary";
 import { wordLists } from "@/data/word-lists";
@@ -62,6 +63,10 @@ export default function AprenderPage() {
           </Link>
           .
         </p>
+        <SaveAllLessons
+          paths={[...strategyLessons, ...grammarLessons].map((l) => `/aprender/${l.slug}/`)}
+          images={[...new Set([...strategyLessons, ...grammarLessons].flatMap((l) => l.blocks.flatMap((b) => (b.type === "image" ? [b.src] : []))))]}
+        />
       </div>
       <HashTabs defaultValue="estrategias" values={["estrategias", "gramatica", "vocabulario"]} className="gap-5">
         <TabsList className="grid h-auto w-full max-w-lg grid-cols-3">

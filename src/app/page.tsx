@@ -52,7 +52,8 @@ const EXAM = [
 
 export default function HomePage() {
   const rows: SheetRow[] = practiceParts.map((p) => ({ part: p.part, name: PART_NAMES[p.part], ids: p.exercises.map((e) => e.id) }));
-  const words = wordLists.reduce((n, l) => n + l.words.length, 0) + vocabTopics.reduce((n, t) => n + t.words.length, 0);
+  // Palabras distintas: una palabra que está en un tema y en una lista se cuenta una vez
+  const words = new Set([...wordLists.flatMap((l) => l.words.map((w) => w.term.toLowerCase())), ...vocabTopics.flatMap((t) => t.words.map((w) => w.term.toLowerCase()))]).size;
 
   return (
     <div className="space-y-16 sm:space-y-20">
@@ -61,7 +62,7 @@ export default function HomePage() {
           <p className="text-[15px] font-semibold text-primary">TOEIC® Listening &amp; Reading</p>
           <h1 className="max-w-[16ch] text-[2.5rem] font-extrabold sm:text-[3.25rem]">Prepárate para el TOEIC entendiendo cada respuesta.</h1>
           <p className="max-w-[52ch] text-lg leading-relaxed text-muted-foreground">
-            Estrategias, gramática, {words} palabras de vocabulario con audio y simulacros con el formato real. Todo
+            Estrategias, gramática, {words.toLocaleString("en-US")} palabras de vocabulario con audio y simulacros con el formato real. Todo
             explicado en español, para que sepas por qué una opción es la correcta.
           </p>
           <div className="flex flex-wrap gap-3">

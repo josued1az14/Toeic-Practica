@@ -51,3 +51,60 @@ export function SaveOffline() {
     </div>
   );
 }
+
+/**
+ * Guarda de una vez todas las lecciones (páginas e ilustraciones) para estudiar sin conexión.
+ * Recibe las rutas desde el servidor para no cargar el contenido de las lecciones en el navegador.
+ */
+export function SaveAllLessons({ paths, images }: { paths: string[]; images: string[] }) {
+  const [state, setState] = useState<"idle" | "saving" | "saved" | "unsupported" | "error">("idle");
+  const [done, setDone] = useState(0);
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+
+  useEffect(() => {
+    if (!("caches" in window) || !("serviceWorker" in navigator)) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- capacidad del navegador
+      setState("unsupported");
+      return;
+    }
+    caches
+      .open(PAGES_CACHE)
+      .then((c) => Promise.all(paths.map((p) => c.match(new URL(base + p, window.location.origin).href))))
+      .then((hits) => hits.every(Boolean) && setState("saved"));
+  }, [paths, base]);
+
+  if (state === "unsupported") return null;
+
+  const save = async () => {
+    setState("saving");
+    setDone(0);
+    try {
+      const cache = await caches.open(PAGES_CACHE);
+      for (const p of paths) {
+        const url = new URL(base + p, window.location.origin).href;
+        // Página y datos de navegación interna de Next (index.txt)
+        await cache.addAll([url, url + "index.txt"].map((u) => new Request(u))).catch(() => cache.add(url));
+        setDone((n) => n + 1);
+      }
+      await cache.addAll(images.map((src) => base + src)).catch(() => undefined);
+      setState("saved");
+    } catch {
+      setState("error");
+    }
+  };
+
+  return (
+    <div className="flex flex-wrap items-center gap-3 text-sm">
+      <Button size="sm" variant="outline" onClick={() => void save()} disabled={state === "saving"}>
+        {state === "saved" ? <CloudOff /> : <CloudDownload />}
+        {state === "saved"
+          ? "Lecciones guardadas sin conexión"
+          : state === "saving"
+            ? `Guardando… ${done}/${paths.length}`
+            : `Guardar las ${paths.length} lecciones para usar sin conexión`}
+      </Button>
+      {state === "saved" && <span className="text-muted-foreground">Ábrelas aunque no tengas internet. Tu avance se guarda en este navegador.</span>}
+      {state === "error" && <span className="text-destructive">No se pudo guardar todo. Revisa tu conexión e inténtalo otra vez.</span>}
+    </div>
+  );
+}
