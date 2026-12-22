@@ -1,9 +1,9 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { BookOpenText, CirclePlay, Flame, Headphones, ListChecks, Timer, TriangleAlert } from "lucide-react";
+import { BookOpenText, CirclePlay, Flame, Headphones, ListChecks, Shuffle, Timer, TriangleAlert } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -84,6 +84,19 @@ export function ExamConfigForm({ tests, fullExams, onStart }: Props) {
     defaultValues: { testId: "", mode: "examen", timer: true, voiceRate: "0.95" },
   });
 
+  // Semilla del examen aleatorio: se crea en el navegador (no en el HTML estático)
+  const [seed, setSeed] = useState(0);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- valor aleatorio solo en el cliente
+    setSeed(1 + Math.floor(Math.random() * 999_999));
+  }, []);
+  const reshuffle = () => {
+    const next = 1 + Math.floor(Math.random() * 999_999);
+    setSeed(next);
+    const current = form.getValues("testId");
+    if (current.startsWith("random:")) form.setValue("testId", current.replace(/^random:\d+:/, `random:${next}:`));
+  };
+
   const testId = form.watch("testId");
   const mode = form.watch("mode");
   const picked = testsForSelection(testId);
@@ -118,6 +131,27 @@ export function ExamConfigForm({ tests, fullExams, onStart }: Props) {
                         Listening 1–100 suena de corrido unos 45 minutos y pasa solo a Reading 101–200, con 75 minutos. Solo
                         así obtienes un total sobre 990 de un mismo intento.
                       </Explainer>
+                      {seed > 0 && (
+                        <div className="space-y-3 rounded-lg border border-dashed p-3">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <p className="flex items-center gap-2 text-sm font-semibold">
+                              <Shuffle className="size-4" /> Examen aleatorio {String(seed).slice(-4)}
+                            </p>
+                            <Button type="button" size="sm" variant="ghost" onClick={reshuffle}>
+                              <Shuffle /> Mezclar otro
+                            </Button>
+                          </div>
+                          <p className="text-sm text-muted-foreground">
+                            Toma conversaciones, charlas, fotos y textos completos de los exámenes 1 a 10, cada uno en su lugar
+                            de siempre. Si ya hiciste esos exámenes, te avisa cuánto material ya viste.
+                          </p>
+                          <div className="grid gap-3 sm:grid-cols-3">
+                            <Choice value={`random:${seed}:full`} selected={field.value === `random:${seed}:full`} title="Completo" detail="200 preguntas · 2 h" />
+                            <Choice value={`random:${seed}:listening`} selected={field.value === `random:${seed}:listening`} title="Solo Listening" detail="100 preguntas · ≈ 45 min" />
+                            <Choice value={`random:${seed}:reading`} selected={field.value === `random:${seed}:reading`} title="Solo Reading" detail="100 preguntas · 75 min" />
+                          </div>
+                        </div>
+                      )}
                       {fullExams.map((f) => (
                         <div key={f.id} className="space-y-3">
                           <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">

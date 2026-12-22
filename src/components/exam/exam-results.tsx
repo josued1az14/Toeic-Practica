@@ -1,5 +1,6 @@
 "use client";
 
+import { DictionaryZone } from "@/components/dictionary-zone";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { RotateCcw, TriangleAlert } from "lucide-react";
@@ -284,9 +285,11 @@ export function ExamResults({ sections, mode, sessionId, repeat, interrupted, on
         </div>
       </div>
 
-      {data.map(({ test, done, sum }) => (
-        <ReviewList key={test.id} pages={sum.pages} answers={done.answers} filter={filter} />
-      ))}
+      <DictionaryZone>
+        {data.map(({ test, done, sum }) => (
+          <ReviewList key={test.id} pages={sum.pages} answers={done.answers} filter={filter} />
+        ))}
+      </DictionaryZone>
     </div>
   );
 }

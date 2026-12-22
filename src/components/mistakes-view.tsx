@@ -11,8 +11,9 @@ import { AudioPlayer } from "@/components/audio-player";
 import { PassageView } from "@/components/passage-view";
 import { QuestionBlock } from "@/components/exam/question-block";
 import { Transcript } from "@/components/exam/transcript";
+import { DictionaryZone } from "@/components/dictionary-zone";
 import { ExerciseItem } from "@/components/learn/exercise-list";
-import { allTests } from "@/data/tests";
+import { allTests, getTest } from "@/data/tests";
 import { ORIGIN_LABEL, reviewIndex, similarExercise, type IndexedItem, type Origin } from "@/data/review-index";
 import { findQuestion, PART_NAMES } from "@/lib/exam";
 import { progress, useProgress, type Mistake } from "@/lib/progress";
@@ -242,7 +243,7 @@ function where(entry: Entry): { href: string; label: string } | null {
 
 function EntryCard({ entry, resolved }: { entry: Entry; resolved: boolean }) {
   const link = where(entry);
-  const testTitle = entry.source === "exam" ? allTests.find((t) => t.id === entry.mistake.testId)?.title : undefined;
+  const testTitle = entry.source === "exam" ? getTest(entry.mistake.testId)?.title : undefined;
   let body: ReactNode;
   if (entry.source === "exam") body = <ExamMistake mistake={entry.mistake} />;
   else if (entry.item.kind === "exercise")
@@ -373,11 +374,13 @@ export function MistakesView() {
         </div>
       )}
 
-      <div className="space-y-4">
-        {visible.slice(0, limit).map((e) => (
-          <EntryCard key={e.id} entry={e} resolved={!open.has(e.id)} />
-        ))}
-      </div>
+      <DictionaryZone>
+        <div className="space-y-4">
+          {visible.slice(0, limit).map((e) => (
+            <EntryCard key={e.id} entry={e} resolved={!open.has(e.id)} />
+          ))}
+        </div>
+      </DictionaryZone>
       {visible.length > limit && (
         <Button variant="outline" className="w-full" onClick={() => setLimit((n) => n + PAGE)}>
           Mostrar {Math.min(PAGE, visible.length - limit)} más (quedan {visible.length - limit})

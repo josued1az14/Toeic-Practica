@@ -94,4 +94,80 @@ export const fullExams: FullExam[] = [
 /** Todos los exámenes que se pueden abrir por id (simulacros + secciones de los completos). */
 export const allTests: Test[] = [...tests, ...fullExams.flatMap((f) => [f.listening, f.reading]), ...diagnosticTests];
 
-export const getTest = (id: string) => allTests.find((t) => t.id === id);
+/* ---------- Examen aleatorio ---------- */
+
+/** Generador con semilla (mulberry32): la misma semilla arma siempre el mismo examen. */
+function rng(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const independent = fullExams.filter((f) => f.independent);
+
+/**
+ * Examen aleatorio que respeta los grupos: cada conversación, charla, texto o foto entra completa
+ * y en la misma posición que tenía en su examen (así la numeración, las instrucciones y el audio
+ * grabado coinciden). Part 2 entra como bloque de un mismo examen; Part 5, que no tiene audio,
+ * mezcla oraciones de los diez exámenes.
+ */
+const randomCache = new Map<string, Test>();
+
+export function randomTest(seed: number, section: "listening" | "reading"): Test {
+  const key = `${seed}-${section}`;
+  const hit = randomCache.get(key);
+  if (hit) return hit;
+  const test = buildRandom(seed, section);
+  randomCache.set(key, test);
+  return test;
+}
+
+function buildRandom(seed: number, section: "listening" | "reading"): Test {
+  const next = rng(seed * 2 + (section === "reading" ? 1 : 0));
+  const pick = <T,>(list: T[]) => list[Math.floor(next() * list.length)];
+  const sources = independent.map((f) => f[section]);
+  const base = sources[0];
+  const sets = base.sets.map((slot, i) => {
+    if (slot.part === 5) {
+      const pool = sources.flatMap((t) => t.sets.filter((s) => s.part === 5).flatMap((s) => s.questions));
+      const chosen: typeof pool = [];
+      const used = new Set<string>();
+      while (chosen.length < slot.questions.length && used.size < pool.length) {
+        const q = pick(pool);
+        if (!used.has(q.id)) {
+          used.add(q.id);
+          chosen.push(q);
+        }
+      }
+      return { ...slot, id: `random-${seed}-p5`, questions: chosen };
+    }
+    // Mismo lugar en otro examen: misma parte, mismo número de preguntas y de textos.
+    const candidates = sources
+      .map((t) => t.sets[i])
+      .filter((s) => s && s.part === slot.part && s.questions.length === slot.questions.length && (s.passages?.length ?? 0) === (slot.passages?.length ?? 0));
+    return candidates.length ? pick(candidates) : slot;
+  });
+  const code = String(seed).slice(-4);
+  return {
+    id: `random-${seed}-${section}`,
+    title: `Examen aleatorio ${code} · ${section === "listening" ? "Listening" : "Reading"}`,
+    section,
+    variant: "exam",
+    description: "Grupos completos tomados al azar de los exámenes 1 a 10.",
+    minutes: base.minutes,
+    sets,
+  };
+}
+
+const RANDOM_ID = /^random-(\d+)-(listening|reading)$/;
+
+export const getTest = (id: string) => {
+  const m = RANDOM_ID.exec(id);
+  if (m) return randomTest(Number(m[1]), m[2] as "listening" | "reading");
+  return allTests.find((t) => t.id === id);
+};

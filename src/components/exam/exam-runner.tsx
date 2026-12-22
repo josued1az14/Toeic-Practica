@@ -24,6 +24,7 @@ import { QuestionBlock } from "@/components/exam/question-block";
 import { Transcript } from "@/components/exam/transcript";
 import { PassageView } from "@/components/passage-view";
 import { Badge } from "@/components/ui/badge";
+import { DictionaryZone } from "@/components/dictionary-zone";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { asset } from "@/lib/asset";
@@ -378,6 +379,8 @@ export function ExamRunner({ test, mode, timer, voiceRate, initial, interrupted,
         <img src={asset(page.set.image)} alt={sceneAlt(page.set.image)} className="mx-auto w-full max-w-lg rounded-xl border" />
       )}
 
+      {/* En entrenamiento hay diccionario al tocar una palabra; en el simulacro estricto, no. */}
+      <DictionaryZone enabled={!strict} hint={!hideText}>
       {/* Textos Part 6 y 7, y tablas de Part 3 y 4 */}
       {page.set.passages && (
         <div className={cn("grid min-w-0 grid-cols-1 gap-4", page.set.passages.length > 1 && "lg:grid-cols-2")}>
@@ -402,6 +405,8 @@ export function ExamRunner({ test, mode, timer, voiceRate, initial, interrupted,
           />
         ))}
       </div>
+
+      </DictionaryZone>
 
       {/* Navegación (no existe en el Listening estricto) */}
       {!autoListening && (

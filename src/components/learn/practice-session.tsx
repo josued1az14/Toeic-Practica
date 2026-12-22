@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { CirclePlay, ListChecks, RotateCcw, Shuffle, Sparkles, Square, TriangleAlert } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { DictionaryZone } from "@/components/dictionary-zone";
 import { ExerciseItem } from "@/components/learn/exercise-list";
 import { useProgress } from "@/lib/progress";
 import { practiceSessions, shuffle, useSessions } from "@/lib/practice-session";
@@ -107,6 +108,8 @@ export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focus
           </div>
         </div>
 
+        <DictionaryZone>
+        <div className="space-y-4">
         {items.map((ex, i) => (
           <ExerciseItem
             key={`${session.id}-${ex.id}`}
@@ -117,6 +120,8 @@ export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focus
             onReset={() => practiceSessions.clearAnswer(part, ex.id)}
           />
         ))}
+        </div>
+        </DictionaryZone>
 
         {finished && (
           <div className="space-y-3 rounded-xl border border-primary/40 bg-primary/5 p-4" role="status">
