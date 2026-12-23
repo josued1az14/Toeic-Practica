@@ -73,7 +73,7 @@ export const exam1Reading: Test = {
       [
         q("e1-r-139", undefined, ["begin", "began", "beginning", "begun"], "C", "preposiciones", "Beginning next month = a partir del próximo mes; begin, began y begun no encajan antes de una fecha."),
         q("e1-r-140", undefined, ["Our coffee machine is broken.", "Paper is made from trees.", "The logo was designed in 2010.", "Bottles can be picked up at the reception desk."], "D", "insertar oración", "Explica dónde recoger la botella que se acaba de mencionar."),
-        q("e1-r-141", undefined, ["estimate", "estimation", "estimated", "estimating"], "A", "formas verbales", "Sujeto 'We' + verbo en presente: estimate."),
+        q("e1-r-141", undefined, ["estimate", "estimation", "estimates", "estimating"], "A", "formas verbales", "Sujeto We + verbo en presente: estimate. Estimates, con -s de tercera persona, no concuerda con We."),
         q("e1-r-142", undefined, ["environment", "environmentally", "environmentally friendly", "environmental"], "C", "vocabulario", "More + adjetivo: environmentally friendly (ecológico)."),
       ]),
     textCompletion("e1-p6-4",
@@ -110,7 +110,7 @@ export const exam1Reading: Test = {
         ["To: Omar Haddad", "From: Linden Hotel", "Subject: Item left in your room"]),
     ], [
       q("e1-r-153", "Why was the e-mail sent?", ["To confirm a reservation", "To report a found item", "To request a payment", "To ask for a review"], "B", "propósito", "Encontraron su paraguas."),
-      q("e1-r-154", "How long will the hotel keep the umbrella?", ["One month", "One week", "Two weeks", "Until Mr. Haddad returns"], "A", "paráfrasis", "30 días = un mes."),
+      q("e1-r-154", "How long will the hotel keep the umbrella?", ["Thirty days", "One week", "Two weeks", "Until Mr. Haddad returns"], "A", "detalle", "'We will keep it at the front desk for 30 days.'"),
       q("e1-r-155", "What is suggested about the mailing service?", ["It takes 30 days.", "It requires a form.", "It is free.", "It is only for guests in Room 412."], "C", "detalle", "'There is no charge for this service.'"),
     ]),
     reading("e1-p7-5", "Questions refer to the following form.", [
@@ -147,11 +147,11 @@ export const exam1Reading: Test = {
     ], [
       q("e1-r-169", "What is the review mainly about?", ["A desk", "A furniture store", "An office chair", "A home office design"], "C", "idea principal", "Reseña de la silla ErgoMax."),
       q("e1-r-170", "What does Paolo say about the assembly?", ["It was difficult.", "It was quick.", "It required tools he didn't have.", "It was done by the store."], "B", "paráfrasis", "Unos quince minutos = rápido."),
-      q("e1-r-171", "What is NOT mentioned as a positive feature?", ["Comfort during long workdays", "Back support", "Price compared to similar chairs", "Adjustable armrests"], "D", "NOT question", "Los descansabrazos no se pueden ajustar: es la queja."),
+      q("e1-r-171", "What is NOT mentioned as a positive feature?", ["Comfort during long workdays", "Back support", "Ease of assembly", "Adjustable armrests"], "D", "NOT question", "Elogia la comodidad, el soporte de la espalda y que se armó en unos quince minutos. Los descansabrazos no se pueden ajustar: es su única queja."),
       q("e1-r-172", "What does Paolo suggest some people do?", ["Test the chair before buying", "Buy two chairs", "Contact the manufacturer", "Use a different desk"], "A", "sugerencia", "'Try the chair in a store first.'"),
     ]),
     reading("e1-p7-10", "Questions refer to the following memo.", [
-      psg("Memo", "To: All employees\nFrom: IT Department\nSubject: Password update\n\nFor security reasons, all employees must change their computer passwords by Friday, October 10. New passwords must contain at least twelve characters, including one number and one symbol. — [1] — If you need help, visit the IT help desk on the second floor between 9 A.M. and noon. — [2] — Accounts that are not updated by the deadline will be temporarily locked. — [3] —"),
+      psg("Memo", "To: All employees\nFrom: IT Department\nSubject: Password update\n\nFor security reasons, all employees must change their computer passwords by Friday, October 10. New passwords must contain at least twelve characters, including one number and one symbol. If you need help, visit the IT help desk on the second floor between 9 A.M. and noon. Accounts that are not updated by the deadline will be temporarily locked."),
     ], [
       q("e1-r-173", "What are employees asked to do?", ["Buy new computers", "Change their passwords", "Attend a training", "Update their software"], "B", "detalle", "Cambiar sus contraseñas."),
       q("e1-r-174", "When can employees get help from the IT help desk?", ["All day", "After 5 P.M.", "In the mornings", "On Fridays only"], "C", "paráfrasis", "De 9 a mediodía = por la mañana."),
@@ -194,12 +194,12 @@ export const exam1Reading: Test = {
       q("e1-r-190", "How long does the ferry trip take?", ["10 minutes", "30 minutes", "40 minutes", "1 hour"], "C", "tabla", "Cada viaje dura 40 minutos (7:15 → 7:55)."),
     ]),
     reading("e1-p7-14", "Questions refer to the following web page, form, and e-mail.", [
-      psg("Web page", "**Greenway Office Supplies — Bulk Orders**\nOrders over $500 receive free delivery. Orders over $1,000 also receive a 5 percent discount. Standard delivery takes three business days. Express delivery (next business day) is available for $40."),
+      psg("Web page", "**Greenway Office Supplies — Bulk Orders**\nOrders over $500 qualify for free standard delivery. Orders over $1,000 also receive a 5 percent discount. Standard delivery takes three business days. Express delivery (next business day) always costs $40."),
       psg("Form", "**Order #88213** · Customer: Tanaka Design Studio\nPrinter paper (50 boxes) — $450\nInk cartridges (20) — $380\nDesk organizers (10) — $120\nSubtotal: $950\nDelivery: Express"),
       psg("E-mail", "Hello,\n\nI just placed order #88213. I realized we also need 10 more boxes of printer paper, which would bring the subtotal to $1,040. Can I add them to the same order? We need everything by tomorrow because we're moving offices on Thursday.\n\nThanks,\nYuki Tanaka",
         ["To: orders@greenway.com", "From: Yuki Tanaka", "Subject: Order #88213"]),
     ], [
-      q("e1-r-191", "What is true about order #88213 as originally placed?", ["It qualified for free standard delivery.", "It qualified for a discount.", "It included a new printer.", "It was paid in cash at the time of delivery."], "A", "cruzar textos", "$950 es más de $500 (envío gratis) pero menos de $1,000 (sin descuento)."),
+      q("e1-r-191", "What is true about order #88213 as originally placed?", ["It qualified for free standard delivery.", "It qualified for a discount.", "It included a new printer.", "It was paid in cash at the time of delivery."], "A", "cruzar textos", "$950 es más de $500 (envío estándar gratis) pero menos de $1,000 (sin descuento). El exprés que eligió se cobra siempre: $40."),
       q("e1-r-192", "Why did Ms. Tanaka choose express delivery?", ["It is free.", "Standard delivery is not available.", "The order is very large.", "She needs the items quickly."], "D", "inferencia", "'We need everything by tomorrow.'"),
       q("e1-r-193", "If more paper is added, what will Tanaka Design Studio receive?", ["A free printer", "Free express delivery", "A 5 percent discount", "A refund"], "C", "cruzar textos", "El subtotal pasaría a $1,040: más de $1,000 → 5 % de descuento."),
       q("e1-r-194", "What is Tanaka Design Studio planning to do?", ["Open a second store", "Move to a new office", "Hire new designers", "Cancel the order"], "B", "detalle", "'We're moving offices on Thursday.'"),

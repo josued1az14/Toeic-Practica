@@ -48,7 +48,7 @@ export const exam1Listening: Test = {
       q("e1-l-19", "How often do you visit the Madrid branch?", ["About twice a year.", "By train.", "It opened in May."], "A", "WH: how often", "How often pide frecuencia."),
       q("e1-l-20", "Isn't the parking garage closed for repairs?", ["I parked the car.", "Only until noon.", "Close the door, please."], "B", "pregunta negativa", "Aclara: solo hasta mediodía."),
       q("e1-l-21", "What did you think of the new logo?", ["I think it's at four.", "A new location.", "It's much more modern."], "C", "opinión", "Pide una opinión."),
-      q("e1-l-22", "Should we send the samples by express mail?", ["The client needs them tomorrow, so yes.", "They sent me an e-mail.", "Simple samples."], "A", "sí/no", "Responde sí y da la razón."),
+      q("e1-l-22", "Should we send the samples by express mail?", ["The client needs them tomorrow, so yes.", "They sent me an e-mail.", "The samples are in the mailroom."], "A", "sí/no", "Responde sí y da la razón."),
       q("e1-l-23", "You've worked with this client before, haven't you?", ["She works downtown.", "Before lunch.", "Yes, for about three years."], "C", "tag question", "Confirma con 'Yes' y un detalle."),
       q("e1-l-24", "Who has the key to the supply closet?", ["The closet is full.", "Check with the receptionist.", "A box of pens."], "B", "respuesta indirecta", "No da un nombre, pero dice a quién preguntar."),
       q("e1-l-25", "When will the renovation of the lobby be finished?", ["By the end of the month.", "In the lobby.", "The walls are white."], "A", "WH: when", "Pide una fecha: fin de mes."),
@@ -131,7 +131,7 @@ export const exam1Listening: Test = {
     ], [
       q("e1-l-47", "What does the man want to do?", ["Rent a vehicle", "Buy a car", "Repair a car", "Book a taxi"], "A", "propósito", "'I'd like to rent a car.'"),
       q("e1-l-48", "How long will the man need the car?", ["One day", "Two days", "Three days", "One week"], "C", "detalle", "'For three days.'"),
-      q("e1-l-49", "What does the woman ask the man for?", ["A reservation number", "Identification and payment", "An address", "A deposit in cash"], "B", "paráfrasis", "Licencia (identificación) y tarjeta de crédito (pago)."),
+      q("e1-l-49", "What does the woman ask the man for?", ["A reservation number and an e-mail", "A driver's license and a credit card", "A home address and a phone number", "A cash deposit for the car"], "B", "detalle", "'I just need to see your driver's license and a credit card.' Pide verlas; no dice que vaya a cobrar en ese momento."),
     ]),
     convo("e1-p3-7", [V.W_US, V.M_AU], [
       ["w", "How's the planning for the company picnic going?"],
@@ -148,8 +148,7 @@ export const exam1Listening: Test = {
     convo("e1-p3-8", [V.M_US, V.W_CA], [
       ["m", "Hi, I'm here to see Dr. Chen for a ten-thirty appointment."],
       ["w", "Thank you. Dr. Chen is running about fifteen minutes behind this morning. Could you fill out this updated insurance form while you wait?"],
-      ["m", "Sure. I changed jobs last month, so my insurance company is different now anyway."],
-      ["m", "Of course. Is there somewhere I can charge my phone?"],
+      ["m", "Sure. I changed jobs last month, so my insurance company is different now anyway. Is there somewhere I can charge my phone?"],
       ["w", "Yes, there's an outlet next to the magazine rack."],
     ], [
       q("e1-l-53", "Where does the conversation most likely take place?", ["At a doctor's office", "At an insurance company", "At a library", "At a bank"], "A", "lugar", "Cita con la Dra. Chen y formulario de seguro: un consultorio."),
@@ -159,8 +158,7 @@ export const exam1Listening: Test = {
     convo("e1-p3-9", [V.W_GB, V.M_US], [
       ["w", "The sales numbers for the new juice line came in. They're lower than we expected in supermarkets, but online sales are much stronger."],
       ["m", "Interesting. Maybe we should shift some of our advertising budget to social media."],
-      ["w", "That makes sense. Most of our online customers say they found us through social media ads."],
-      ["w", "I agree. Let's put together a proposal for the marketing director."],
+      ["w", "That makes sense. Most of our online customers say they found us through social media ads. Let's put together a proposal for the marketing director."],
       ["m", "I'll pull the online numbers and send them to you this afternoon."],
     ], [
       q("e1-l-56", "What are the speakers discussing?", ["Hiring new staff", "A supermarket opening", "Sales results", "Shipping costs"], "C", "tema", "Las cifras de ventas de la nueva línea de jugos."),
@@ -185,13 +183,13 @@ export const exam1Listening: Test = {
         ["m", "Sure. Which level would you like? Prices depend on how close you are to the elevator."],
         ["w", "How far is each level from the elevator?"],
         ["m", "There's a chart right here. Level one is next to it, and each level after that is a little farther away."],
-        ["w", "I'd like to be as close as possible, but my company only reimburses up to one hundred twenty dollars."],
+        ["w", "I'd like to be as close as possible, but my company only reimburses up to one hundred twenty dollars, and I don't want to pay anything out of pocket."],
         ["m", "Then this level is your best option."],
       ], [
         q("e1-l-62", "What does the woman want to purchase?", ["A parking pass", "A bus ticket", "A gym membership", "An elevator key"], "A", "detalle", "'A monthly parking pass.'"),
         q("e1-l-63", "Look at the graphic. Which level will the woman most likely choose?", ["Level 1", "Level 2", "Level 3", "Level 4"], "B", "gráfico",
-          "Quiere estar lo más cerca posible del elevador sin pasar de $120: Level 1 cuesta $150; Level 2 cuesta $115."),
-        q("e1-l-64", "Who will pay for the woman's parking?", ["Her employer", "She will pay herself.", "The garage", "A client"], "A", "inferencia", "'My company only reimburses up to one hundred twenty dollars': la empresa le devuelve el dinero."),
+          "Quiere estar lo más cerca posible sin pagar nada de su bolsillo, y la empresa reembolsa hasta $120: Level 1 cuesta $150; Level 2, $115, es el más cercano dentro del límite."),
+        q("e1-l-64", "Who will reimburse the woman for her parking expenses?", ["Her employer", "A colleague", "The garage", "A client"], "A", "inferencia", "'My company only reimburses up to one hundred twenty dollars': su empresa le devuelve el dinero."),
       ]),
       passages: [psg("Graphic", "| Level | Distance to elevator | Monthly price\n| Level 1 | Next to elevator | $150\n| Level 2 | 1 minute | $115\n| Level 3 | 3 minutes | $90\n| Level 4 | 5 minutes | $70", ["Riverside Garage · Monthly Passes"])],
     },
@@ -200,12 +198,12 @@ export const exam1Listening: Test = {
         ["m", "Are you going to the leadership workshop tomorrow?"],
         ["w", "Yes, but I have a client call in the morning, so I'll miss the first session."],
         ["m", "Is it the Hanson Media call?"],
-        ["w", "That's right. We're finalizing their contract, and nine o'clock is the only time they can talk."],
+        ["w", "That's right. We're finalizing their contract, and the morning is the only time they can talk."],
         ["m", "That's too bad. The speaker on project planning is supposed to be excellent."],
         ["w", "I know. I'll ask if they're recording it."],
       ], [
         q("e1-l-65", "Why will the woman miss part of the workshop?", ["She is traveling.", "She has a client call.", "She is not registered.", "She is giving a presentation."], "B", "razón", "'I have a client call in the morning.'"),
-        q("e1-l-66", "Look at the graphic. Which session does the man say is supposed to be excellent?", ["Leading remote teams", "Project planning", "Giving feedback", "Managing budgets"], "B", "gráfico", "Lo dice él directamente: la de project planning, que está en la mañana (9:00)."),
+        q("e1-l-66", "Look at the graphic. What time does the session the man mentions begin?", ["At 9:00", "At 11:00", "At 1:30", "At 3:30"], "A", "gráfico", "El hombre habla de la sesión de project planning; en el programa empieza a las 9:00."),
         q("e1-l-67", "What will the woman ask about?", ["The workshop fee", "The speaker's book", "A recording of a session", "The lunch menu"], "C", "siguiente acción", "'I'll ask if they're recording it.'"),
       ]),
       passages: [psg("Graphic", "| Time | Session\n| 9:00 | Project planning\n| 11:00 | Leading remote teams\n| 1:30 | Giving feedback\n| 3:30 | Managing budgets", ["Leadership Workshop"])],
@@ -242,7 +240,7 @@ export const exam1Listening: Test = {
       [
         q("e1-l-77", "What is the purpose of the announcement?", ["To tell customers the store will close soon", "To announce the opening of a new store", "To ask for help finding a child", "To introduce the new store manager"], "A", "propósito", "'The store will be closing in fifteen minutes.'"),
         q("e1-l-78", "What will begin tomorrow?", ["A cooking class", "A sale", "A job fair", "A renovation"], "B", "detalle", "'Our annual winter sale begins tomorrow.'"),
-        q("e1-l-79", "How can customers receive a free scarf?", ["By spending fifty dollars", "By joining a club", "By buying boots", "By arriving early"], "D", "paráfrasis", "Solo los primeros cien clientes: hay que llegar temprano."),
+        q("e1-l-79", "How can customers receive a free scarf?", ["By spending fifty dollars or more", "By joining the store's rewards club", "By buying two pairs of boots", "By being among the first 100 customers"], "D", "detalle", "'The first hundred customers will receive a free scarf.' Llegar temprano no lo garantiza: cuenta estar entre los primeros cien."),
       ]),
     talk("e1-p4-4", V.M_US,
       "Thanks, everyone, for joining today's meeting. I have some good news. It's something many of you asked for in our employee survey. Starting next month, employees will be able to work from home two days a week. We tested this with the design team for three months, and their productivity actually went up. Team members also told us they spent less time commuting and more time on focused work. You'll need to agree on your remote days with your manager. Of course, everyone should still attend the Monday team meeting in person. Human resources will send out a short guide with more details by Friday.",
@@ -294,10 +292,10 @@ export const exam1Listening: Test = {
       passages: [psg("Graphic", "| Time | Activity\n| 8:00 | Bus leaves\n| 10:00 | Arrive at plant\n| 12:00 | Plant tour\n| 1:00 | Lunch", ["Denver Plant Visit"])],
     },
     talk("e1-p4-10", V.M_CA,
-      "And now for local business news. A well-known neighborhood shop is growing. Greenfield Bakery, a family business that opened forty years ago on Main Street, announced today that it will open a second location near the university next spring. The owners say many students had asked for a place to study and eat near campus. The owners say the new shop will have a larger seating area and will stay open until midnight to serve students. They're also hiring about twenty part-time workers. Applications can be submitted at the Main Street shop or on the bakery's Web site.",
+      "And now for local business news. A well-known neighborhood shop is growing. Greenfield Bakery, a family business that opened forty years ago on Main Street, announced today that it will open a second location near the university next spring. The owners say many students had asked for a place to study and eat near campus. The new shop will have a larger seating area than the original and will stay open until midnight to serve students. They're also hiring about twenty part-time workers. Applications can be submitted at the Main Street shop or on the bakery's Web site.",
       [
         q("e1-l-98", "What is the news report about?", ["A university event", "A street closure", "A business expansion", "A cooking contest"], "C", "tema", "La panadería abrirá una segunda sucursal."),
-        q("e1-l-99", "What will be different about the new location?", ["It will sell coffee only.", "It will have longer hours.", "It will be smaller.", "It will close on weekends."], "B", "detalle", "Abrirá hasta la medianoche."),
+        q("e1-l-99", "What will be different about the new location?", ["It will sell coffee and drinks only.", "It will have a larger seating area.", "It will be smaller than the original.", "It will close on Saturdays and Sundays."], "B", "detalle", "'A larger seating area than the original.' Que cierre a medianoche no prueba que abra más horas: no se dice el horario de la tienda original."),
         q("e1-l-100", "According to the report, what is the bakery doing?", ["Lowering prices", "Moving its original shop", "Hiring staff", "Offering free deliveries"], "C", "detalle", "'Hiring about twenty part-time workers.'"),
       ]),
   ],

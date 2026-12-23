@@ -104,3 +104,10 @@ Recorrido automático: Listening avanza solo por las 100 preguntas (0 clics), Re
 - **Diccionario contextual:** 2,811 entradas; no aparece en el simulacro estricto. ✓
 - **Lecciones sin conexión:** botón para guardar las 27 lecciones. ✓
 - Fuera de alcance (ver docs/respuesta-revision-4.pdf): voces AU/CA verificadas, tutor con IA, traducción, sincronización y validación humana.
+
+## Revisión del Examen 1 por el grupo (23 de diciembre de 2026)
+
+- Corregidas: 22, 49, 53–55, 56–58, 63, 64, 66, 79, 98–100 (Listening) y 141, 154, 171, 173–175, 191/193 (Reading), según el informe del grupo.
+- 41 se conserva: «Where most likely are the speakers?» es la forma que usa el TOEIC oficial.
+- Part 1 de práctica: frases nuevas para pr1-900-1, pr1-7, b8-p1-01, b8-p1-09 y b8-p1-24; descripciones neutras para lectores de pantalla de las 48 fotos nuevas.
+- «Guardar las 27 lecciones» comprueba cada archivo; si falta alguno dice «Descarga incompleta. Faltan X archivos» y ofrece «Reintentar».

@@ -11,8 +11,8 @@ export const ejercicios8: ExerciseBatch = {
     1: [
       // Meta 600
       p1("b8-p1-01", "pr1-printer", "En una oficina, una mujer pone papel en la bandeja de una impresora.",
-        ["She's putting paper into a printer.", "She's reading a document.", "She's turning on a lamp.", "She's sitting on a chair."],
-        "Mete hojas en la bandeja abierta: «putting paper into a printer». Está de pie y no lee nada.", 600),
+        ["A woman is handling paper in an open printer tray.", "A woman is reading a document.", "A woman is turning on a lamp.", "A woman is sitting on a chair."],
+        "Tiene las manos en las hojas de la bandeja abierta: «handling paper». Está de pie y no lee nada.", 600),
       p1("b8-p1-02", "pr1-waiter", "En un restaurante, un mesero camina entre las mesas con una charola de bebidas en alto.",
         ["A waiter is carrying a tray.", "A waiter is wiping a table.", "Some customers are ordering food.", "A waiter is pouring some coffee."],
         "Lleva la charola con una mano: «carrying a tray». Los clientes conversan; nadie pide ni sirve café.", 600, 3),
@@ -37,8 +37,8 @@ export const ejercicios8: ExerciseBatch = {
 
       // Meta 785
       p1("b8-p1-09", "pr1-podium", "Una mujer ajusta el micrófono de un atril frente a un público sentado.",
-        ["She's adjusting a microphone.", "She's handing out some programs.", "She's taking a seat in the audience.", "She's turning the pages of a book."],
-        "Mueve el micrófono con la mano: «adjusting a microphone». No reparte nada y el público ya está sentado.", 785, 3),
+        ["A woman is standing behind a lectern.", "A woman is handing out some programs.", "A woman is taking a seat in the audience.", "A woman is turning the pages of a book."],
+        "Está de pie detrás del atril: «lectern». No reparte nada, no lee y el público ya está sentado.", 785, 3),
       p1("b8-p1-10", "pr1-hotelroom", "Un cuarto de hotel vacío con la cama tendida y una maleta cerrada sobre un portamaletas. No hay personas.",
         ["The bed has been made.", "A guest is unpacking a suitcase.", "Some towels are being folded.", "A lamp is being installed."],
         "Sin personas: la cama ya está tendida. La maleta está cerrada y nadie la desempaca.", 785),
@@ -84,8 +84,8 @@ export const ejercicios8: ExerciseBatch = {
         ["Some artwork is displayed on the walls.", "Some visitors are viewing some paintings.", "A painting is being hung on a wall.", "A bench is being moved."],
         "Los cuadros están exhibidos: «displayed». No hay visitantes ni nadie colgando o moviendo algo.", 900),
       p1("b8-p1-24", "pr1-pharmacy", "En una farmacia, una empleada acomoda cajas pequeñas en un estante.",
-        ["A worker is stocking some shelves.", "A worker is pushing a shopping cart.", "A customer is paying for some items.", "Some shelves are being assembled."],
-        "«Stock shelves» = surtir los estantes. Los estantes ya están armados y no hay clientes.", 900),
+        ["A worker is reaching toward a shelf.", "A worker is pushing a shopping cart.", "A customer is paying for some items.", "Some shelves are being assembled."],
+        "Estira el brazo hacia el estante: «reaching toward a shelf». Los estantes ya están armados y no hay clientes.", 900),
     ],
   },
 };
