@@ -27,9 +27,11 @@ export interface ExerciseItemProps {
   after?: ReactNode;
   /** Sin tarjeta ni número: para mostrarlo dentro de otra tarjeta. */
   bare?: boolean;
+  /** El intento de aquí falló, pero después se acertó en «Mis errores». */
+  fixedLater?: boolean;
 }
 
-export function ExerciseItem({ ex, index, initialChosen = null, onAnswer, onReset, after, bare }: ExerciseItemProps) {
+export function ExerciseItem({ ex, index, initialChosen = null, onAnswer, onReset, after, bare, fixedLater }: ExerciseItemProps) {
   const [chosen, setChosen] = useState<number | null>(initialChosen);
   const done = chosen !== null;
   const correct = chosen === ex.answer;
@@ -99,6 +101,11 @@ export function ExerciseItem({ ex, index, initialChosen = null, onAnswer, onRese
             {correct ? <CircleCheck className="size-4 shrink-0 text-success" /> : <CircleX className="size-4 shrink-0 text-destructive" />}
             <div>
               <p className="font-semibold">{correct ? "¡Bien!" : "Casi."}</p>
+              {!correct && fixedLater && (
+                <p className="mb-1 flex items-center gap-1.5 font-semibold text-success">
+                  <CircleCheck className="size-4" /> Corregido en repaso: la acertaste después en «Mis errores».
+                </p>
+              )}
               <RichText text={ex.explanation} />
               {ex.audio && <p className="mt-2 text-xs text-muted-foreground">Audio: {ex.audio}</p>}
             </div>

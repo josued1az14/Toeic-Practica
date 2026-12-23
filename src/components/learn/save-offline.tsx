@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 
 /** Mismo nombre que la caché de páginas del service worker (public/sw.js). */
 const PAGES_CACHE = "pages-v2";
+/** Misma caché que usa public/sw.js para imágenes, audios y programas. */
+const ASSETS_CACHE = "assets-v2";
 
 /**
  * UX-03 · Guarda esta lección (página, imágenes y audios de sus ejemplos) para abrirla sin conexión.
@@ -56,9 +58,10 @@ export function SaveOffline() {
  * Guarda de una vez todas las lecciones (páginas e ilustraciones) para estudiar sin conexión.
  * Recibe las rutas desde el servidor para no cargar el contenido de las lecciones en el navegador.
  */
-export function SaveAllLessons({ paths, images }: { paths: string[]; images: string[] }) {
+export function SaveAllLessons({ paths, images, audio = [] }: { paths: string[]; images: string[]; audio?: string[] }) {
   const [state, setState] = useState<"idle" | "saving" | "saved" | "unsupported" | "error">("idle");
   const [done, setDone] = useState(0);
+  const [totalFiles, setTotalFiles] = useState(0);
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 
   useEffect(() => {
@@ -80,13 +83,26 @@ export function SaveAllLessons({ paths, images }: { paths: string[]; images: str
     setDone(0);
     try {
       const cache = await caches.open(PAGES_CACHE);
+      const assets = new Set<string>();
       for (const p of paths) {
         const url = new URL(base + p, window.location.origin).href;
         // Página y datos de navegación interna de Next (index.txt)
-        await cache.addAll([url, url + "index.txt"].map((u) => new Request(u))).catch(() => cache.add(url));
+        const res = await fetch(url, { cache: "no-cache" });
+        if (!res.ok) throw new Error(url);
+        await cache.put(url, res.clone());
+        await cache.add(url + "index.txt").catch(() => undefined);
+        // Programas y estilos que usa la página: sin ellos no abre sin conexión
+        const html = await res.text();
+        for (const m of html.matchAll(/(?:src|href)="([^"]*\/_next\/static\/[^"]+)"/g)) assets.add(new URL(m[1], url).href);
         setDone((n) => n + 1);
       }
-      await cache.addAll(images.map((src) => base + src)).catch(() => undefined);
+      // Ilustraciones, programas, audios de los ejercicios y la lista de audios
+      const files = [...assets, ...images.map((src) => base + src), ...audio.map((src) => base + src), base + "/audio/manifest.json"];
+      const store = await caches.open(ASSETS_CACHE);
+      let missing = 0;
+      for (let i = 0; i < files.length; i += 8)
+        await Promise.all(files.slice(i, i + 8).map((f) => store.add(f).catch(() => void missing++)));
+      setTotalFiles(files.length - missing);
       setState("saved");
     } catch {
       setState("error");
@@ -103,7 +119,12 @@ export function SaveAllLessons({ paths, images }: { paths: string[]; images: str
             ? `Guardando… ${done}/${paths.length}`
             : `Guardar las ${paths.length} lecciones para usar sin conexión`}
       </Button>
-      {state === "saved" && <span className="text-muted-foreground">Ábrelas aunque no tengas internet. Tu avance se guarda en este navegador.</span>}
+      {state === "saved" && (
+        <span className="text-muted-foreground">
+          {totalFiles > 0 && `Con ${totalFiles} archivos entre ilustraciones, audios y programas. `}Ábrelas aunque no tengas internet. Tu
+          avance se guarda en este navegador.
+        </span>
+      )}
       {state === "error" && <span className="text-destructive">No se pudo guardar todo. Revisa tu conexión e inténtalo otra vez.</span>}
     </div>
   );

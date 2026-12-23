@@ -149,3 +149,14 @@ export const progress = {
     update(() => EMPTY);
   },
 };
+
+/**
+ * Errores pendientes de todas las secciones, como los cuenta «Mis errores»: preguntas de simulacro
+ * y diagnóstico más ejercicios de práctica, lecciones y laboratorio cuyo último intento falló.
+ * Cada pregunta cuenta una vez.
+ */
+export function pendingMistakeIds(state: Pick<ProgressState, "mistakes" | "exercises">): Set<string> {
+  const ids = new Set(state.mistakes.map((m) => m.questionId));
+  for (const [id, ok] of Object.entries(state.exercises)) if (ok === false) ids.add(id);
+  return ids;
+}

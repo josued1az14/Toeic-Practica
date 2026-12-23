@@ -9,10 +9,11 @@ import { Button } from "@/components/ui/button";
 import { activity, dayKey, streakOf, useActivity, weekOf } from "@/lib/activity";
 import { exportBackup, importBackup } from "@/lib/backup";
 import { PART_NAMES } from "@/lib/exam";
-import { useProgress, type Attempt } from "@/lib/progress";
+import { pendingMistakeIds, useProgress, type Attempt } from "@/lib/progress";
 import { lessonFor, practiceFor } from "@/lib/skill-links";
 import { statusOf, useSrs } from "@/lib/srs";
 import { dayMinutes, daysUntil, partStats, priorities, weekPlan } from "@/lib/study-plan";
+import type { Part } from "@/lib/types";
 import { cn } from "@/lib/utils";
 
 const MINUTES_KEY = "toeic-prep:plan-minutes";
@@ -126,15 +127,35 @@ export default function MiPreparacionPage() {
   const streak = streakOf(act);
   const mastered = Object.values(cards).filter((c) => statusOf(c) === "dominada").length;
 
+  // El índice de práctica y lecciones pesa: se carga aparte para contar sus errores por habilidad.
+  const [index, setIndex] = useState<typeof import("@/data/review-index") | null>(null);
+  useEffect(() => {
+    void import("@/data/review-index").then((m) => setIndex(m));
+  }, []);
+  const pending = pendingMistakeIds(state).size;
+
   const recurring = useMemo(() => {
-    const bySkill = new Map<string, { n: number; part: (typeof state.mistakes)[number]["part"] }>();
-    for (const m of state.mistakes) {
-      const cur = bySkill.get(m.skill) ?? { n: 0, part: m.part };
+    const bySkill = new Map<string, { n: number; part: Part }>();
+    const count = (skill: string | undefined, part: Part | undefined) => {
+      if (!skill || !part) return;
+      const cur = bySkill.get(skill) ?? { n: 0, part };
       cur.n++;
-      bySkill.set(m.skill, cur);
+      bySkill.set(skill, cur);
+    };
+    const seen = new Set<string>();
+    for (const m of state.mistakes) {
+      seen.add(m.questionId);
+      count(m.skill, m.part);
     }
+    // Errores de práctica y lecciones: los mismos que muestra «Mis errores»
+    if (index)
+      for (const [id, ok] of Object.entries(state.exercises)) {
+        if (ok !== false || seen.has(id)) continue;
+        const item = index.reviewIndex.get(id);
+        if (item?.kind === "exercise") count(item.ex.skill, item.part);
+      }
     return [...bySkill.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 4);
-  }, [state]);
+  }, [state, index]);
 
   const todayKey = dayKey(plan[0].date);
   const taskKey = (d: Date, title: string) => `${dayKey(d)}|${title}`;
@@ -322,6 +343,19 @@ export default function MiPreparacionPage() {
       <section className="grid gap-10 lg:grid-cols-2">
         <div className="space-y-4">
           <h2 className="text-2xl font-bold">Errores que se repiten</h2>
+          <p className="text-sm text-muted-foreground">
+            {pending === 0 ? (
+              "Sin errores pendientes en ninguna sección."
+            ) : (
+              <>
+                {pending} {pending === 1 ? "error pendiente" : "errores pendientes"} entre simulacros, diagnóstico, práctica, lecciones y
+                laboratorio.{" "}
+                <Link href="/errores/" className="font-semibold text-primary underline underline-offset-4">
+                  Repasarlos en «Mis errores»
+                </Link>
+              </>
+            )}
+          </p>
           {recurring.length ? (
             <ul className="divide-y border-y">
               {recurring.map(([skill, v]) => {
@@ -341,7 +375,7 @@ export default function MiPreparacionPage() {
               })}
             </ul>
           ) : (
-            <p className="text-sm text-muted-foreground">Sin errores pendientes. Aparecen aquí cuando termines un simulacro.</p>
+            pending > 0 && <p className="text-sm text-muted-foreground">Tus errores pendientes todavía no tienen una habilidad que se repita.</p>
           )}
         </div>
         <div className="space-y-4">

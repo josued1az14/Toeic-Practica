@@ -11,6 +11,31 @@ import { TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { vocabTopics } from "@/data/vocabulary";
 import { wordLists } from "@/data/word-lists";
 import { grammarLessons, lessonImage, strategyLessons } from "@/data/lessons";
+import { exerciseLines, exerciseSpeakers } from "@/lib/exercise-audio";
+import { clipKey, voiceFor } from "@/lib/tts-voices";
+import type { Speaker } from "@/lib/types";
+
+const allLessons = [...strategyLessons, ...grammarLessons];
+const NARRATOR: Speaker = { id: "narrator", label: "Narrator", accent: "US", gender: "female" };
+
+/** Ilustraciones de las lecciones y fotos de sus ejercicios. */
+function offlineImages() {
+  return [...new Set(allLessons.flatMap((l) => [...l.blocks.flatMap((b) => (b.type === "image" ? [b.src] : [])), ...l.exercises.flatMap((e) => (e.image ? [e.image] : []))]))];
+}
+
+/** MP3 de los ejercicios con audio de las lecciones (mismo nombre que genera scripts/generate-audio.py). */
+function offlineAudio() {
+  const urls = new Set<string>();
+  for (const ex of allLessons.flatMap((l) => l.exercises)) {
+    if (!ex.audio) continue;
+    const speakers = [...exerciseSpeakers(ex.id), NARRATOR];
+    for (const line of exerciseLines(ex.audio)) {
+      const sp = speakers.find((x) => x.id === line.speaker);
+      if (sp) urls.add(`/audio/${clipKey(voiceFor(sp), line.text)}.mp3`);
+    }
+  }
+  return [...urls];
+}
 import { asset } from "@/lib/asset";
 import type { Lesson } from "@/lib/types";
 
@@ -65,7 +90,8 @@ export default function AprenderPage() {
         </p>
         <SaveAllLessons
           paths={[...strategyLessons, ...grammarLessons].map((l) => `/aprender/${l.slug}/`)}
-          images={[...new Set([...strategyLessons, ...grammarLessons].flatMap((l) => l.blocks.flatMap((b) => (b.type === "image" ? [b.src] : []))))]}
+          images={offlineImages()}
+          audio={offlineAudio()}
         />
       </div>
       <HashTabs defaultValue="estrategias" values={["estrategias", "gramatica", "vocabulario"]} className="gap-5">

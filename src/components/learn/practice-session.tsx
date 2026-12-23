@@ -76,7 +76,10 @@ export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focus
     const items = session.ids.map((id) => byId.get(id)).filter((e): e is Exercise => !!e);
     const answered = items.filter((e) => e.id in session.answers);
     const right = answered.filter((e) => session.answers[e.id] === e.answer);
-    const missed = answered.filter((e) => session.answers[e.id] !== e.answer);
+    // Fallada aquí pero acertada después en «Mis errores»: se conserva el intento y se marca como corregida
+    const isFixed = (e: Exercise) => session.answers[e.id] !== e.answer && state.exercises[e.id] === true;
+    const fixed = answered.filter((e) => session.answers[e.id] !== e.answer && isFixed(e));
+    const missed = answered.filter((e) => session.answers[e.id] !== e.answer && !isFixed(e));
     const finished = items.length > 0 && answered.length === items.length;
     const pct = items.length ? Math.round((answered.length / items.length) * 100) : 0;
 
@@ -89,6 +92,7 @@ export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focus
               <strong className="block truncate">{session.label}</strong>
               <span className="text-xs text-muted-foreground tabular-nums">
                 {answered.length}/{items.length} respondidas · {right.length} correctas
+                {fixed.length > 0 && ` · ${fixed.length} corregidas en repaso`}
               </span>
             </p>
             <Button
@@ -118,6 +122,7 @@ export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focus
             initialChosen={session.answers[ex.id] ?? null}
             onAnswer={(choice) => practiceSessions.answer(part, ex.id, choice)}
             onReset={() => practiceSessions.clearAnswer(part, ex.id)}
+            fixedLater={ex.id in session.answers && isFixed(ex)}
           />
         ))}
         </div>
@@ -128,6 +133,11 @@ export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focus
             <p className="text-lg font-bold">
               Terminaste: {right.length} de {items.length} correctas.
             </p>
+            {fixed.length > 0 && (
+              <p className="text-sm">
+                Además corregiste {fixed.length} en «Mis errores». El resultado de esta sesión no cambia, pero ya no están pendientes.
+              </p>
+            )}
             <div className="flex flex-wrap gap-2">
               {missed.length > 0 && (
                 <Button onClick={() => practiceSessions.start(part, "falladas", `${missed.length} que fallaste`, missed.map((e) => e.id))}>

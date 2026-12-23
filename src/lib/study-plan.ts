@@ -1,5 +1,5 @@
 import { PART_NAMES } from "./exam";
-import type { Attempt, ProgressState } from "./progress";
+import { pendingMistakeIds, type Attempt, type ProgressState } from "./progress";
 import { lessonFor, practiceFor } from "./skill-links";
 import type { Part } from "./types";
 
@@ -106,7 +106,7 @@ export function weekPlan(state: ProgressState, minutesPerDay: number, start = ne
   const m = minutesPerDay;
   const share = (f: number) => Math.max(5, Math.round((m * f) / 5) * 5);
   const daysLeft = daysUntil(state.goal?.examDate);
-  const hasMistakes = state.mistakes.length > 0;
+  const hasMistakes = pendingMistakeIds(state).size > 0;
 
   const pattern: PlanTask[][] = [
     [lesson(a, share(0.3)), practice(a, share(0.45)), vocab(share(0.25))],

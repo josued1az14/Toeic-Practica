@@ -4,10 +4,12 @@ import Link from "next/link";
 import { Headphones, BookOpenText } from "lucide-react";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useProgress } from "@/lib/progress";
+import { pendingMistakeIds, useProgress } from "@/lib/progress";
 
 export function RecentActivity() {
-  const { attempts, mistakes, exercises } = useProgress();
+  const state = useProgress();
+  const { attempts, exercises } = state;
+  const pending = pendingMistakeIds(state).size;
   const exDone = Object.keys(exercises).length;
 
   return (
@@ -22,7 +24,7 @@ export function RecentActivity() {
             <p className="text-xs text-muted-foreground">simulacros</p>
           </div>
           <Link href="/errores/" className="rounded-lg bg-muted p-3 hover:bg-accent">
-            <p className="text-2xl font-bold tabular-nums">{mistakes.length}</p>
+            <p className="text-2xl font-bold tabular-nums">{pending}</p>
             <p className="text-xs text-muted-foreground">errores por repasar</p>
           </Link>
           <div className="rounded-lg bg-muted p-3">
