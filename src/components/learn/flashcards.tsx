@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, Shuffle, Volume2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Shuffle, Volume2, ChevronDown } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { NARRATOR, playScript } from "@/lib/speech";
@@ -129,7 +129,8 @@ export function Flashcards({ topics }: { topics: VocabTopic[] }) {
           {rows.length === 0 ? "No hay palabras que coincidan." : `${rows.length} palabra${rows.length === 1 ? "" : "s"} encontradas.`}
         </p>
       )}
-      {rows.length > 0 && (
+      {/* Al buscar, la lista es la respuesta; si no, queda plegada debajo de las tarjetas */}
+      {rows.length > 0 && q && (
         <div className="overflow-x-auto rounded-xl border">
           <table className="w-full min-w-[520px] text-sm">
             <thead className="bg-muted">
@@ -158,6 +159,43 @@ export function Flashcards({ topics }: { topics: VocabTopic[] }) {
             </tbody>
           </table>
         </div>
+      )}
+      {rows.length > 0 && !q && (
+        <details className="group rounded-xl border p-4">
+          <summary className="flex cursor-pointer list-none items-center gap-1.5 font-semibold">
+            <ChevronDown className="size-4 transition-transform group-open:rotate-180" /> Ver las {rows.length} palabras en lista
+          </summary>
+          <div className="mt-4">
+        <div className="overflow-x-auto rounded-xl border">
+          <table className="w-full min-w-[520px] text-sm">
+            <thead className="bg-muted">
+              <tr>
+                <th className="px-3 py-2 text-left">Palabra</th>
+                <th className="px-3 py-2 text-left">Tipo</th>
+                <th className="px-3 py-2 text-left">Significado</th>
+                <th className="px-3 py-2 text-left">Ejemplo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map(({ w, t }) => (
+                <tr key={`${t.slug}:${w.term}`} className="border-t">
+                  <td className="px-3 py-2 font-medium">
+                    <span className="flex items-center gap-2">
+                      <VocabIcon term={w.term} topic={t.slug} className="size-4 shrink-0 text-primary" />
+                      {w.term}
+                    </span>
+                    {q && <span className="block text-xs font-normal text-muted-foreground">{t.title}</span>}
+                  </td>
+                  <td className="px-3 py-2 text-muted-foreground">{POS_ES[w.pos]}</td>
+                  <td className="px-3 py-2">{w.es}</td>
+                  <td className="px-3 py-2 text-muted-foreground">{w.example}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+          </div>
+        </details>
       )}
     </div>
   );

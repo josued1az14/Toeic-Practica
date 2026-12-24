@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  AudioLines,
   BookA,
   BookOpen,
   ChevronRight,
@@ -47,13 +46,12 @@ const MAIN: NavItem[] = [
 
 /** Secciones secundarias: van en "Más" en el celular. */
 const MORE: NavItem[] = [
-  { href: "/aprender/listas/", label: "Listas", icon: BookA, description: "Las listas de vocabulario de tu curso" },
-  { href: "/practica/repaso/", label: "Repaso", icon: RotateCcw, description: "Repaso diario de vocabulario" },
-  { href: "/practica/laboratorio/", label: "Laboratorio", icon: Ear, description: "Dictado, números y sonidos parecidos" },
-  { href: "/diagnostico/", label: "Diagnóstico", icon: ClipboardCheck, description: "50 preguntas para saber por dónde empezar", wide: true },
   { href: "/errores/", label: "Mis errores", icon: TriangleAlert, description: "Repasa lo que fallaste" },
-  { href: "/puntaje/", label: "Puntaje", icon: Target, description: "Cómo se califica y calculadora", wide: true },
-  { href: "/voces/", label: "Voces", icon: AudioLines, description: "Elige y prueba las voces", wide: true },
+  { href: "/practica/laboratorio/", label: "Laboratorio de listening", icon: Ear, description: "Dictado, números y sonidos parecidos" },
+  { href: "/practica/repaso/", label: "Repaso de vocabulario", icon: RotateCcw, description: "Las tarjetas que tocan hoy" },
+  { href: "/aprender/listas/", label: "Listas del curso", icon: BookA, description: "Las listas de vocabulario de tu profesor" },
+  { href: "/diagnostico/", label: "Diagnóstico", icon: ClipboardCheck, description: "50 preguntas para saber por dónde empezar" },
+  { href: "/puntaje/", label: "Cómo se califica", icon: Target, description: "Rangos de puntaje y calculadora" },
 ];
 
 /** Páginas que pertenecen a cada sección principal (para marcarla como activa). */
@@ -107,20 +105,27 @@ export function SiteHeader() {
               );
             })}
           </nav>
-          <nav className="ml-auto hidden items-center gap-0.5 lg:flex" aria-label="Herramientas">
-            {MORE.map(({ href, label, wide }) => (
-              <Link
-                key={href}
-                href={href}
-                className={cn(
-                  "rounded-md px-2 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
-                  wide && "hidden xl:block",
-                  isActive(pathname, href) && "bg-accent text-foreground"
-                )}
-              >
-                {label}
-              </Link>
-            ))}
+          <nav className="ml-auto hidden items-center gap-1 lg:flex" aria-label="Herramientas">
+            <Link
+              href="/errores/"
+              className={cn(
+                "rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
+                isActive(pathname, "/errores/") && "bg-accent text-foreground"
+              )}
+            >
+              Mis errores
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMoreOpen((o) => !o)}
+              aria-expanded={moreOpen}
+              className={cn(
+                "flex items-center gap-1 rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground",
+                (moreOpen || moreActive) && "bg-accent text-foreground"
+              )}
+            >
+              Más <Ellipsis className="size-4" />
+            </button>
           </nav>
           <ThemeToggle className="ml-auto lg:ml-0" />
         </div>
@@ -165,14 +170,15 @@ export function SiteHeader() {
         </div>
       </nav>
 
-      {/* Menú "Más" (celular) */}
+      {/* Menú "Más": hoja abajo en el celular, desplegable arriba a la derecha en la computadora */}
       {moreOpen && (
-        <div className="fixed inset-0 z-30 lg:hidden" role="dialog" aria-label="Más secciones">
+        <div className="fixed inset-0 z-30 lg:z-50" role="dialog" aria-label="Más secciones">
           <button type="button" className="absolute inset-0 bg-foreground/25" onClick={() => setMoreOpen(false)} aria-label="Cerrar" />
-          <div className="absolute inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] mx-auto max-w-xl rounded-t-xl border-t bg-card px-2 pt-2 pb-3">
+          <div className="absolute inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] mx-auto max-w-xl rounded-t-xl border-t bg-card px-2 pt-2 pb-3 lg:inset-x-auto lg:top-16 lg:right-6 lg:bottom-auto lg:w-96 lg:rounded-xl lg:border lg:shadow-lg">
             <ul className="divide-y">
               {MORE.map(({ href, label, icon: Icon, description }) => (
-                <li key={href}>
+                // En la computadora «Mis errores» ya está en la barra
+                <li key={href} className={cn(href === "/errores/" && "lg:hidden")}>
                   <Link
                     href={href}
                     className={cn("flex items-center gap-3.5 rounded-md px-3 py-3 hover:bg-accent", isActive(pathname, href) && "text-primary")}

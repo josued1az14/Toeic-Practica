@@ -36,7 +36,7 @@ export default async function ListaPage({ params }: Params) {
           <ArrowLeft className="size-4" /> Listas del curso
         </Link>
         <div className="flex flex-wrap gap-1.5">
-          <Badge variant="secondary">Documento {list.number}</Badge>
+          
           <Badge variant="outline">{list.words.length} palabras</Badge>
         </div>
         <h1 className="text-3xl font-extrabold sm:text-4xl">{list.title}</h1>

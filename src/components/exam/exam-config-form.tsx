@@ -3,9 +3,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { BookOpenText, CirclePlay, Flame, Headphones, ListChecks, Shuffle, Timer, TriangleAlert } from "lucide-react";
+import { CirclePlay, Flame, Shuffle, TriangleAlert } from "lucide-react";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
@@ -67,12 +66,107 @@ function Choice({ value, selected, title, detail, badge }: { value: string; sele
   );
 }
 
-function SectionTitle({ section }: { section: Test["section"] }) {
+interface PickItem {
+  label: string;
+  name: string;
+  ids: Partial<Record<string, string>>;
+}
+
+/**
+ * Elegir examen en dos toques: qué sección y qué número. Reemplaza la lista larga de tarjetas.
+ * Marca con ✓ los que ya hiciste.
+ */
+function Picker({
+  hint,
+  scopes,
+  items,
+  random,
+  value,
+  onChange,
+  detail,
+}: {
+  hint: string;
+  scopes: { v: string; t: string }[];
+  items: PickItem[];
+  random?: (scope: string) => string;
+  value: string;
+  onChange: (v: string) => void;
+  detail: (scope: string) => string;
+}) {
+  const { attempts } = useProgress();
+  const [scope, setScope] = useState(scopes[0].v);
+  const isRandom = value.startsWith("random:");
+  const selected = items.find((it) => it.ids[scope] === value);
+  const doneIds = new Set(attempts.map((a) => a.testId));
+  const isDone = (id?: string) => !!id && testsForSelection(id).every((t) => doneIds.has(t.id));
+  const choose = (sc: string, it?: PickItem) => {
+    const id = it ? it.ids[sc] : random?.(sc);
+    if (id) onChange(id);
+  };
+  const last = selected ? attempts.find((a) => testsForSelection(value).some((t) => t.id === a.testId)) : undefined;
+  const chip = (active: boolean) =>
+    cn(
+      "rounded-lg border py-2.5 text-sm font-semibold tabular-nums transition-colors hover:bg-accent",
+      active && "border-primary bg-primary text-primary-foreground hover:bg-primary"
+    );
+
   return (
-    <p className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
-      {section === "listening" ? <Headphones className="size-4" /> : <BookOpenText className="size-4" />}
-      {section === "listening" ? "Listening (Parts 1–4)" : "Reading (Parts 5–7)"}
-    </p>
+    <div className="space-y-4">
+      <p className="text-sm text-muted-foreground">{hint}</p>
+      <div className={cn("grid gap-2", scopes.length === 3 ? "grid-cols-3" : "grid-cols-2")}>
+        {scopes.map((sc) => (
+          <button
+            key={sc.v}
+            type="button"
+            aria-pressed={scope === sc.v}
+            className={chip(scope === sc.v)}
+            onClick={() => {
+              setScope(sc.v);
+              // Cambiar de sección conserva el número elegido
+              if (selected) choose(sc.v, selected);
+              else if (isRandom) choose(sc.v);
+            }}
+          >
+            {sc.t}
+          </button>
+        ))}
+      </div>
+      <div className="grid grid-cols-5 gap-2 sm:grid-cols-6">
+        {items.map((it) => {
+          const id = it.ids[scope];
+          if (!id) return null;
+          return (
+            <button
+              key={it.label}
+              type="button"
+              aria-pressed={value === id}
+              aria-label={`${it.name}${isDone(id) ? ", ya lo hiciste" : ""}`}
+              className={cn(chip(value === id), "relative")}
+              onClick={() => choose(scope, it)}
+            >
+              {it.label}
+              {isDone(id) && <span className="absolute top-0.5 right-1 text-[10px]">✓</span>}
+            </button>
+          );
+        })}
+        {random && (
+          <button type="button" aria-pressed={isRandom} className={cn(chip(isRandom), "col-span-2 flex items-center justify-center gap-1.5")} onClick={() => choose(scope)}>
+            <Shuffle className="size-4" /> Al azar
+          </button>
+        )}
+      </div>
+      {(selected || isRandom) && (
+        <p className="text-sm">
+          <strong>{isRandom ? "Examen al azar" : selected!.name}</strong> · {detail(scope)}
+          {isRandom && <span className="text-muted-foreground"> · mezcla partes completas de los 10 exámenes</span>}
+          {last && (
+            <span className="block text-xs text-muted-foreground">
+              Último intento: {last.correct}/{last.total} ({last.estimated} pts)
+            </span>
+          )}
+        </p>
+      )}
+    </div>
   );
 }
 
@@ -90,23 +184,12 @@ export function ExamConfigForm({ tests, fullExams, onStart }: Props) {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- valor aleatorio solo en el cliente
     setSeed(1 + Math.floor(Math.random() * 999_999));
   }, []);
-  const reshuffle = () => {
-    const next = 1 + Math.floor(Math.random() * 999_999);
-    setSeed(next);
-    const current = form.getValues("testId");
-    if (current.startsWith("random:")) form.setValue("testId", current.replace(/^random:\d+:/, `random:${next}:`));
-  };
-
   const testId = form.watch("testId");
   const mode = form.watch("mode");
   const picked = testsForSelection(testId);
   const exposure = picked.length ? exposureOf(picked, attempts) : 0;
   const hasListening = picked.some((t) => t.section === "listening");
   const hasReading = picked.some((t) => t.section === "reading");
-  // El tiempo de Reading sale de la prueba elegida: 75 min en el examen completo, 38 en un simulacro de 50.
-  const readingMinutes = picked.find((t) => t.section === "reading")?.minutes;
-  const listeningMinutes = picked.find((t) => t.section === "listening")?.minutes;
-  const readingText = readingMinutes ? `Reading con ${readingMinutes} min que no se detienen` : "Reading con el reloj de la prueba, que no se detiene";
 
   return (
     <Form {...form}>
@@ -116,7 +199,7 @@ export function ExamConfigForm({ tests, fullExams, onStart }: Props) {
           name="testId"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-base">1. Elige el examen</FormLabel>
+              <FormLabel className="text-base">Elige el examen</FormLabel>
               <FormControl>
                 <RadioGroup value={field.value} onValueChange={field.onChange}>
                   <Tabs defaultValue="completo" className="gap-3">
@@ -126,78 +209,48 @@ export function ExamConfigForm({ tests, fullExams, onStart }: Props) {
                       <TabsTrigger value="desafio" className="px-1 text-xs sm:text-sm">Desafío 900</TabsTrigger>
                     </TabsList>
 
-                    <TabsContent value="completo" className="space-y-5">
-                      <Explainer icon={<Timer className="size-4" />} title="Igual que el día del examen">
-                        Listening 1–100 suena de corrido unos 45 minutos y pasa solo a Reading 101–200, con 75 minutos. Solo
-                        así obtienes un total sobre 990 de un mismo intento.
-                      </Explainer>
-                      {seed > 0 && (
-                        <div className="space-y-3 rounded-lg border border-dashed p-3">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <p className="flex items-center gap-2 text-sm font-semibold">
-                              <Shuffle className="size-4" /> Examen aleatorio {String(seed).slice(-4)}
-                            </p>
-                            <Button type="button" size="sm" variant="ghost" onClick={reshuffle}>
-                              <Shuffle /> Mezclar otro
-                            </Button>
-                          </div>
-                          <p className="text-sm text-muted-foreground">
-                            Toma conversaciones, charlas, fotos y textos completos de los exámenes 1 a 10, cada uno en su lugar
-                            de siempre. Si ya hiciste esos exámenes, te avisa cuánto material ya viste.
-                          </p>
-                          <div className="grid gap-3 sm:grid-cols-3">
-                            <Choice value={`random:${seed}:full`} selected={field.value === `random:${seed}:full`} title="Completo" detail="200 preguntas · 2 h" />
-                            <Choice value={`random:${seed}:listening`} selected={field.value === `random:${seed}:listening`} title="Solo Listening" detail="100 preguntas · ≈ 45 min" />
-                            <Choice value={`random:${seed}:reading`} selected={field.value === `random:${seed}:reading`} title="Solo Reading" detail="100 preguntas · 75 min" />
-                          </div>
-                        </div>
-                      )}
-                      {fullExams.map((f) => (
-                        <div key={f.id} className="space-y-3">
-                          <p className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-                            {f.title}
-                            {f.independent ? (
-                              <Badge variant="secondary">Material inédito</Badge>
-                            ) : (
-                              <Badge variant="outline">Repite preguntas de los simulacros 1–4</Badge>
-                            )}
-                          </p>
-                          <div className="grid gap-3 sm:grid-cols-3">
-                            <Choice
-                              value={`full:${f.id}`}
-                              selected={field.value === `full:${f.id}`}
-                              title="Completo"
-                              detail="200 preguntas · 2 h"
-                            />
-                            <Choice value={f.listening.id} selected={field.value === f.listening.id} title="Solo Listening" detail="100 preguntas · ≈ 45 min" />
-                            <Choice value={f.reading.id} selected={field.value === f.reading.id} title="Solo Reading" detail="100 preguntas · 75 min" />
-                          </div>
-                        </div>
-                      ))}
+                    <TabsContent value="completo">
+                      <Picker
+                        hint="Como el día del examen: Listening de corrido (≈ 45 min) y luego Reading (75 min)."
+                        scopes={[
+                          { v: "full", t: "Completo" },
+                          { v: "listening", t: "Listening" },
+                          { v: "reading", t: "Reading" },
+                        ]}
+                        items={fullExams
+                          .filter((f) => f.independent)
+                          .map((f, i) => ({
+                            label: String(i + 1),
+                            name: f.title,
+                            ids: { full: `full:${f.id}`, listening: f.listening.id, reading: f.reading.id },
+                          }))}
+                        random={seed > 0 ? (scope) => `random:${seed}:${scope}` : undefined}
+                        value={field.value}
+                        onChange={field.onChange}
+                        detail={(scope) => (scope === "full" ? "200 preguntas · 2 h" : scope === "listening" ? "100 preguntas · ≈ 45 min" : "100 preguntas · 75 min")}
+                      />
                     </TabsContent>
 
-                    <TabsContent value="simulacros" className="space-y-5">
-                      <Explainer icon={<ListChecks className="size-4" />} title="50 preguntas por sección">
-                        La mitad del examen real, con las mismas partes. Úsalos para practicar entre exámenes completos.
-                      </Explainer>
-                      {(["listening", "reading"] as const).map((section) => (
-                        <div key={section} className="space-y-3">
-                          <SectionTitle section={section} />
-                          <div className="grid gap-3 sm:grid-cols-2">
-                            {tests
-                              .filter((t) => t.section === section && t.variant !== "challenge")
-                              .map((t) => (
-                                <Choice
-                                  key={t.id}
-                                  value={t.id}
-                                  selected={field.value === t.id}
-                                  title={t.title}
-                                  detail={`${t.description} ${count(t)} preguntas · ${t.section === "reading" ? `${t.minutes} min` : `≈ ${t.minutes} min de audio`}.`}
-                                />
-                              ))}
-                          </div>
-                        </div>
-                      ))}
+                    <TabsContent value="simulacros">
+                      <Picker
+                        hint="La mitad del examen real, con las mismas partes. Para practicar entre exámenes completos."
+                        scopes={[
+                          { v: "listening", t: "Listening" },
+                          { v: "reading", t: "Reading" },
+                        ]}
+                        items={tests
+                          .filter((t) => t.section === "listening" && t.variant !== "challenge")
+                          .map((t, i) => {
+                            const r = tests.filter((x) => x.section === "reading" && x.variant !== "challenge")[i];
+                            return { label: String(i + 1), name: `Simulacro ${i + 1}`, ids: { listening: t.id, ...(r ? { reading: r.id } : {}) } };
+                          })}
+                        value={field.value}
+                        onChange={field.onChange}
+                        detail={(scope) => {
+                          const t = tests.find((x) => x.id === field.value);
+                          return t ? `${count(t)} preguntas · ${scope === "reading" ? `${t.minutes} min` : `≈ ${t.minutes} min de audio`}` : "";
+                        }}
+                      />
                     </TabsContent>
 
                     <TabsContent value="desafio" className="space-y-5">
@@ -237,19 +290,19 @@ export function ExamConfigForm({ tests, fullExams, onStart }: Props) {
           name="mode"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-base">2. Modalidad</FormLabel>
+              <FormLabel className="text-base">Cómo lo quieres hacer</FormLabel>
               <FormControl>
                 <RadioGroup value={field.value} onValueChange={field.onChange} className="grid gap-3 sm:grid-cols-2">
                   {[
                     {
                       v: "examen",
                       t: "Simulacro estricto",
-                      d: `Audio continuo sin pausas ni repeticiones, ${readingText}. Cuenta para tu puntaje.`,
+                      d: "Como el día del examen: sin pausas y con reloj. Cuenta para tu puntaje.",
                     },
                     {
                       v: "practica",
                       t: "Entrenamiento",
-                      d: "Pausa y repite audios, cambia la velocidad, comprueba cada pregunta y lee la transcripción.",
+                      d: "Puedes pausar, repetir el audio y ver la explicación de cada pregunta.",
                     },
                   ].map((o) => (
                     <Label
@@ -314,29 +367,6 @@ export function ExamConfigForm({ tests, fullExams, onStart }: Props) {
               </FormItem>
             )}
           />
-        )}
-
-        {picked.length > 0 && (
-          <div role="status" className="flex gap-3 rounded-lg border bg-card p-4 text-sm">
-            <Timer className="mt-0.5 size-4 shrink-0 text-primary" />
-            <p>
-              <strong>Tiempo de esta prueba:</strong>{" "}
-              {[
-                hasListening && `Listening ≈ ${listeningMinutes ?? 45} min de audio`,
-                hasReading && `Reading ${readingMinutes} min${mode === "practica" ? " si dejas el cronómetro encendido" : ""}`,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-              .
-            </p>
-          </div>
-        )}
-
-        {mode === "examen" && picked.length > 0 && (
-          <p className="text-sm text-muted-foreground">
-            En el simulacro estricto la velocidad es la normal y el reloj de Reading es obligatorio. Si recargas la página o se
-            corta la conexión, podrás retomar el intento, pero quedará marcado como interrumpido.
-          </p>
         )}
 
         <Button type="submit" size="lg" className="w-full sm:w-auto">

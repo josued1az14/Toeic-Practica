@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Download, Upload } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Download, Upload } from "lucide-react";
 
 import { GoalCard } from "@/components/goal-card";
 import { Button } from "@/components/ui/button";
@@ -15,32 +15,9 @@ import { statusOf, useSrs } from "@/lib/srs";
 import { dayMinutes, daysUntil, partStats, priorities, weekPlan } from "@/lib/study-plan";
 import type { Part } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { DONE_KEY, MINUTES_KEY, taskKey, useStored } from "@/lib/plan-storage";
 
-const MINUTES_KEY = "toeic-prep:plan-minutes";
-const DONE_KEY = "toeic-prep:plan-done";
 const MINUTE_OPTIONS = [20, 45, 90, 120];
-
-function useStored<T>(key: string, fallback: T): [T, (v: T) => void] {
-  const [value, setValue] = useState<T>(fallback);
-  useEffect(() => {
-    try {
-      const raw = window.localStorage.getItem(key);
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- lectura única del almacenamiento local
-      if (raw) setValue(JSON.parse(raw) as T);
-    } catch {
-      /* sin almacenamiento */
-    }
-  }, [key]);
-  const set = (v: T) => {
-    setValue(v);
-    try {
-      window.localStorage.setItem(key, JSON.stringify(v));
-    } catch {
-      /* sin almacenamiento */
-    }
-  };
-  return [value, set];
-}
 
 /** Total sobre 990 solo cuando Listening y Reading son del mismo intento (EV-02). */
 function lastTotal(attempts: Attempt[]) {
@@ -158,7 +135,6 @@ export default function MiPreparacionPage() {
   }, [state, index]);
 
   const todayKey = dayKey(plan[0].date);
-  const taskKey = (d: Date, title: string) => `${dayKey(d)}|${title}`;
   const next = plan[0].tasks.find((t) => !done[taskKey(plan[0].date, t.title)]) ?? plan[1].tasks[0];
 
   const download = () => {
@@ -182,47 +158,118 @@ export default function MiPreparacionPage() {
   };
 
   const figures = [
-    { label: "Meta", value: state.goal ? String(state.goal.target) : "—", note: state.goal ? "puntos" : "sin definir" },
-    { label: "Faltan", value: days !== null && days >= 0 ? String(days) : "—", note: days !== null && days >= 0 ? (days === 1 ? "día" : "días") : "sin fecha" },
-    { label: "Último total", value: total ? String(total.total) : "—", note: total ? "de 990, mismo intento" : "haz un examen de 200" },
-    { label: "Racha", value: String(streak), note: streak === 1 ? "día seguido" : "días seguidos" },
-    { label: "Esta semana", value: String(week.minutes), note: `min medidos · ${week.items} ejercicios` },
-    { label: "Palabras", value: String(mastered), note: "dominadas" },
-  ];
+    state.goal && { label: "Meta", value: String(state.goal.target), note: "puntos" },
+    days !== null && days >= 0 && { label: "Faltan", value: String(days), note: days === 1 ? "día" : "días" },
+    total && { label: "Último total", value: String(total.total), note: "de 990" },
+    streak > 0 && { label: "Racha", value: String(streak), note: streak === 1 ? "día seguido" : "días seguidos" },
+    week.items > 0 && { label: "Esta semana", value: String(week.minutes), note: `min · ${week.items} ejercicios` },
+    mastered > 0 && { label: "Palabras", value: String(mastered), note: "dominadas" },
+  ].filter((f): f is { label: string; value: string; note: string } => !!f);
+
+  /** Una tarea del plan con su casilla para marcarla. */
+  const Task = ({ day, t }: { day: Date; t: (typeof plan)[number]["tasks"][number] }) => {
+    const k = taskKey(day, t.title);
+    const checked = !!done[k];
+    return (
+      <li className="flex items-start gap-3">
+        <button
+          type="button"
+          aria-pressed={checked}
+          aria-label={checked ? `Desmarcar ${t.title}` : `Marcar ${t.title} como hecha`}
+          onClick={() => {
+            setDone({ ...done, [k]: !checked });
+            if (!checked) activity.add(0, 0);
+          }}
+          className={cn(
+            "mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border-2",
+            checked ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground/40"
+          )}
+        >
+          {checked && <Check className="size-3.5" />}
+        </button>
+        <span className="min-w-0">
+          <Link href={t.href} className={cn("font-semibold hover:text-primary", checked && "text-muted-foreground line-through")}>
+            {t.title}
+          </Link>
+          <span className="text-sm text-muted-foreground"> · {t.minutes} min</span>
+          <span className="block text-sm text-muted-foreground">{t.detail}</span>
+        </span>
+      </li>
+    );
+  };
 
   return (
-    <div className="space-y-12">
-      <header className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="space-y-2">
-          <h1 className="text-3xl font-extrabold sm:text-4xl">Mi preparación</h1>
-          <p className="max-w-2xl text-muted-foreground">
-            Tu meta, cómo vas y qué hacer hoy. Todo se guarda en este navegador; usa el respaldo para llevarlo a otro dispositivo.
-          </p>
-        </div>
-        <Button asChild size="lg" className="shrink-0">
-          <Link href={next.href}>
-            Continuar mi preparación <ArrowRight />
-          </Link>
-        </Button>
+    <div className="mx-auto max-w-3xl space-y-10">
+      <header className="space-y-2">
+        <h1 className="text-3xl font-extrabold sm:text-4xl">Mi preparación</h1>
+        <p className="text-muted-foreground">Lo que te toca hoy y cómo vas.</p>
       </header>
 
-      {!state.goal && <GoalCard />}
-
-      <dl className="grid grid-cols-2 gap-x-6 border-y sm:grid-cols-3 lg:grid-cols-6">
-        {figures.map((f) => (
-          <div key={f.label} className="space-y-1 py-4">
-            <dt className="text-sm text-muted-foreground">{f.label}</dt>
-            <dd className="font-display text-3xl font-bold tabular-nums">{f.value}</dd>
-            <dd className="text-xs text-muted-foreground">{f.note}</dd>
+      {/* Hoy: lo primero y lo más visible */}
+      <section className="space-y-4 rounded-xl border bg-card p-5" aria-labelledby="hoy">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 id="hoy" className="text-xl font-bold">
+            Hoy · {dayMinutes(plan[0])} min
+          </h2>
+          {pending > 0 && (
+            <Link href="/errores/" className="text-sm font-semibold text-primary underline underline-offset-4">
+              {pending} {pending === 1 ? "error" : "errores"} por repasar
+            </Link>
+          )}
+        </div>
+        <ul className="space-y-3">
+          {plan[0].tasks.map((t) => (
+            <Task key={t.title} day={plan[0].date} t={t} />
+          ))}
+        </ul>
+        <Button asChild size="lg" className="w-full sm:w-auto">
+          <Link href={next.href}>
+            Empezar: {next.title} <ArrowRight />
+          </Link>
+        </Button>
+        <details className="group border-t pt-3">
+          <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-primary">
+            <ChevronDown className="size-4 transition-transform group-open:rotate-180" /> Ver el resto de la semana
+          </summary>
+          <div className="mt-4 space-y-4">
+            <div role="radiogroup" aria-label="Minutos por día" className="flex w-fit gap-1 rounded-lg border p-1">
+              {MINUTE_OPTIONS.map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  role="radio"
+                  aria-checked={minutes === m}
+                  onClick={() => setMinutes(m)}
+                  className={cn("rounded-md px-3 py-1.5 text-sm font-semibold", minutes === m ? "bg-primary text-primary-foreground" : "hover:bg-muted")}
+                >
+                  {m} min
+                </button>
+              ))}
+            </div>
+            <ol className="divide-y">
+              {plan.slice(1).map((day) => (
+                <li key={day.date.toISOString()} className="space-y-2 py-3">
+                  <p className="font-semibold capitalize">
+                    {day.date.toLocaleDateString("es", { weekday: "long", day: "numeric", month: "short" })}
+                    <span className="font-normal normal-case text-muted-foreground"> · {dayMinutes(day)} min</span>
+                  </p>
+                  <ul className="space-y-2">
+                    {day.tasks.map((t) => (
+                      <Task key={t.title} day={day.date} t={t} />
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
           </div>
-        ))}
-      </dl>
+        </details>
+      </section>
 
       {days !== null && days >= 0 && days <= 7 && (
         <div className="rounded-lg border border-highlight bg-highlight/15 p-4">
           <p className="font-semibold">Estás en la última semana.</p>
           <p className="text-sm text-muted-foreground">
-            Cambia al plan final: un simulacro completo, repaso de errores y descanso el día antes.{" "}
+            Un simulacro completo, repaso de errores y descanso el día antes.{" "}
             <Link href="/aprender/plan-7-dias/" className="font-semibold text-primary underline underline-offset-4">
               Abrir el plan de 7 días
             </Link>
@@ -230,15 +277,27 @@ export default function MiPreparacionPage() {
         </div>
       )}
 
-      <section className="grid gap-10 lg:grid-cols-2">
-        <div className="space-y-4">
-          <h2 className="text-2xl font-bold">Tendencia</h2>
-          <Trend attempts={state.attempts} />
-          <p className="text-xs text-muted-foreground">Solo simulacros estrictos con material nuevo. Las repeticiones quedan fuera.</p>
-        </div>
-        <div className="space-y-4">
-          <h2 className="text-2xl font-bold">Precisión por parte</h2>
-          {stats.length ? (
+      {!state.goal && <GoalCard />}
+
+      {figures.length > 0 && (
+        <section className="space-y-3">
+          <h2 className="text-xl font-bold">Cómo vas</h2>
+          <dl className="grid grid-cols-2 gap-x-6 border-y sm:grid-cols-3">
+            {figures.map((f) => (
+              <div key={f.label} className="space-y-1 py-4">
+                <dt className="text-sm text-muted-foreground">{f.label}</dt>
+                <dd className="font-display text-3xl font-bold tabular-nums">{f.value}</dd>
+                <dd className="text-xs text-muted-foreground">{f.note}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {stats.length > 0 ? (
+        <section className="grid gap-10 lg:grid-cols-2">
+          <div className="space-y-4">
+            <h2 className="text-xl font-bold">Aciertos por parte</h2>
             <ul className="space-y-2.5">
               {stats.map((s) => {
                 const isTop = top.some((t) => t.part === s.part);
@@ -253,136 +312,57 @@ export default function MiPreparacionPage() {
                 );
               })}
             </ul>
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              Aún no hay datos.{" "}
-              <Link href="/diagnostico/" className="font-semibold text-primary underline underline-offset-4">
-                Haz el diagnóstico
-              </Link>{" "}
-              para ver tus partes fuertes y débiles.
-            </p>
-          )}
-          {top.length > 0 && (
-            <p className="text-sm text-muted-foreground">
-              Prioridad: {top.map((t) => `Part ${t.part} (${PART_NAMES[t.part]})`).join(" y ")}. Son las que más puntos pueden darte.
-            </p>
-          )}
-        </div>
-      </section>
-
-      <section className="space-y-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <h2 className="text-2xl font-bold">Tu semana</h2>
-            <p className="text-sm text-muted-foreground">Marca cada tarea al terminarla. El plan se ajusta a tus errores y a tus minutos.</p>
-          </div>
-          <div role="radiogroup" aria-label="Minutos por día" className="flex gap-1 rounded-lg border p-1">
-            {MINUTE_OPTIONS.map((m) => (
-              <button
-                key={m}
-                type="button"
-                role="radio"
-                aria-checked={minutes === m}
-                onClick={() => setMinutes(m)}
-                className={cn("rounded-md px-3 py-1.5 text-sm font-semibold", minutes === m ? "bg-primary text-primary-foreground" : "hover:bg-muted")}
-              >
-                {m} min
-              </button>
-            ))}
-          </div>
-        </div>
-        <ol className="divide-y border-y">
-          {plan.map((day, i) => (
-            <li key={day.date.toISOString()} className="grid gap-3 py-4 sm:grid-cols-[9rem_1fr]">
-              <p className="font-semibold capitalize">
-                {i === 0 ? "Hoy" : day.date.toLocaleDateString("es", { weekday: "long" })}
-                <span className="block text-sm font-normal normal-case text-muted-foreground">
-                  {day.date.toLocaleDateString("es", { day: "numeric", month: "short" })} · {dayMinutes(day)} min
-                </span>
-                {dayMinutes(day) > minutes && (
-                  <span className="mt-1 block text-xs font-normal normal-case text-destructive">Pasa de tus {minutes} min diarios</span>
-                )}
+            {top.length > 0 && (
+              <p className="text-sm text-muted-foreground">
+                Dale prioridad a {top.map((t) => `Part ${t.part} (${PART_NAMES[t.part]})`).join(" y ")}.
               </p>
-              <ul className="space-y-2">
-                {day.tasks.map((t) => {
-                  const k = taskKey(day.date, t.title);
-                  const checked = !!done[k];
-                  return (
-                    <li key={t.title} className="flex items-start gap-3">
-                      <button
-                        type="button"
-                        aria-pressed={checked}
-                        aria-label={checked ? `Desmarcar ${t.title}` : `Marcar ${t.title} como hecha`}
-                        onClick={() => {
-                          setDone({ ...done, [k]: !checked });
-                          if (!checked) activity.add(0, 0);
-                        }}
-                        className={cn(
-                          "mt-0.5 grid size-6 shrink-0 place-items-center rounded-full border-2",
-                          checked ? "border-primary bg-primary text-primary-foreground" : "border-muted-foreground/40"
-                        )}
-                      >
-                        {checked && <Check className="size-3.5" />}
-                      </button>
-                      <span className="min-w-0">
-                        <Link href={t.href} className={cn("font-semibold hover:text-primary", checked && "text-muted-foreground line-through")}>
-                          {t.title}
-                        </Link>
-                        <span className="text-sm text-muted-foreground"> · {t.minutes} min</span>
-                        <span className="block text-sm text-muted-foreground">{t.detail}</span>
-                      </span>
-                    </li>
-                  );
-                })}
-              </ul>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section className="grid gap-10 lg:grid-cols-2">
-        <div className="space-y-4">
-          <h2 className="text-2xl font-bold">Errores que se repiten</h2>
-          <p className="text-sm text-muted-foreground">
-            {pending === 0 ? (
-              "Sin errores pendientes en ninguna sección."
-            ) : (
-              <>
-                {pending} {pending === 1 ? "error pendiente" : "errores pendientes"} entre simulacros, diagnóstico, práctica, lecciones y
-                laboratorio.{" "}
-                <Link href="/errores/" className="font-semibold text-primary underline underline-offset-4">
-                  Repasarlos en «Mis errores»
-                </Link>
-              </>
             )}
-          </p>
-          {recurring.length ? (
-            <ul className="divide-y border-y">
-              {recurring.map(([skill, v]) => {
-                const l = lessonFor(skill, v.part);
-                return (
-                  <li key={skill} className="flex flex-wrap items-baseline justify-between gap-2 py-3">
-                    <span>
-                      <span className="font-semibold first-letter:uppercase">{skill}</span>
-                      <span className="text-sm text-muted-foreground"> · {v.n} {v.n === 1 ? "error" : "errores"} · Part {v.part}</span>
-                    </span>
-                    <span className="flex gap-4 text-sm font-semibold">
-                      <Link href={l.href} className="text-primary underline underline-offset-4">Teoría</Link>
-                      <Link href={practiceFor(v.part, skill)} className="text-primary underline underline-offset-4">Practicar</Link>
-                    </span>
-                  </li>
-                );
-              })}
-            </ul>
-          ) : (
-            pending > 0 && <p className="text-sm text-muted-foreground">Tus errores pendientes todavía no tienen una habilidad que se repita.</p>
-          )}
-        </div>
-        <div className="space-y-4">
-          <h2 className="text-2xl font-bold">Respaldo</h2>
+          </div>
+          <div className="space-y-4">
+            <h2 className="text-xl font-bold">Tu puntaje en el tiempo</h2>
+            <Trend attempts={state.attempts} />
+          </div>
+        </section>
+      ) : (
+        <p className="text-sm text-muted-foreground">
+          Para ver tus partes fuertes y débiles,{" "}
+          <Link href="/diagnostico/" className="font-semibold text-primary underline underline-offset-4">
+            haz el diagnóstico
+          </Link>{" "}
+          (50 preguntas).
+        </p>
+      )}
+
+      {recurring.length > 0 && (
+        <section className="space-y-4">
+          <h2 className="text-xl font-bold">Lo que más fallas</h2>
+          <ul className="divide-y border-y">
+            {recurring.map(([skill, v]) => {
+              const l = lessonFor(skill, v.part);
+              return (
+                <li key={skill} className="flex flex-wrap items-baseline justify-between gap-2 py-3">
+                  <span>
+                    <span className="font-semibold first-letter:uppercase">{skill}</span>
+                    <span className="text-sm text-muted-foreground"> · {v.n} {v.n === 1 ? "error" : "errores"} · Part {v.part}</span>
+                  </span>
+                  <span className="flex gap-4 text-sm font-semibold">
+                    <Link href={l.href} className="text-primary underline underline-offset-4">Teoría</Link>
+                    <Link href={practiceFor(v.part, skill)} className="text-primary underline underline-offset-4">Practicar</Link>
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
+
+      <details className="group rounded-xl border p-4">
+        <summary className="flex cursor-pointer list-none items-center gap-1.5 font-semibold">
+          <ChevronDown className="size-4 transition-transform group-open:rotate-180" /> Respaldo de tu avance
+        </summary>
+        <div className="mt-3 space-y-3">
           <p className="text-sm text-muted-foreground">
-            Descarga tu progreso (intentos, errores, tarjetas, racha y plan) y súbelo en otro navegador. Al importar, lo que ya
-            tienes no se duplica.
+            Tu avance se guarda en este navegador. Para pasarlo a otro celular o computadora, descárgalo aquí y súbelo allá.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button variant="outline" onClick={download}>
@@ -410,7 +390,7 @@ export default function MiPreparacionPage() {
             </p>
           )}
         </div>
-      </section>
+      </details>
     </div>
   );
 }

@@ -193,12 +193,11 @@ export default function ExamenPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <div className="mx-auto max-w-3xl space-y-6">
       <div className="space-y-2">
         <h1 className="text-3xl font-extrabold sm:text-4xl">Simulacros</h1>
         <p className="max-w-2xl text-muted-foreground">
-          Preguntas nuevas, distintas a las de Aprender. Al terminar verás tu puntaje por sección, aciertos, errores, omitidas
-          y tiempo por parte, y a qué lección ir con cada error.
+          Al terminar verás tu puntaje estimado y qué repasar.
         </p>
       </div>
 

@@ -7,7 +7,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { LessonBlocks } from "@/components/learn/lesson-blocks";
 import { ExerciseList } from "@/components/learn/exercise-list";
-import { SaveOffline } from "@/components/learn/save-offline";
 import { getLesson, lessons } from "@/data/lessons";
 
 export const dynamicParams = false;
@@ -49,7 +48,6 @@ export default async function LessonPage({ params }: Params) {
         </div>
         <h1 className="text-3xl font-extrabold sm:text-4xl">{lesson.title}</h1>
         <p className="text-muted-foreground">{lesson.summary}</p>
-        <SaveOffline />
       </div>
 
       <LessonBlocks blocks={lesson.blocks} />
