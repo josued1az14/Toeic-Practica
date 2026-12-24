@@ -13,12 +13,12 @@ export const diagnosticListening: Test = {
   description: "25 preguntas: 2 fotografías, 8 de pregunta-respuesta, 3 conversaciones y 2 charlas.",
   minutes: 12,
   sets: [
-    photo("dg-p1-1", "/photos/diag-photo-1.jpg", "Un hombre sentado en un escritorio escribe en un teclado mientras mira la pantalla.", V.M_US,
-      q("dg-l-1", undefined, ["He's moving a monitor.", "He's leaving the office.", "He's answering the door.", "He's typing on a keyboard."], "D", "fotografía: acción",
-        "Tiene las manos sobre el teclado y mira la pantalla."), true),
-    photo("dg-p1-2", "/photos/diag-photo-2.jpg", "Varias sillas acomodadas en filas frente a un podio vacío.", V.W_GB,
-      q("dg-l-2", undefined, ["Chairs have been arranged in rows.", "A speaker is addressing an audience.", "Some people are taking their seats.", "A podium is being carried out."], "A", "fotografía: estado",
-        "No hay personas: las sillas ya están en filas (have been arranged).")),
+    photo("dg-p1-1", "/photos/diag-photo-1-v2.jpg", "Un hombre cuelga su saco en un perchero a la entrada de una oficina.", V.M_US,
+      q("dg-l-1", undefined, ["He's moving a monitor.", "He's locking a cabinet.", "He's answering the phone.", "He's hanging up a jacket."], "D", "fotografía: acción",
+        "Coloca el saco en el perchero (hanging up a jacket)."), true),
+    photo("dg-p1-2", "/photos/diag-photo-2-v2.jpg", "Una fila de computadoras sobre escritorios en un laboratorio vacío. No hay personas.", V.W_GB,
+      q("dg-l-2", undefined, ["Computers have been placed in a row.", "A technician is fixing a monitor.", "Some students are taking their seats.", "A desk is being carried out."], "A", "fotografía: estado",
+        "No hay personas: las computadoras ya están colocadas en fila (have been placed).")),
 
     questionResponse("dg-p2", [
       q("dg-l-3", "Where's the nearest pharmacy?", ["It opens at nine.", "Two blocks down on the right.", "I need some medicine."], "B", "WH: where", "Where pide un lugar: dos cuadras a la derecha."),

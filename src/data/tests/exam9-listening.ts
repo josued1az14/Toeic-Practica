@@ -13,9 +13,9 @@ export const exam9Listening: Test = {
   description: "100 preguntas inéditas (Part 1 a 4) con la distribución oficial: 6 fotografías, 25 de pregunta-respuesta, 13 conversaciones y 10 charlas.",
   minutes: 45,
   sets: [
-    photo("e9-p1-1", "/photos/e9-photo-1.jpg", "Un hombre lee un periódico sentado en una banca de parque.", V.M_AU,
-      q("e9-l-1", undefined, ["He's painting a bench.", "He's reading a newspaper.", "He's feeding some birds.", "He's jogging in a park."], "B", "fotografía: acción",
-        "Está sentado en la banca leyendo el periódico."), true),
+    photo("e9-p1-1", "/photos/e9-photo-1-v2.jpg", "Varios viajeros esperan junto a una banda de equipaje en un aeropuerto.", V.M_AU,
+      q("e9-l-1", undefined, ["Some passengers are boarding a plane at a gate.", "People are waiting by a baggage carousel.", "Some suitcases are being weighed at a counter.", "A man is pushing a luggage cart outside."], "B", "fotografía: acción",
+        "Están de pie junto a la banda viendo pasar las maletas. Nadie aborda ni pesa maletas."), true),
     photo("e9-p1-2", "/photos/e9-photo-2.jpg", "Ollas y sartenes cuelgan sobre la barra de una cocina. No hay personas.", V.W_CA,
       q("e9-l-2", undefined, ["A cook is washing some pans.", "Food is being served on plates.", "A cabinet is being installed.", "Some pots are hanging above a counter."], "D", "fotografía: estado",
         "No hay personas: las ollas cuelgan sobre la barra.")),

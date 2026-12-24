@@ -8,9 +8,9 @@ export const listening5: Test = {
   description: "50 preguntas: falla de Internet, cobertura de vacaciones, lanzamiento de producto, restaurante y una despedida por jubilación.",
   minutes: 23,
   sets: [
-    photo("l5-p1-1", "/photos/l5-presentation.jpg", "Una mujer de pie junto a un pizarrón señalando un gráfico de barras.", V.M_GB,
-      q("l5-1", undefined, ["A woman is erasing a board.", "A woman is handing out some papers.", "A woman is pointing at a chart.", "Some people are applauding."], "C", "fotografía: acción",
-        "Ella señala el gráfico. No borra el pizarrón ni reparte papeles."), true),
+    photo("l5-p1-1", "/photos/l5-presentation-v2.jpg", "Una mujer toma una fotografía de un edificio antiguo desde la banqueta.", V.M_GB,
+      q("l5-1", undefined, ["A woman is erasing a board.", "A woman is handing out some papers.", "A woman is taking a photograph.", "Some people are applauding."], "C", "fotografía: acción",
+        "Sostiene la cámara frente a la cara apuntando al edificio. No hay pizarrón ni público."), true),
     photo("l5-p1-2", "/photos/l5-desk.jpg", "Un escritorio con una laptop cerrada, una pila de documentos, unos lentes y una lámpara. No hay personas.", V.W_US,
       q("l5-2", undefined, ["Some documents have been left on a desk.", "A man is typing on a laptop.", "Some papers are being shredded.", "A lamp is being repaired."], "A", "fotografía: estado",
         "No hay personas: solo puede ser un estado. 'Have been left' = los documentos están sobre el escritorio.")),
