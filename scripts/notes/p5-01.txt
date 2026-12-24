@@ -69,10 +69,10 @@ expect = Esperar: «expect its operations to South America» no tiene sentido.
 expose = Exponer: no encaja con operaciones de una empresa.
 explain = Explicar: no se «explica» algo hacia una región.
 @pr5-15
-will have = Después de «if» en una condición real no se usa «will».
+will have = En este tipo de condición usamos el presente, no «will». Con «if» de pregunta indirecta («I don't know if it will rain») sí va «will».
 had = Pasado: sería el segundo condicional y la otra parte pediría «would».
 having = Gerundio: la cláusula con «if» necesita un verbo conjugado.
-have = Presente: «if + presente» en el primer condicional.
+have = Presente: condición posible y luego la petición en imperativo (please call).
 @pr5-785-1
 notify = Lleva primero a la persona: «notify Mr. Shaw of any errors».
 report = «Report something to someone»: «report any errors to Mr. Shaw».

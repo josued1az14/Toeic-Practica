@@ -33,7 +33,7 @@ const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5);
 export function VocabReview({ topics }: { topics: VocabTopic[] }) {
   const cards = useSrs();
   const [filter, setFilter] = useState<string>("all");
-  const [session, setSession] = useState<{ queue: Item[]; i: number; retried: string[]; knew: number; missed: number } | null>(null);
+  const [session, setSession] = useState<{ queue: Item[]; words: number; i: number; retried: string[]; knew: number; missed: number; note: string | null } | null>(null);
   const [flipped, setFlipped] = useState(false);
 
   const items = useMemo<Item[]>(
@@ -47,7 +47,7 @@ export function VocabReview({ topics }: { topics: VocabTopic[] }) {
 
   const start = (queue: Item[]) => {
     setFlipped(false);
-    setSession({ queue, i: 0, retried: [], knew: 0, missed: 0 });
+    setSession({ queue, words: queue.length, i: 0, retried: [], knew: 0, missed: 0, note: null });
   };
 
   if (session && session.i < session.queue.length) {
@@ -63,11 +63,13 @@ export function VocabReview({ topics }: { topics: VocabTopic[] }) {
           i: s.i + 1,
           queue: again ? [...s.queue, it] : s.queue,
           retried: again ? [...s.retried, it.id] : s.retried,
+          note: again ? `«${it.word.term}» volverá al final de esta sesión para repasarla, y otra vez mañana.` : null,
           knew: s.knew + (knew ? 1 : 0),
           missed: s.missed + (knew ? 0 : 1),
         };
       });
     };
+    const repeatsAhead = Math.max(0, session.queue.length - Math.max(session.i + 1, session.words));
     const say = (e: React.MouseEvent) => {
       e.stopPropagation();
       playScript([{ speaker: NARRATOR.id, text: `${it.word.term}. ${it.word.example}` }], [NARRATOR], { rate: 0.9 });
@@ -76,13 +78,27 @@ export function VocabReview({ topics }: { topics: VocabTopic[] }) {
       <div className="space-y-4">
         <div className="flex items-center justify-between gap-3 text-sm text-muted-foreground">
           <span className="tabular-nums">
-            {session.i + 1} / {session.queue.length}
+            {session.i < session.words ? (
+              <>
+                Palabra {session.i + 1} de {session.words}
+                {repeatsAhead > 0 && ` · ${repeatsAhead} ${repeatsAhead === 1 ? "repetición pendiente" : "repeticiones pendientes"}`}
+              </>
+            ) : (
+              <>
+                Repetición {session.i - session.words + 1} de {session.queue.length - session.words}
+              </>
+            )}
           </span>
           <Button variant="ghost" size="sm" onClick={() => setSession(null)}>
             Salir
           </Button>
         </div>
         <Progress value={(session.i / session.queue.length) * 100} />
+        {session.note && (
+          <p role="status" className="rounded-lg bg-muted/60 px-3 py-2 text-sm">
+            {session.note}
+          </p>
+        )}
         <button
           onClick={() => setFlipped((f) => !f)}
           className="relative grid min-h-72 w-full place-items-center rounded-xl border bg-card p-6 text-center"

@@ -233,7 +233,7 @@ export function ExamConfigForm({ tests, fullExams, onStart }: Props) {
 
                     <TabsContent value="simulacros">
                       <Picker
-                        hint="La mitad del examen real, con las mismas partes. Para practicar entre exámenes completos."
+                        hint="50 preguntas de una sola sección. Elige Listening o Reading."
                         scopes={[
                           { v: "listening", t: "Listening" },
                           { v: "reading", t: "Reading" },
@@ -369,9 +369,23 @@ export function ExamConfigForm({ tests, fullExams, onStart }: Props) {
           />
         )}
 
-        <Button type="submit" size="lg" className="w-full sm:w-auto">
-          <CirclePlay /> Empezar
-        </Button>
+        <div className="space-y-2">
+          {picked.length > 0 && (
+            <p className="text-sm">
+              Vas a hacer:{" "}
+              <strong>
+                {picked.map((t) => (t.section === "listening" ? "Listening" : "Reading")).join(" + ")}
+              </strong>{" "}
+              · {picked.reduce((n, t) => n + count(t), 0)} preguntas · {(() => {
+                const m = picked.reduce((n, t) => n + t.minutes, 0);
+                return m >= 90 ? `unas ${Math.round(m / 6) / 10} h`.replace(".", ",") : `unos ${m} min`;
+              })()}
+            </p>
+          )}
+          <Button type="submit" size="lg" className="w-full sm:w-auto">
+            <CirclePlay /> Empezar
+          </Button>
+        </div>
       </form>
     </Form>
   );

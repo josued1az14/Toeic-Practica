@@ -71,10 +71,10 @@ export const strategyLessons: Lesson[] = [
       },
       {
         id: "ex-p1-3",
-        prompt: "¿Cuál de estas frases solo puede ser correcta si hay una persona en la foto?",
+        prompt: "¿Qué frase describe una acción que está ocurriendo ahora?",
         options: ["The lights have been turned off.", "The road is being repaired.", "Some cars are parked on the street.", "The shelves are full of books."],
         answer: 1,
-        explanation: "'Is being repaired' (pasiva continua) significa que alguien lo está reparando en este momento.",
+        explanation: "'Is being repaired' (pasiva continua) describe una reparación en curso. Las otras describen estados. Ojo: la pasiva no nombra a quien lo hace y esa persona puede quedar fuera de la foto; elígela solo si la imagen muestra señales de la acción (máquinas, conos, trabajo a medias).",
       },
     ],
   },
@@ -85,7 +85,8 @@ export const strategyLessons: Lesson[] = [
     summary: "Las primeras palabras de la pregunta deciden todo. Aprende a descartar respuestas que repiten palabras.",
     parts: [2],
     blocks: [
-      { type: "p", text: "Escuchas una pregunta y 3 respuestas. Nada está escrito. Son 25 preguntas y es donde más se pierde la concentración." },
+      { type: "p", text: "Escucharás una pregunta, un comentario o una propuesta, y 3 respuestas. Elige la que mejor continúa la conversación. Nada está escrito. Son 25 preguntas y es donde más se pierde la concentración." },
+      { type: "p", text: "No todo es pregunta: *The heating in the conference room isn't working* puede responderse con *Let's use the room next door*, que propone una solución." },
       { type: "h", text: "Escucha las 3 primeras palabras" },
       {
         type: "table",
@@ -104,7 +105,7 @@ export const strategyLessons: Lesson[] = [
         type: "list",
         items: [
           "**Yes/No ante WH:** si empieza con Where/When/Who/Why, cualquier respuesta con *Yes* o *No* está mal.",
-          "**Palabra repetida:** si una respuesta repite una palabra de la pregunta (*meeting → meeting*), sospecha. Casi siempre es trampa.",
+          "**Palabra repetida:** si una respuesta repite una palabra de la pregunta (*meeting → meeting*), comprueba si de verdad resuelve la pregunta. A veces es trampa, pero no siempre: *Are these the final designs or just drafts?* → *They're drafts for now* repite *drafts* y es la correcta.",
           "**Sonido parecido:** *copy / coffee*, *contract / contact*, *fair / fare*.",
         ],
       },
@@ -420,7 +421,7 @@ export const strategyLessons: Lesson[] = [
       {
         type: "list",
         items: [
-          "**No se restan puntos por error.** Nunca dejes una respuesta vacía: adivinar tiene 25% de probabilidad, dejarla vacía 0%.",
+          "**No se restan puntos por error.** Nunca dejes una respuesta vacía: al azar aciertas 1 de 4 (25 %) en las partes con cuatro opciones y 1 de 3 en Part 2; vacía, 0 %.",
           "**Elige una letra comodín** (por ejemplo, la B) para las preguntas que no alcances a leer al final.",
           "**No regreses en Listening.** Si fallaste una, olvídala y lee las preguntas siguientes. Perder 1 por pensar en la anterior te puede costar 3.",
           "**Practica con cronómetro** al menos una vez por semana: la velocidad se entrena.",

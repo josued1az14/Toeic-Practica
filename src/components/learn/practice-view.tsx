@@ -12,6 +12,16 @@ import { useSessions } from "@/lib/practice-session";
 import { useProgress } from "@/lib/progress";
 import { cn } from "@/lib/utils";
 
+const PART_NAMES: Record<number, string> = {
+  1: "Fotografías",
+  2: "Pregunta y respuesta",
+  3: "Conversaciones",
+  4: "Charlas",
+  5: "Oraciones incompletas",
+  6: "Completar textos",
+  7: "Comprensión de lectura",
+};
+
 export function PracticeView() {
   const [part, setPart] = useState(practiceParts[0].part);
   const state = useProgress();
@@ -36,27 +46,30 @@ export function PracticeView() {
 
   return (
     <div className="space-y-6">
-      <div className="grid grid-cols-4 gap-2 sm:grid-cols-7">
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {practiceParts.map((p) => {
           const Icon = p.part <= 4 ? Headphones : BookOpenText;
-          const right = p.exercises.filter((e) => state.exercises[e.id]).length;
+          const answered = p.exercises.filter((e) => e.id in state.exercises).length;
           return (
             <button
               key={p.part}
+              aria-pressed={part === p.part}
               onClick={() => {
                 setPart(p.part);
                 setSkill(null);
                 setFocusId(null);
               }}
               className={cn(
-                "flex flex-col items-center gap-1 rounded-lg border bg-card p-2 text-sm transition-colors hover:border-foreground/40",
+                "flex flex-col items-start gap-0.5 rounded-lg border bg-card px-3 py-2 text-left text-sm transition-colors hover:border-foreground/40",
                 part === p.part && "border-primary bg-primary text-primary-foreground hover:border-primary [&_svg]:text-primary-foreground [&_span]:text-primary-foreground/80"
               )}
             >
-              <Icon className="size-4 text-primary" />
-              Part {p.part}
-              <span className="text-xs font-normal text-muted-foreground tabular-nums">
-                {right}/{p.exercises.length}
+              <span className="flex items-center gap-1.5 font-semibold !text-current">
+                <Icon className="size-4 text-primary" /> Part {p.part}
+              </span>
+              <span className="text-xs leading-tight text-muted-foreground">{PART_NAMES[p.part]}</span>
+              <span className="text-xs text-muted-foreground tabular-nums">
+                {answered} de {p.exercises.length} respondidas
               </span>
             </button>
           );

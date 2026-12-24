@@ -1700,10 +1700,10 @@ export const EXAM_NOTES: Record<string, Record<string, string>> = {
 "reliability": "Sustantivo: la confiabilidad."
 },
 "e10-r-114": {
-"unless": "A menos que.",
-"whether": "Alternativa.",
-"if": "Condición.",
-"though": "Contraste."
+"despite": "Preposición de contraste: va con un sustantivo, no con «you plan…».",
+"during": "Preposición de tiempo: va con un sustantivo («during your stay»).",
+"if": "Condición: avisas solo si piensas salir tarde.",
+"because of": "Preposición de causa: va con un sustantivo, no con una oración."
 },
 "e10-r-115": {
 "who": "Persona como sujeto.",

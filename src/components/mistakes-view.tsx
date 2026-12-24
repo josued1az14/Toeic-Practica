@@ -329,19 +329,38 @@ export function MistakesView() {
 
   const chip = (active: boolean) => (active ? "default" : "outline") as "default" | "outline";
 
+  // Sin temas todavía: al menos decir dónde está lo pendiente
+  const pendingParts = [...new Set(current.map((e) => e.part).filter((p): p is Part => !!p))].sort();
+  const pendingWhere = pendingParts.length ? pendingParts.map((p) => `Part ${p}`).join(", ").replace(/, ([^,]*)$/, " y $1") : "";
+
+  // Filtro activo ya al día, pero quedan errores en otro lado
+  const filtered = origin !== "all" || part !== "all";
+  const openHere = visible.filter((e) => open.has(e.id)).length;
+  const openElsewhere = current.length - openHere;
+  const filterName = part !== "all" ? `Part ${part}` : origin !== "all" ? ORIGIN_LABEL[origin as Origin] : "";
+
   return (
     <div className="space-y-5">
       <div className="rounded-xl border bg-card p-4 text-sm">
-        <p className="mb-1 font-semibold">
-          {current.length === 0 ? "Resolviste todo lo pendiente." : `${current.length} por repasar. Lo que más fallas:`}
-        </p>
-        <div className="flex flex-wrap gap-2">
-          {bySkill.slice(0, 6).map(([skill, n]) => (
-            <Badge key={skill} variant="destructive">
-              {skill} · {n}
-            </Badge>
-          ))}
-        </div>
+        {current.length === 0 ? (
+          <p className="font-semibold">Resolviste todo lo pendiente.</p>
+        ) : bySkill.length > 0 ? (
+          <>
+            <p className="mb-1 font-semibold">{current.length} por repasar. Lo que más fallas:</p>
+            <div className="flex flex-wrap gap-2">
+              {bySkill.slice(0, 6).map(([skill, n]) => (
+                <Badge key={skill} variant="destructive">
+                  {skill} · {n}
+                </Badge>
+              ))}
+            </div>
+          </>
+        ) : (
+          <p className="font-semibold">
+            {current.length === 1 ? "Tienes 1 pendiente" : `Tienes ${current.length} pendientes`}
+            {pendingWhere ? ` en ${pendingWhere}` : ""}.
+          </p>
+        )}
       </div>
 
       <div className="space-y-2">
@@ -371,6 +390,18 @@ export function MistakesView() {
               </Button>
             ))}
           </div>
+        </div>
+      )}
+
+      {filtered && openHere === 0 && openElsewhere > 0 && (
+        <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-success/40 bg-success/10 p-3 text-sm">
+          <p>
+            <strong>{filterName} al día.</strong> {openElsewhere === 1 ? "Queda 1 error" : `Quedan ${openElsewhere} errores`} en otra
+            {part !== "all" ? " parte" : " sección"}.
+          </p>
+          <Button size="sm" variant="outline" onClick={() => (setOrigin("all"), setPart("all"), setLimit(PAGE))}>
+            Ver todos
+          </Button>
         </div>
       )}
 

@@ -1,4 +1,4 @@
-# Reparte la clave (A/B/C/D) de un examen sin pistas de posición. Uso: python3 scripts/rebalance-key.py archivo.ts
+# OBSOLETO (dic 2026): evitaba repetir la letra anterior y eso daba una pista. Usa scripts/natural-key.py. Uso: python3 scripts/rebalance-key.py archivo.ts
 import re, random, sys
 STR = r'"(?:[^"\\]|\\.)*"'
 PAT = re.compile(r'q\("(?P<id>[^"]+)", (?P<prompt>undefined|' + STR + r'), \[(?P<opts>(?:' + STR + r'(?:, )?)+)\], "(?P<ans>[ABCD])"')

@@ -53,10 +53,35 @@ export interface ProgressState {
   /** ejercicios de Aprender completados: id → acertado */
   exercises: Record<string, boolean>;
   goal: Goal | null;
+  /** 1 = las letras elegidas ya siguen el orden de opciones de dic 2026 (ver key-migration). */
+  keyFix?: number;
 }
 
 const KEY = "toeic-prep:v1";
-const EMPTY: ProgressState = { attempts: [], mistakes: [], exercises: {}, goal: null };
+const EMPTY: ProgressState = { attempts: [], mistakes: [], exercises: {}, goal: null, keyFix: 1 };
+
+/** Las opciones de los exámenes cambiaron de lugar: la letra que elegiste se traduce a la nueva. */
+function normalize(raw: Partial<ProgressState>): ProgressState {
+  const next = { ...EMPTY, ...raw };
+  if (!raw.keyFix && raw.mistakes?.some((m) => m.chosen)) {
+    next.keyFix = 0;
+    void import("@/data/key-migration").then(({ KEY_MOVES }) =>
+      update((s) =>
+        s.keyFix
+          ? s
+          : {
+              ...s,
+              keyFix: 1,
+              mistakes: s.mistakes.map((m) => {
+                const move = KEY_MOVES[m.questionId];
+                return move && m.chosen ? { ...m, chosen: move["ABCD".indexOf(m.chosen)] ?? m.chosen } : m;
+              }),
+            }
+      )
+    );
+  }
+  return next;
+}
 
 let state: ProgressState = EMPTY;
 let loaded = false;
@@ -67,7 +92,7 @@ function load() {
   loaded = true;
   try {
     const raw = window.localStorage.getItem(KEY);
-    if (raw) state = { ...EMPTY, ...JSON.parse(raw) };
+    if (raw) state = normalize(JSON.parse(raw));
   } catch {
     state = EMPTY;
   }
@@ -119,7 +144,7 @@ export const progress = {
   },
   /** Reemplaza todo el estado (importar respaldo). */
   replace(next: ProgressState) {
-    update(() => next);
+    update(() => normalize(next));
   },
   addAttempt(attempt: Attempt, mistakes: Mistake[], correctIds: string[]) {
     activity.add(attempt.seconds ?? 0, 0);

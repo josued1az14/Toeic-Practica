@@ -56,7 +56,7 @@ const GUIDES: Record<number, { steps: Step[]; example: ReactNode }> = {
   },
   2: {
     steps: [
-      { icon: Ear, title: "Escucha la pregunta", text: "Concéntrate en la primera palabra: Where, When, Who, Why, ¿o es sí/no?" },
+      { icon: Ear, title: "Escucha el inicio", text: "Puede ser una pregunta (Where, When, Who, Why, sí/no), un comentario o una propuesta." },
       { icon: MessagesSquare, title: "Escucha 3 respuestas", text: "Nada está escrito. Ve descartando mientras escuchas." },
       { icon: CircleDot, title: "Elige la lógica", text: "La correcta puede ser indirecta, como \"Let me check\"." },
     ],
@@ -66,7 +66,7 @@ const GUIDES: Record<number, { steps: Step[]; example: ReactNode }> = {
         <ul className="divide-y divide-dashed">
           <Option letter="A" text="Yes, it is." why="Una pregunta con Where no se responde con sí o no." />
           <Option letter="B" text="In Conference Room B." ok why="Where pide un lugar." />
-          <Option letter="C" text="It was a long meeting." why="Repite la palabra meeting, pero no dice dónde." />
+          <Option letter="C" text="It was a long meeting." why="Repite la palabra meeting, pero no dice dónde. Repetir no es el problema: lo es no responder." />
         </ul>
       </>
     ),

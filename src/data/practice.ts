@@ -74,7 +74,7 @@ const baseParts: PracticePart[] = [
     part: 2,
     banner: "/images/banner-p2.svg",
     title: "Part 2 · Question-Response",
-    summary: "Escucha la pregunta y las tres respuestas. Nada está escrito.",
+    summary: "Escucha una pregunta, un comentario o una propuesta y elige la respuesta que mejor continúa la conversación. Nada está escrito.",
     tip: "Las tres primeras palabras deciden todo. Ante Where/When/Who/Why, descarta cualquier 'Yes/No'.",
     lesson: "part-2-pregunta-respuesta",
     exercises: [
@@ -166,7 +166,7 @@ const baseParts: PracticePart[] = [
       ex("pr5-12", "The manager ------- office is on the third floor is Mr. Lin.", ["who", "whom", "whose", "which"], 2, "La oficina DEL gerente → whose."),
       ex("pr5-13", "We need to hire someone ------- can speak Japanese.", ["which", "whose", "what", "who"], 3, "Persona + sujeto del verbo 'can speak' → who."),
       ex("pr5-14", "The company plans to ------- its operations to South America.", ["expand", "expect", "expose", "explain"], 0, "Expand = expandir. Las demás empiezan igual para confundir."),
-      ex("pr5-15", "If you ------- any problems, please call the help desk.", ["will have", "had", "having", "have"], 3, "If + presente (condicional real). Nunca 'will' después de 'if'."),
+      ex("pr5-15", "If you ------- any problems, please call the help desk.", ["will have", "had", "having", "have"], 3, "Condición posible + petición: después de 'if' usamos el presente y la petición va en imperativo (please call). Ojo: en 'Please check if the office will open tomorrow', 'if' introduce una pregunta indirecta (= whether) y ahí 'will' sí es correcto."),
     ],
   },
   {

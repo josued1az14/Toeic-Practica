@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CirclePlay, ListChecks, RotateCcw, Shuffle, Sparkles, Square, TriangleAlert } from "lucide-react";
+import Link from "next/link";
+import { CirclePlay, ListChecks, LogOut, RotateCcw, Shuffle, Sparkles, Square, TriangleAlert } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { DictionaryZone } from "@/components/dictionary-zone";
@@ -38,7 +39,9 @@ export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focus
   const state = useProgress();
   const sessions = useSessions();
   const session = sessions[part];
-  const [size, setSize] = useState<(typeof SIZES)[number]>(10);
+  const [size, setSize] = useState<number>(10);
+  const [confirmEnd, setConfirmEnd] = useState(false);
+  const [summary, setSummary] = useState<{ part: number; right: number; answered: number; total: number; missed: string[] } | null>(null);
   const [kind, setKind] = useState<Kind>("nuevas");
   const byId = useMemo(() => new Map(all.map((e) => [e.id, e])), [all]);
 
@@ -95,18 +98,43 @@ export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focus
                 {fixed.length > 0 && ` · ${fixed.length} corregidas en repaso`}
               </span>
             </p>
-            <Button
-              size="sm"
-              variant="ghost"
-              className="shrink-0"
-              onClick={() => {
-                practiceSessions.end(part);
-                onClearSkill();
-              }}
-            >
-              <Square /> Terminar
-            </Button>
+            {!finished && (
+              <Button size="sm" variant="ghost" className="shrink-0" onClick={() => setConfirmEnd(true)}>
+                <Square /> Finalizar sesión
+              </Button>
+            )}
           </div>
+          {confirmEnd && !finished && (
+            <div role="alertdialog" aria-label="Finalizar sesión" className="space-y-2 rounded-lg border bg-background p-3 text-sm">
+              <p>
+                {answered.length === 0
+                  ? `Aún no respondes ninguna de las ${items.length}.`
+                  : `Llevas ${answered.length} de ${items.length}. Tus respuestas ya están guardadas.`}{" "}
+                Si finalizas, verás el resumen y las que no respondiste quedan como nuevas.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  size="sm"
+                  onClick={() => {
+                    setSummary({ part, right: right.length, answered: answered.length, total: items.length, missed: missed.map((e) => e.id) });
+                    setConfirmEnd(false);
+                    practiceSessions.end(part);
+                    onClearSkill();
+                  }}
+                >
+                  Finalizar y ver resumen
+                </Button>
+                <Button size="sm" variant="outline" asChild>
+                  <Link href="/">
+                    <LogOut /> Salir y continuar luego
+                  </Link>
+                </Button>
+                <Button size="sm" variant="ghost" onClick={() => setConfirmEnd(false)}>
+                  Seguir respondiendo
+                </Button>
+              </div>
+            </div>
+          )}
           <div className="h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`Sesión: ${answered.length} de ${items.length} respondidas, ${right.length} correctas`}>
             <div className="h-full bg-primary transition-[width]" style={{ width: `${pct}%` }} />
           </div>
@@ -159,8 +187,30 @@ export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focus
     );
   }
 
+  const avail = counts[kind];
+  const max = SIZES[SIZES.length - 1];
+  const sizeOptions: number[] = avail === 0 || avail > max ? [...SIZES] : [...SIZES.filter((n) => n < avail), avail];
+  const effective = avail > 0 ? Math.min(size, avail) : size;
+  const shown = summary && summary.part === part ? summary : null;
+
   return (
     <section className="space-y-4 rounded-xl border p-4" aria-label="Nueva sesión de práctica">
+      {shown && (
+        <div role="status" className="space-y-2 rounded-lg border border-primary/40 bg-primary/5 p-3 text-sm">
+          <p className="font-semibold">
+            {shown.answered === 0
+              ? "Sesión finalizada sin respuestas."
+              : `Sesión finalizada: ${shown.right} de ${shown.answered} correctas${shown.answered < shown.total ? ` (respondiste ${shown.answered} de ${shown.total})` : ""}.`}
+          </p>
+          {shown.missed.length > 0 ? (
+            <Link href="/errores/" className="font-semibold text-primary underline underline-offset-4">
+              Repasar {shown.missed.length === 1 ? "la que fallaste" : `las ${shown.missed.length} que fallaste`} en Mis errores
+            </Link>
+          ) : (
+            shown.answered > 0 && <p className="text-muted-foreground">No tienes errores pendientes de esta sesión.</p>
+          )}
+        </div>
+      )}
       {skill && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/60 p-3 text-sm">
           <p>No quedan ejercicios de «{skill}» en esta parte.</p>
@@ -171,22 +221,30 @@ export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focus
       )}
       <div className="space-y-2">
         <p className="text-sm font-semibold">¿Cuántas preguntas?</p>
-        <div className="grid grid-cols-4 gap-2">
-          {SIZES.map((n) => (
-            <button
-              key={n}
-              type="button"
-              aria-pressed={size === n}
-              onClick={() => setSize(n)}
-              className={cn(
-                "rounded-lg border py-2 text-sm font-semibold tabular-nums transition-colors hover:bg-accent",
-                size === n && "border-primary bg-primary text-primary-foreground hover:bg-primary"
-              )}
-            >
-              {n}
-            </button>
-          ))}
+        <div className="flex flex-wrap gap-2">
+          {sizeOptions.map((n) => {
+            const all = n === avail && !(SIZES as readonly number[]).includes(n);
+            return (
+              <button
+                key={n}
+                type="button"
+                aria-pressed={effective === n}
+                onClick={() => setSize(n)}
+                className={cn(
+                  "min-w-14 rounded-lg border px-3 py-2 text-sm font-semibold tabular-nums transition-colors hover:bg-accent",
+                  effective === n && "border-primary bg-primary text-primary-foreground hover:bg-primary"
+                )}
+              >
+                {all ? `Todas las disponibles (${n})` : n}
+              </button>
+            );
+          })}
         </div>
+        {avail > 0 && avail < max && (
+          <p className="text-xs text-muted-foreground">
+            Solo quedan {avail} {kind} en {levelLabel === "todos los niveles" ? "esta parte" : "este nivel"}.
+          </p>
+        )}
       </div>
       <div className="space-y-2">
         <p className="text-sm font-semibold">¿Cuáles?</p>
@@ -212,8 +270,8 @@ export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focus
           ))}
         </div>
       </div>
-      <Button size="lg" className="w-full sm:w-auto" disabled={counts[kind] === 0} onClick={() => start(kind, size)}>
-        <CirclePlay /> Empezar {Math.min(size, counts[kind])} {kind}
+      <Button size="lg" className="w-full sm:w-auto" disabled={counts[kind] === 0} onClick={() => { setSummary(null); start(kind, effective); }}>
+        <CirclePlay /> Empezar {Math.min(effective, counts[kind])} {kind}
       </Button>
       {counts[kind] === 0 && (
         <p className="text-sm text-muted-foreground">

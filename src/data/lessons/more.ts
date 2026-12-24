@@ -51,7 +51,7 @@ export const moreGrammarLessons: Lesson[] = [
     slug: "gerundio-infinitivo",
     category: "gramatica",
     title: "Gerundio (-ing) o infinitivo (to + verbo)",
-    summary: "Algunos verbos piden -ing, otros to + verbo, y después de una preposición siempre va -ing.",
+    summary: "Algunos verbos piden -ing, otros to + verbo, y después de una preposición una acción va en -ing.",
     parts: [5, 6],
     blocks: [
       {
@@ -61,12 +61,12 @@ export const moreGrammarLessons: Lesson[] = [
           ["avoid, consider, suggest, recommend, finish, enjoy, mind, keep", "agree, decide, plan, hope, offer, refuse, need, want, expect, afford", "begin, start, continue, prefer, like"],
         ],
       },
-      { type: "h", text: "Reglas que siempre funcionan" },
+      { type: "h", text: "Reglas clave" },
       {
         type: "list",
         items: [
-          "**Preposición + -ing**: before signing, after reviewing, by using, without asking, interested in joining.",
-          "**Look forward to + -ing** (aquí 'to' es preposición): *We look forward to meeting you.*",
+          "**Después de una preposición** puede ir un sustantivo (*after lunch*), un pronombre (*after him*) o una acción en -ing (*after eating*). Si es una acción, va en -ing: before signing, by using, without asking, interested in joining.",
+          "**Look forward to + -ing** (aquí 'to' es preposición): compara *We look forward to meeting you* con *We plan to meet you*.",
           "**Propósito** (para…): to + verbo → *She called to confirm the order.* También **in order to**.",
           "**Be used to + -ing** (estar acostumbrado) vs. **used to + verbo** (solía).",
         ],
@@ -76,7 +76,7 @@ export const moreGrammarLessons: Lesson[] = [
         sentence: "The committee is considering ------- the deadline by one week.",
         options: ["extend", "to extend", "extending", "extended"],
         answer: "extending",
-        steps: ["El verbo principal es 'consider'.", "Consider siempre va con -ing.", "Respuesta: extending."],
+        steps: ["El verbo principal es 'consider' y aquí significa evaluar una acción.", "Si la acción va justo después de consider, usamos -ing.", "Respuesta: extending. Ojo: consider también va con una cosa (We considered the proposal) o con un juicio (We consider the plan risky)."],
       },
     ],
     exercises: [

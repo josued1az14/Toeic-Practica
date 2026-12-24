@@ -26,6 +26,9 @@ export function HomeNext() {
           <p className="text-muted-foreground">
             Empieza con el diagnóstico: 50 preguntas de las 7 partes en unos 35 minutos. Al terminar sabrás qué practicar primero.
           </p>
+          <p className="text-sm text-muted-foreground">
+            ¿Tienes 15 min? Haz Listening hoy y deja Reading para otro día: tu avance se guarda.
+          </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <Button asChild size="lg">

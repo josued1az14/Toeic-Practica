@@ -9,6 +9,7 @@ import { accentPairs, connected, dictation, minimalPairs, numbers, shadowing, ty
 import { activity } from "@/lib/activity";
 import { progress } from "@/lib/progress";
 import { recordedAccent } from "@/lib/tts-voices";
+import { useSessionState } from "@/lib/session-state";
 import { playScript, stopSpeech } from "@/lib/speech";
 import type { Speaker } from "@/lib/types";
 import { cn } from "@/lib/utils";
@@ -71,40 +72,45 @@ function Progress({ index, total, missed }: { index: number; total: number; miss
   );
 }
 
+type DictState = { q: string[]; i: number; typed: string; checked: boolean; missed: string[] };
+const ALL_DICT = dictation.map((d) => d.id);
+const byId = new Map(dictation.map((d) => [d.id, d]));
+
 function Dictation({ rate }: { rate: number }) {
-  const [queue, setQueue] = useState<DictationItem[]>(dictation);
-  const [index, setIndex] = useState(0);
-  const [typed, setTyped] = useState("");
-  const [result, setResult] = useState<ReturnType<typeof compare> | null>(null);
-  const [missed, setMissed] = useState<DictationItem[]>([]);
+  const [st, setSt, ready] = useSessionState<DictState>("lab-dictado", { q: ALL_DICT, i: 0, typed: "", checked: false, missed: [] });
   const timer = useTimer();
-  const item = queue[index];
+  const queue = st.q.map((id) => byId.get(id)).filter((d): d is DictationItem => !!d);
+  const item = queue[st.i];
+  const result = item && st.checked ? compare(item.text, st.typed) : null;
+  const restart = () => {
+    setSt({ q: ALL_DICT, i: 0, typed: "", checked: false, missed: [] });
+    timer.reset();
+  };
 
   useEffect(() => () => stopSpeech(), []);
+
+  if (!ready) return <div className="h-40" aria-hidden />;
 
   if (!item) {
     return (
       <div className="space-y-4 py-6">
         <p className="font-display text-xl font-bold">Terminaste esta ronda.</p>
-        {missed.length ? (
-          <Button
-            onClick={() => {
-              setQueue(missed);
-              setMissed([]);
-              setIndex(0);
-              timer.reset();
-            }}
-          >
-            <RotateCcw /> Repetir las {missed.length} que no salieron completas
-          </Button>
+        {st.missed.length ? (
+          <div className="flex flex-wrap gap-2">
+            <Button
+              onClick={() => {
+                setSt({ q: st.missed, i: 0, typed: "", checked: false, missed: [] });
+                timer.reset();
+              }}
+            >
+              <RotateCcw /> Repetir las {st.missed.length} que no salieron completas
+            </Button>
+            <Button variant="outline" onClick={restart}>
+              Empezar de nuevo
+            </Button>
+          </div>
         ) : (
-          <Button
-            variant="outline"
-            onClick={() => {
-              setQueue(dictation);
-              setIndex(0);
-            }}
-          >
+          <Button variant="outline" onClick={restart}>
             Empezar de nuevo
           </Button>
         )}
@@ -114,7 +120,14 @@ function Dictation({ rate }: { rate: number }) {
 
   return (
     <div className="space-y-4">
-      <Progress index={index} total={queue.length} missed={missed.length} />
+      <div className="flex items-center justify-between gap-3">
+        <Progress index={st.i} total={queue.length} missed={st.missed.length} />
+        {(st.i > 0 || st.typed) && (
+          <Button size="sm" variant="ghost" onClick={restart}>
+            <RotateCcw /> Reiniciar dictado
+          </Button>
+        )}
+      </div>
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={() => play(item.speaker, item.text, rate)}>
           <Volume2 /> Escuchar
@@ -126,8 +139,11 @@ function Dictation({ rate }: { rate: number }) {
       <label className="block space-y-1.5">
         <span className="text-sm font-semibold">Escribe la frase completa (los números, con letras)</span>
         <textarea
-          value={typed}
-          onChange={(e) => setTyped(e.target.value)}
+          value={st.typed}
+          onChange={(e) => {
+            const typed = e.target.value;
+            setSt((s) => ({ ...s, typed }));
+          }}
           rows={3}
           disabled={!!result}
           className="w-full rounded-lg border bg-background p-3 text-base outline-none focus-visible:ring-2 focus-visible:ring-ring"
@@ -145,10 +161,14 @@ function Dictation({ rate }: { rate: number }) {
               </span>
             ))}
           </p>
-          <p className="text-sm text-muted-foreground">
-            {Math.round(result.score * 100)} % de las palabras. Las subrayadas son las que faltaron: escucha otra vez y fíjate
-            en cómo se unen con la palabra anterior.
-          </p>
+          {result.score >= 1 ? (
+            <p className="text-sm font-semibold text-success">¡Todas las palabras correctas! Pasa al siguiente dictado.</p>
+          ) : (
+            <p className="text-sm text-muted-foreground">
+              {Math.round(result.score * 100)} % de las palabras. Las subrayadas son las que faltaron: escucha otra vez y fíjate
+              en cómo se unen con la palabra anterior.
+            </p>
+          )}
           {item.tip && (
             <p className="text-sm">
               <strong>Pronunciación:</strong> {item.tip}
@@ -156,10 +176,13 @@ function Dictation({ rate }: { rate: number }) {
           )}
           <Button
             onClick={() => {
-              if (result.score < 1) setMissed((m) => [...m, item]);
-              setIndex((i) => i + 1);
-              setTyped("");
-              setResult(null);
+              setSt((s) => ({
+                ...s,
+                i: s.i + 1,
+                typed: "",
+                checked: false,
+                missed: result.score < 1 ? [...s.missed, item.id] : s.missed,
+              }));
               timer.reset();
             }}
           >
@@ -169,10 +192,10 @@ function Dictation({ rate }: { rate: number }) {
       ) : (
         <Button
           variant="outline"
-          disabled={!typed.trim()}
+          disabled={!st.typed.trim()}
           onClick={() => {
-            const r = compare(item.text, typed);
-            setResult(r);
+            const r = compare(item.text, st.typed);
+            setSt((s) => ({ ...s, checked: true }));
             timer.log();
             // Va a «Mis errores» si faltó más de una palabra de cada diez
             progress.markResult(item.id, r.score >= 0.9);
@@ -185,33 +208,34 @@ function Dictation({ rate }: { rate: number }) {
   );
 }
 
-function ChoiceDrill({ items, rate }: { items: ChoiceItem[]; rate: number }) {
-  const [queue, setQueue] = useState(items);
-  const [index, setIndex] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
-  const [missed, setMissed] = useState<ChoiceItem[]>([]);
-  const [correct, setCorrect] = useState(0);
+type DrillState = { q: string[]; i: number; picked: number | null; missed: string[]; correct: number };
+
+function ChoiceDrill({ items, rate, name }: { items: ChoiceItem[]; rate: number; name: string }) {
+  const all = items.map((x) => x.id);
+  const map = new Map(items.map((x) => [x.id, x]));
+  const [st, setSt, ready] = useSessionState<DrillState>(`lab-${name}`, { q: all, i: 0, picked: null, missed: [], correct: 0 });
   const timer = useTimer();
-  const item = queue[index];
+  const queue = st.q.map((id) => map.get(id)).filter((x): x is ChoiceItem => !!x);
+  const item = queue[st.i];
+  const picked = st.picked;
 
   useEffect(() => () => stopSpeech(), []);
+
+  if (!ready) return <div className="h-40" aria-hidden />;
 
   if (!item) {
     return (
       <div className="space-y-4 py-6">
         <p className="font-display text-xl font-bold">
-          {correct} de {queue.length} correctas.
+          {st.correct} de {queue.length} correctas.
         </p>
         <Button
           onClick={() => {
-            setQueue(missed.length ? missed : items);
-            setMissed([]);
-            setIndex(0);
-            setCorrect(0);
+            setSt({ q: st.missed.length ? st.missed : all, i: 0, picked: null, missed: [], correct: 0 });
             timer.reset();
           }}
         >
-          <RotateCcw /> {missed.length ? `Repetir las ${missed.length} falladas` : "Empezar de nuevo"}
+          <RotateCcw /> {st.missed.length ? `Repetir las ${st.missed.length} falladas` : "Empezar de nuevo"}
         </Button>
       </div>
     );
@@ -219,7 +243,7 @@ function ChoiceDrill({ items, rate }: { items: ChoiceItem[]; rate: number }) {
 
   return (
     <div className="space-y-4">
-      <Progress index={index} total={queue.length} missed={missed.length} />
+      <Progress index={st.i} total={queue.length} missed={st.missed.length} />
       <div className="flex flex-wrap items-center gap-3">
         <Button onClick={() => play(item.speaker, item.text, rate)}>
           <Volume2 /> Escuchar
@@ -237,11 +261,10 @@ function ChoiceDrill({ items, rate }: { items: ChoiceItem[]; rate: number }) {
                 type="button"
                 disabled={picked !== null}
                 onClick={() => {
-                  setPicked(k);
+                  const ok = k === item.answer;
+                  setSt((s) => ({ ...s, picked: k, correct: s.correct + (ok ? 1 : 0), missed: ok ? s.missed : [...s.missed, item.id] }));
                   timer.log();
-                  progress.markResult(item.id, k === item.answer);
-                  if (k === item.answer) setCorrect((c) => c + 1);
-                  else setMissed((m) => [...m, item]);
+                  progress.markResult(item.id, ok);
                 }}
                 className={cn(
                   "flex items-center justify-between rounded-lg border px-4 py-3 text-left font-semibold transition-colors",
@@ -266,8 +289,7 @@ function ChoiceDrill({ items, rate }: { items: ChoiceItem[]; rate: number }) {
           </p>
           <Button
             onClick={() => {
-              setIndex((i) => i + 1);
-              setPicked(null);
+              setSt((s) => ({ ...s, i: s.i + 1, picked: null }));
               timer.reset();
             }}
           >
@@ -485,6 +507,7 @@ function Accents({ rate }: { rate: number }) {
 
 export function ListeningLab() {
   const [rate, setRate] = useState(0.95);
+  const [tab, setTab] = useSessionState("lab-tab", "dictado");
   return (
     <div className="space-y-6">
       <div role="radiogroup" aria-label="Velocidad del audio" className="flex w-fit gap-1 rounded-lg border p-1">
@@ -501,7 +524,7 @@ export function ListeningLab() {
           </button>
         ))}
       </div>
-      <Tabs defaultValue="dictado" className="gap-5">
+      <Tabs value={tab} onValueChange={(v) => { stopSpeech(); setTab(v); }} className="gap-5">
         <TabsList className="grid h-auto w-full grid-cols-3 sm:grid-cols-6">
           <TabsTrigger value="dictado" className="px-1 text-xs sm:text-sm">Dictado</TabsTrigger>
           <TabsTrigger value="numeros" className="px-1 text-xs sm:text-sm">Números</TabsTrigger>
@@ -510,22 +533,22 @@ export function ListeningLab() {
           <TabsTrigger value="shadowing" className="px-1 text-xs sm:text-sm">Shadowing</TabsTrigger>
           <TabsTrigger value="acentos" className="px-1 text-xs sm:text-sm">Acentos</TabsTrigger>
         </TabsList>
-        <TabsContent value="dictado">
+        <TabsContent forceMount className="data-[state=inactive]:hidden" value="dictado">
           <Dictation rate={rate} />
         </TabsContent>
-        <TabsContent value="numeros">
-          <ChoiceDrill items={numbers} rate={rate} />
+        <TabsContent forceMount className="data-[state=inactive]:hidden" value="numeros">
+          <ChoiceDrill name="numeros" items={numbers} rate={rate} />
         </TabsContent>
-        <TabsContent value="pares">
-          <ChoiceDrill items={minimalPairs} rate={rate} />
+        <TabsContent forceMount className="data-[state=inactive]:hidden" value="pares">
+          <ChoiceDrill name="pares" items={minimalPairs} rate={rate} />
         </TabsContent>
-        <TabsContent value="enlazada">
-          <ChoiceDrill items={connected} rate={rate} />
+        <TabsContent forceMount className="data-[state=inactive]:hidden" value="enlazada">
+          <ChoiceDrill name="enlazada" items={connected} rate={rate} />
         </TabsContent>
-        <TabsContent value="shadowing">
+        <TabsContent forceMount className="data-[state=inactive]:hidden" value="shadowing">
           <Shadowing rate={rate} />
         </TabsContent>
-        <TabsContent value="acentos">
+        <TabsContent forceMount className="data-[state=inactive]:hidden" value="acentos">
           <Accents rate={rate} />
         </TabsContent>
       </Tabs>

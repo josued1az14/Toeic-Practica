@@ -58,10 +58,10 @@ export const grammarLessons: Lesson[] = [
     slug: "tiempos-verbales",
     category: "gramatica",
     title: "Tiempos verbales: resumen y pistas",
-    summary: "Repaso rápido de los 12 tiempos: la palabra pista de la oración casi siempre decide el tiempo correcto.",
+    summary: "Repaso rápido de los tiempos: primero decide si el período terminó; las palabras pista te ayudan a confirmarlo.",
     parts: [5, 6],
     blocks: [
-      { type: "p", text: "En el TOEIC el tiempo verbal casi siempre se decide por una **palabra pista** en la oración." },
+      { type: "p", text: "Primero decide si el período **terminó o sigue**. *I worked there for five years* presenta una etapa cerrada; *I've worked here for five years* suele indicar que sigues ahí. La duración es la misma. Después usa las **palabras pista** de la oración para confirmarlo." },
       {
         type: "table",
         headers: ["Pista", "Tiempo", "Ejemplo"],
@@ -77,7 +77,7 @@ export const grammarLessons: Lesson[] = [
       },
       {
         type: "warning",
-        text: "**Oraciones con when, if, before, after, as soon as que hablan del futuro usan PRESENTE**, no will: *Call me when the package **arrives*** (no 'will arrive').",
+        text: "**Oraciones con when, if, before, after, as soon as que hablan del futuro usan PRESENTE**, no will: *Call me when the package **arrives*** (no 'will arrive'). Excepción: si *if* significa «si acaso» en una pregunta indirecta, sí va will: *I don't know if the office **will open***.",
       },
       {
         type: "example",

@@ -1,5 +1,6 @@
 "use client";
 
+import { KEY_MOVES } from "@/data/key-migration";
 import type { Choice } from "./types";
 
 /**
@@ -33,7 +34,12 @@ export interface SavedSession {
   interrupted?: boolean;
   /** Ya se entregó: evita dobles entregas. */
   submitted?: boolean;
+  /** 1 = respuestas con el orden de opciones de dic 2026. */
+  keyFix?: number;
 }
+
+const fix = (answers: Record<string, Choice>) =>
+  Object.fromEntries(Object.entries(answers).map(([id, c]) => [id, (KEY_MOVES[id]?.["ABCD".indexOf(c)] as Choice | undefined) ?? c]));
 
 const KEY = "toeic-prep:session";
 
@@ -41,14 +47,16 @@ export const examSession = {
   load(): SavedSession | null {
     try {
       const s = JSON.parse(window.localStorage.getItem(KEY) ?? "null") as SavedSession | null;
-      return s && !s.submitted ? s : null;
+      if (!s || s.submitted) return null;
+      if (!s.keyFix) return { ...s, keyFix: 1, answers: fix(s.answers), done: s.done.map((d) => ({ ...d, answers: fix(d.answers) })) };
+      return s;
     } catch {
       return null;
     }
   },
   save(s: SavedSession) {
     try {
-      window.localStorage.setItem(KEY, JSON.stringify(s));
+      window.localStorage.setItem(KEY, JSON.stringify({ ...s, keyFix: 1 }));
     } catch {
       /* sin almacenamiento: el intento sigue en memoria */
     }
