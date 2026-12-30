@@ -6,6 +6,7 @@ import Link from "next/link";
 import { RotateCcw, TriangleAlert } from "lucide-react";
 
 import { QuestionBlock } from "@/components/exam/question-block";
+import { ScoreHero } from "@/components/exam/score-hero";
 import { Transcript } from "@/components/exam/transcript";
 import { PassageView } from "@/components/passage-view";
 import { Button } from "@/components/ui/button";
@@ -154,16 +155,18 @@ export function ExamResults({ sections, mode, sessionId, repeat, interrupted, on
         </p>
       )}
 
-      {both && totalScore !== null && (
-        <div className="rounded-xl border-2 border-primary bg-card p-5">
-          <p className="text-sm text-muted-foreground">Puntaje total estimado (Listening + Reading)</p>
-          <p className="font-display text-5xl font-extrabold tabular-nums">
-            {totalScore}
-            <span className="text-xl font-semibold text-muted-foreground"> / 990</span>
-          </p>
-          <p className="mt-1 text-sm">Referencia orientativa del total: {levelFor(totalScore).name}. El nivel MCER se da por habilidad, abajo.</p>
-        </div>
-      )}
+      <ScoreHero
+        score={totalScore ?? data[0].sum.estimated}
+        max={both ? 990 : 495}
+        label={both ? "Puntaje total estimado" : `${data[0].test.section === "listening" ? "Listening" : "Reading"}, puntaje estimado`}
+        note={
+          totalScore !== null
+            ? `Referencia orientativa: ${levelFor(totalScore).name}. El nivel MCER se da por habilidad, abajo.`
+            : `Nivel MCER orientativo: ${cefrForSection(data[0].test.section, data[0].sum.estimated).label}.`
+        }
+        sessionId={sessionId}
+        repeat={repeat}
+      />
 
       <div className={cn("grid gap-4", both && "lg:grid-cols-2")}>
         {data.map(({ test, done, sum }) => {
@@ -171,16 +174,18 @@ export function ExamResults({ sections, mode, sessionId, repeat, interrupted, on
           return (
             <Card key={test.id}>
               <CardContent className="space-y-5">
-                <div className="flex flex-wrap items-end justify-between gap-3">
-                  <div>
-                    <p className="text-sm text-muted-foreground">{test.section === "listening" ? "Listening" : "Reading"} · estimación no oficial</p>
-                    <p className="font-display text-4xl font-extrabold text-primary tabular-nums">
-                      {sum.estimated}
-                      <span className="text-lg font-semibold text-muted-foreground"> / 495</span>
-                    </p>
+                {both && (
+                  <div className="flex flex-wrap items-end justify-between gap-3">
+                    <div>
+                      <p className="text-sm text-muted-foreground">{test.section === "listening" ? "Listening" : "Reading"} · estimación no oficial</p>
+                      <p className="font-display text-4xl font-extrabold text-primary tabular-nums">
+                        {sum.estimated}
+                        <span className="text-lg font-semibold text-muted-foreground"> / 495</span>
+                      </p>
+                    </div>
+                    <p className="rounded-md bg-secondary px-2.5 py-1 text-sm font-semibold">MCER: {cefr.label}</p>
                   </div>
-                  <p className="rounded-md bg-secondary px-2.5 py-1 text-sm font-semibold">MCER: {cefr.label}</p>
-                </div>
+                )}
                 <dl className="grid grid-cols-4 gap-2 text-center">
                   {[
                     ["Aciertos", `${sum.correct}/${sum.total}`],
