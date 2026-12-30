@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { CircleCheck, RotateCcw, CircleX } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
@@ -29,10 +29,14 @@ export interface ExerciseItemProps {
   bare?: boolean;
   /** El intento de aquí falló, pero después se acertó en «Mis errores». */
   fixedLater?: boolean;
+  /** Responder con el teclado (A–D o 1–4) cuando solo hay una pregunta en pantalla. */
+  hotkeys?: boolean;
 }
 
-export function ExerciseItem({ ex, index, initialChosen = null, onAnswer, onReset, after, bare, fixedLater }: ExerciseItemProps) {
+export function ExerciseItem({ ex, index, initialChosen = null, onAnswer, onReset, after, bare, fixedLater, hotkeys }: ExerciseItemProps) {
   const [chosen, setChosen] = useState<number | null>(initialChosen);
+  // Solo se anima lo que acabas de tocar, no lo que ya estaba respondido
+  const [touched, setTouched] = useState(false);
   const done = chosen !== null;
   const correct = chosen === ex.answer;
   const lines = useMemo(() => (ex.audio ? exerciseLines(ex.audio) : null), [ex.audio]);
@@ -40,9 +44,23 @@ export function ExerciseItem({ ex, index, initialChosen = null, onAnswer, onRese
   function choose(i: number) {
     if (done) return;
     setChosen(i);
+    setTouched(true);
+    navigator.vibrate?.(i === ex.answer ? 12 : [20, 40, 20]);
     progress.markExercise(ex.id, i === ex.answer);
     onAnswer?.(i, i === ex.answer);
   }
+
+  useEffect(() => {
+    if (!hotkeys || done) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || (e.target as HTMLElement).closest("input, textarea, select")) return;
+      const k = e.key.toLowerCase();
+      const i = k.length === 1 ? Math.max("abcd".indexOf(k), "1234".indexOf(k)) : -1;
+      if (i >= 0 && i < ex.options.length) choose(i);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
 
   const body = (
     <>
@@ -88,7 +106,11 @@ export function ExerciseItem({ ex, index, initialChosen = null, onAnswer, onRese
                       state === "correct" || state === "answer" ? "border-success bg-success/8" : state === "wrong" ? "border-destructive bg-destructive/8" : ""
                     )}
                   >
-                    <Bubble letter={lettersOnly ? o : LETTERS[i]} state={state} />
+                    <Bubble
+                      letter={lettersOnly ? o : LETTERS[i]}
+                      state={state}
+                      className={touched && i === chosen ? (state === "correct" ? "bubble-pop" : state === "wrong" ? "bubble-shake" : undefined) : undefined}
+                    />
                     {!lettersOnly && <span className="flex-1">{o}</span>}
                   </button>
                 );

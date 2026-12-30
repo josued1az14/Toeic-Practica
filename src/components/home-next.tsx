@@ -15,7 +15,8 @@ export function HomeNext() {
   const sessions = useSessions();
   const [minutes] = useStored<number>(MINUTES_KEY, 45);
   const [done] = useStored<Record<string, boolean>>(DONE_KEY, {});
-  const isNew = state.attempts.length === 0 && Object.keys(state.exercises).length === 0;
+  // La pregunta del día no cuenta como haber empezado
+  const isNew = state.attempts.length === 0 && Object.keys(state.exercises).length < 5;
   const pending = pendingMistakeIds(state).size;
 
   if (isNew) {

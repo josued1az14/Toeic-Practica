@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import Link from "next/link";
-import { CirclePlay, ListChecks, LogOut, RotateCcw, Shuffle, Sparkles, Square, TriangleAlert } from "lucide-react";
+import { ArrowLeft, ArrowRight, CirclePlay, ListChecks, LogOut, RotateCcw, Shuffle, Sparkles, Square, TriangleAlert } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { DictionaryZone } from "@/components/dictionary-zone";
@@ -35,6 +35,36 @@ interface Props {
   onClearSkill: () => void;
 }
 
+/** Resultado de la sesión en un anillo. */
+function ScoreRing({ value, total }: { value: number; total: number }) {
+  const len = 2 * Math.PI * 42;
+  const f = total ? value / total : 0;
+  return (
+    <div className="relative size-24 shrink-0" aria-hidden>
+      <svg viewBox="0 0 100 100" className="size-full -rotate-90">
+        <circle cx="50" cy="50" r="42" fill="none" strokeWidth="11" className="stroke-muted" />
+        {value > 0 && (
+          <circle
+            cx="50"
+            cy="50"
+            r="42"
+            fill="none"
+            strokeWidth="11"
+            strokeLinecap="round"
+            className="ring-draw stroke-primary"
+            strokeDasharray={len}
+            strokeDashoffset={len * (1 - f)}
+            style={{ "--ring-len": len } as CSSProperties}
+          />
+        )}
+      </svg>
+      <span className="absolute inset-0 grid place-items-center font-display text-2xl font-extrabold tabular-nums">
+        {Math.round(f * 100)}%
+      </span>
+    </div>
+  );
+}
+
 export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focusId, onClearSkill }: Props) {
   const state = useProgress();
   const sessions = useSessions();
@@ -43,6 +73,15 @@ export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focus
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [summary, setSummary] = useState<{ part: number; right: number; answered: number; total: number; missed: string[] } | null>(null);
   const [kind, setKind] = useState<Kind>("nuevas");
+  const [cur, setCur] = useState<{ sid: string; i: number } | null>(null);
+  const top = useRef<HTMLElement>(null);
+  const strip = useRef<HTMLOListElement>(null);
+  // La burbuja de la pregunta actual siempre a la vista en la hoja de respuestas
+  useEffect(() => {
+    const el = strip.current;
+    const now = el?.querySelector<HTMLElement>("[aria-current]");
+    if (el && now) el.scrollLeft = now.offsetLeft - el.offsetLeft - el.clientWidth / 2;
+  }, [cur, session?.id]);
   const byId = useMemo(() => new Map(all.map((e) => [e.id, e])), [all]);
 
   const fresh = pool.filter((e) => !(e.id in state.exercises));
@@ -84,17 +123,40 @@ export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focus
     const fixed = answered.filter((e) => session.answers[e.id] !== e.answer && isFixed(e));
     const missed = answered.filter((e) => session.answers[e.id] !== e.answer && !isFixed(e));
     const finished = items.length > 0 && answered.length === items.length;
+    // Una pregunta a la vez: al entrar, la primera sin responder; al final, el resultado
+    const firstOpen = items.findIndex((e) => !(e.id in session.answers));
+    const i = cur?.sid === session.id ? cur.i : firstOpen === -1 ? items.length : firstOpen;
+    const showResult = i >= items.length;
+    const ex = items[i];
+    const go = (k: number) => {
+      setCur({ sid: session.id, i: k });
+      top.current?.scrollIntoView({ block: "start" });
+    };
+    // Siguiente sin responder después de esta; si no hay, la primera que saltaste; si ya están todas, el resultado
+    const later = items.findIndex((e, k) => k > i && !(e.id in session.answers));
+    const skipped = items.findIndex((e, k) => k !== i && !(e.id in session.answers));
+    const nextIndex = later !== -1 ? later : skipped !== -1 ? skipped : finished ? items.length : i;
+    // Racha de aciertos: la actual (hasta esta pregunta) y la mejor de la sesión
+    let run = 0;
+    let best = 0;
+    items.forEach((e, k) => {
+      if (showResult || k <= i) {
+        if (session.answers[e.id] === e.answer) run++;
+        else if (e.id in session.answers) run = 0;
+        best = Math.max(best, run);
+      }
+    });
     const pct = items.length ? Math.round((answered.length / items.length) * 100) : 0;
 
     return (
-      <section className="space-y-4" aria-label="Sesión de práctica">
-        <p className="text-xs text-muted-foreground">Tus respuestas se guardan: puedes salir y volver a esta sesión cuando quieras.</p>
+      <section ref={top} className="scroll-mt-16 space-y-4" aria-label="Sesión de práctica">
         <div className="sticky top-14 z-10 space-y-2 rounded-xl border bg-card/95 px-3 py-2 backdrop-blur">
           <div className="flex items-center justify-between gap-2">
             <p className="min-w-0 text-sm leading-tight">
               <strong className="block truncate">{session.label}</strong>
               <span className="text-xs text-muted-foreground tabular-nums">
-                {answered.length}/{items.length} respondidas · {right.length} correctas
+                {showResult ? `${right.length} de ${items.length} correctas` : `Pregunta ${i + 1} de ${items.length}`}
+                {!showResult && run >= 3 && <strong className="text-success"> · {run} seguidas</strong>}
                 {fixed.length > 0 && ` · ${fixed.length} corregidas en repaso`}
               </span>
             </p>
@@ -135,32 +197,80 @@ export function PracticeSessionPanel({ part, pool, all, levelLabel, skill, focus
               </div>
             </div>
           )}
-          <div className="h-1.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`Sesión: ${answered.length} de ${items.length} respondidas, ${right.length} correctas`}>
-            <div className="h-full bg-primary transition-[width]" style={{ width: `${pct}%` }} />
+          <ol ref={strip} className="-mx-1 flex gap-1.5 overflow-x-auto px-1 py-1 [scrollbar-width:none]" aria-label="Hoja de respuestas de la sesión">
+            {items.map((e, k) => {
+              const a = session.answers[e.id];
+              const ok = a === e.answer;
+              return (
+                <li key={e.id}>
+                  <button
+                    type="button"
+                    onClick={() => go(k)}
+                    aria-current={!showResult && k === i ? "step" : undefined}
+                    aria-label={`Pregunta ${k + 1}: ${a === undefined ? "sin responder" : ok ? "correcta" : "incorrecta"}`}
+                    className={cn(
+                      "grid size-8 shrink-0 place-items-center rounded-full border-[1.5px] font-display text-xs font-bold tabular-nums transition-colors",
+                      a === undefined ? "border-foreground/35 text-foreground/70" : ok ? "border-success bg-success text-white dark:text-background" : "border-destructive bg-destructive text-white dark:text-background",
+                      !showResult && k === i && "ring-2 ring-[var(--highlight)] ring-offset-2 ring-offset-card"
+                    )}
+                  >
+                    {k + 1}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+          <div className="sr-only" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100} aria-label={`Sesión: ${answered.length} de ${items.length} respondidas, ${right.length} correctas`}>
+            {pct} %
           </div>
         </div>
 
-        <DictionaryZone>
-        <div className="space-y-4">
-        {items.map((ex, i) => (
-          <ExerciseItem
-            key={`${session.id}-${ex.id}`}
-            ex={ex}
-            index={i}
-            initialChosen={session.answers[ex.id] ?? null}
-            onAnswer={(choice) => practiceSessions.answer(part, ex.id, choice)}
-            onReset={() => practiceSessions.clearAnswer(part, ex.id)}
-            fixedLater={ex.id in session.answers && isFixed(ex)}
-          />
-        ))}
-        </div>
-        </DictionaryZone>
+        {!showResult && ex && (
+          <DictionaryZone>
+            <ExerciseItem
+              key={`${session.id}-${ex.id}`}
+              ex={ex}
+              index={i}
+              hotkeys
+              initialChosen={session.answers[ex.id] ?? null}
+              onAnswer={(choice) => {
+                setCur({ sid: session.id, i });
+                practiceSessions.answer(part, ex.id, choice);
+              }}
+              onReset={() => {
+                setCur({ sid: session.id, i });
+                practiceSessions.clearAnswer(part, ex.id);
+              }}
+              fixedLater={ex.id in session.answers && isFixed(ex)}
+            />
+          </DictionaryZone>
+        )}
 
-        {finished && (
-          <div className="space-y-3 rounded-xl border border-primary/40 bg-primary/5 p-4" role="status">
-            <p className="text-lg font-bold">
-              Terminaste: {right.length} de {items.length} correctas.
-            </p>
+        {!showResult && ex && (
+          <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-10 flex gap-2 rounded-xl border bg-card/95 p-2 backdrop-blur lg:bottom-4">
+            <Button size="lg" variant="outline" disabled={i === 0} onClick={() => go(i - 1)} aria-label="Pregunta anterior">
+              <ArrowLeft />
+            </Button>
+            <Button size="lg" className="flex-1" variant={ex.id in session.answers ? "default" : "outline"} onClick={() => go(nextIndex)}>
+              {finished ? "Ver resultado" : ex.id in session.answers ? "Siguiente" : "Saltar por ahora"} <ArrowRight />
+            </Button>
+          </div>
+        )}
+
+        {showResult && (
+          <div className="space-y-5 rounded-xl border bg-card p-5" role="status">
+            <div className="flex items-center gap-5">
+              <ScoreRing value={right.length} total={items.length} />
+              <div className="min-w-0 space-y-1">
+                <p className="font-display text-2xl leading-tight font-extrabold">
+                  {right.length === items.length ? "¡Todas correctas!" : right.length / items.length >= 0.8 ? "Muy buen resultado" : right.length / items.length >= 0.5 ? "Vas avanzando" : "A repasar esto"}
+                </p>
+                <p className="text-sm text-muted-foreground">
+                  {right.length} de {items.length} correctas
+                  {best >= 3 && `, con ${best} seguidas`}. Toca un número para volver a esa pregunta.
+                </p>
+              </div>
+            </div>
             {fixed.length > 0 && (
               <p className="text-sm">
                 Además corregiste {fixed.length} en «Mis errores». El resultado de esta sesión no cambia, pero ya no están pendientes.

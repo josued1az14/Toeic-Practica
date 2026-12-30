@@ -133,3 +133,30 @@ body.exam-mode [data-bottom-nav] {
 body.exam-mode footer > div {
   padding-bottom: 2rem;
 }
+
+/* Marcar una burbuja: el relleno crece desde el centro, como al rayarla con lápiz */
+@keyframes mark-fill {
+  from { background-size: 0% 0%; }
+  to { background-size: 100% 100%; }
+}
+.hero-mark {
+  background: radial-gradient(circle closest-side, #f3d250 98%, transparent) center / 100% 100% no-repeat;
+  animation: mark-fill 320ms ease-out backwards;
+}
+/* Respuesta a lo que tocaste: la burbuja late si acertaste, se sacude si no */
+@keyframes bubble-pop {
+  40% { transform: scale(1.35); }
+}
+@keyframes bubble-shake {
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-2px); }
+}
+.bubble-pop { animation: bubble-pop 320ms ease-out; }
+.bubble-shake { animation: bubble-shake 280ms ease-out; }
+
+/* Anillo de resultado */
+@keyframes ring-draw {
+  from { stroke-dashoffset: var(--ring-len); }
+}
+.ring-draw { animation: ring-draw 900ms cubic-bezier(0.2, 0.8, 0.2, 1); }

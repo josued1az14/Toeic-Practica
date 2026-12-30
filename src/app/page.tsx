@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { BookOpen, ChevronRight, Dumbbell, GraduationCap } from "lucide-react";
 
+import { DailyQuestion } from "@/components/daily-question";
+import { HeroSheet } from "@/components/hero-sheet";
 import { HomeNext } from "@/components/home-next";
+import { WeekStrip } from "@/components/week-strip";
 
 const SECTIONS = [
   { href: "/aprender/", icon: GraduationCap, title: "Aprender", text: "Cómo funciona cada parte, gramática y vocabulario." },
@@ -11,13 +14,14 @@ const SECTIONS = [
 
 export default function HomePage() {
   return (
-    <div className="mx-auto max-w-2xl space-y-10">
-      <section className="space-y-3">
-        <h1 className="text-[2.25rem] leading-tight font-extrabold sm:text-5xl">Prepárate para el TOEIC</h1>
-        <p className="text-lg text-muted-foreground">Listening y Reading, con cada respuesta explicada en español.</p>
-      </section>
+    <div className="mx-auto max-w-2xl space-y-6">
+      <HeroSheet />
 
       <HomeNext />
+
+      <DailyQuestion />
+
+      <WeekStrip />
 
       <nav aria-label="Secciones" className="divide-y rounded-xl border bg-card">
         {SECTIONS.map(({ href, icon: Icon, title, text }) => (
